@@ -635,7 +635,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <p><strong>MoraWorld</strong> turns agent-built 3D scenes into controllable, photorealistic robot rollouts. One world model takes inputs from action maps to full grey-box scenes, with long-horizon generation and live control across embodiments. Physics-grounded scene variations support iterative policy training and evaluation, from simulation to real robots.</p>
   </div>
   <div id="take" class="mw-overview-player">
-    <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v3.mp4?v=20261130-median-timing" poster="assets-v22/MoraWorld-overview-v3.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
+    <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v3.mp4?v=20261130-median-data-refresh" poster="assets-v22/MoraWorld-overview-v3.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
   </div>
   <section class="mw-section-story" id="practice-overview" aria-labelledby="practice-overview-title">
     <h3 id="practice-overview-title">What if the basket moved?</h3>
@@ -761,10 +761,10 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
           <span class="mw-note">Six robot datasets, real and simulated</span>
         </button>
         <button type="button" data-kind="c" style="--c:#e7d0a4" aria-pressed="false">
-          <span class="mw-kind"><i></i>White clay</span>
-          <strong><span data-count="210.4" data-decimals="1">210.4</span><small>h</small></strong>
-          <span class="mw-bar" style="--v:0.0476" aria-hidden="true"><i></i></span>
-          <span class="mw-note">17,541 episodes, rendered in layers</span>
+          <span class="mw-kind"><i></i>White clay produced</span>
+          <strong><span data-count="395.1" data-decimals="1">395.1</span><small>h</small></strong>
+          <span class="mw-bar" style="--v:0.0894" aria-hidden="true"><i></i></span>
+          <span class="mw-note">29,114 episodes in the production catalog</span>
         </button>
         <button type="button" data-kind="m" style="--c:#8bdbcd" aria-pressed="false">
           <span class="mw-kind"><i></i>Memory revisits</span>
@@ -773,18 +773,18 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
           <span class="mw-note">Six collections of camera paths that leave and return</span>
         </button>
         <button type="button" data-kind="f" style="--c:#f7a692" aria-pressed="false">
-          <span class="mw-kind"><i></i>Failures</span>
-          <strong><span data-count="7762" data-decimals="0">7,762</span><small>attempts</small></strong>
-          <span class="mw-bar" style="--v:0.0046" aria-hidden="true"><i></i></span>
-          <span class="mw-note">20.4 h of recorded task failures</span>
+          <span class="mw-kind"><i></i>Failure &amp; exploration</span>
+          <strong><span data-count="21156" data-decimals="0">21,156</span><small>records</small></strong>
+          <span class="mw-bar" style="--v:0.0160" aria-hidden="true"><i></i></span>
+          <span class="mw-note">70.6 h across RoboTwin and GenManip</span>
         </button>
       </div>
-      <p class="mw-footnote">Training windows are time segments sampled from recordings. Total hours count unique human and robot footage. White-clay renders, revisits, and failures are reported separately and may share source recordings.</p>
+      <p class="mw-footnote">Training windows are time segments sampled from recordings. The 5,175 pretraining hours count unique human and robot footage. White-clay production includes episodes awaiting review. Two delivery manifests cover 224.3 playable hours. The failure and exploration total sums 7,762 RoboTwin records and 13,394 GenManip records. These collections may share source footage.</p>
 
       <div class="mw-section-story" id="method-training">
         <h3>How we designed the training mix</h3>
         <p>MoraWorld’s training mix brings together <a class="mw-study-trigger" href="#data-embodiments" aria-controls="data-embodiments" aria-expanded="false">first-person human video, real and simulated robot trajectories</a>, layered 3D guides, recorded failures, and camera revisits. It spans everyday human manipulation and tasks performed by single-arm, dual-arm, and mobile robots, including sequences that combine navigation and object handling.</p>
-        <p>For visual control, we rendered layered white-clay guides for 17,541 task episodes. In the <a class="mw-study-trigger" href="#data-white-clay" aria-controls="data-white-clay" aria-expanded="false">bowl-stacking example</a>, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
+        <p>For visual control, the white-clay production catalog contains 29,114 episodes, including episodes awaiting review. In the <a class="mw-study-trigger" href="#data-white-clay" aria-controls="data-white-clay" aria-expanded="false">bowl-stacking example</a>, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
         <p>Thousands of <a class="mw-study-trigger" href="#data-failure" aria-controls="data-failure" aria-expanded="false">recorded failures</a> show what happens when an action falls short, such as a stapler slipping after the gripper closes. We also draw on six collections of <a class="mw-study-trigger" href="#data-memory" aria-controls="data-memory" aria-expanded="false">camera paths that leave and return</a> to the same place. Those revisits show which scene details should persist after a landmark goes out of view.</p>
       </div>
       <div class="mw-training-wall" hidden>
