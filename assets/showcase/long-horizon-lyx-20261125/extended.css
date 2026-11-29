@@ -1,8 +1,8 @@
 
-#extended-rollouts{margin:28px 0 0;padding:24px 0 0;border-top:1px solid #30303b;color:#eceef1;font-family:Inter,Arial,sans-serif}
-#extended-rollouts *{box-sizing:border-box}#extended-rollouts .er-label{color:#b69ae9;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:600}
-#extended-rollouts .er-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr);gap:26px;align-items:center}
-#extended-rollouts h4{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:500;letter-spacing:-.025em;margin:12px 0}
+#extended-rollouts{color:#eceef1;font-family:Inter,Arial,sans-serif}
+#extended-rollouts *{box-sizing:border-box}
+#extended-rollouts .er-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr);gap:26px;align-items:start}
+#extended-rollouts .er-copy > :first-child{margin-block-start:0}
 #extended-rollouts p{color:#aeb3c0;font-size:14px;line-height:1.65;margin:10px 0}
 #extended-rollouts .er-stage{position:relative;border:1px solid #454050;border-radius:9px;overflow:hidden;background:#08090d}
 #extended-rollouts video{display:block;width:100%;aspect-ratio:832/480;object-fit:contain}
@@ -16,7 +16,7 @@
 #extended-rollouts .er-note{font-size:12px;color:#8f96a5;margin-top:12px}
 #extended-rollouts .er-task{color:#d5d7df;font-size:14px}#extended-rollouts .er-case-title{font-weight:500;color:#e0dfeb}
 #extended-rollouts details{margin-top:18px;border-top:1px solid #272832;padding-top:14px}#extended-rollouts summary{cursor:pointer;color:#c3b0de;font-size:13px;width:fit-content}
-#extended-rollouts .er-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 0}
+#extended-rollouts .er-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
 #extended-rollouts .er-pick{padding:0;text-align:left;overflow:hidden}#extended-rollouts .er-pick img{display:block;width:100%;aspect-ratio:26/15;object-fit:cover}#extended-rollouts .er-pick span{display:block;padding:8px;font-size:12px;line-height:1.4}
 #extended-rollouts .er-error{color:#edb1ad}
 @media(max-width:640px){#extended-rollouts .er-grid{grid-template-columns:1fr;gap:18px}#extended-rollouts .er-copy{grid-row:1}#extended-rollouts .er-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -50,13 +50,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 @media (prefers-reduced-motion: reduce){.mw-dot{animation:none;opacity:1}}
 </style>
 <style>
-#stay .stay-feature {
-  margin-top: clamp(32px, 4vw, 52px);
-  padding-top: clamp(22px, 3vw, 32px);
-  border-top: 1px solid #1F242B;
-}
 #stay .stay-feature-heading {margin-bottom: 20px}
-#stay #memory-demo {margin-top: 32px}
 .stay-memory-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -178,7 +172,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   letter-spacing: -.01em;
   text-wrap: balance;
 }
-:is(#bring, #stay) .mw-feature-heading > h3 span {color:#a582ff}
+:is(#motion-title, #mem-title, #realtime-title) > span {color:#a582ff}
 #showcase-teleop{display:block;width:100%;height:520px;border:0;color-scheme:dark}
 #back #omp-introduction .omp-description{white-space:normal;overflow:visible}
 @media(max-width:760px){#memory-demo .memory-method-showcase{grid-template-columns:1fr;gap:15px}.memory-method-showcase em{display:inline}.memory-method-showcase a{margin-top:6px}#showcase-teleop{height:750px}}
@@ -564,7 +558,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </style>
 <link rel="stylesheet" href="editorial/overview-cards.css?v=11">
 <link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
-<link rel="stylesheet" href="editorial/technical-article.css?v=26">
+<link rel="stylesheet" href="editorial/technical-article.css?v=29">
 <script defer src="editorial/overview-cards.js?v=loop-app-flow-2"></script>
 </head>
 <body>
@@ -608,7 +602,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     </ul>
   </li>
   <li><a class="mw-rail-chapter" href="#back" title="Robots"><span class="mw-rail-num" aria-hidden="true">05</span><span class="mw-rail-name">Robots</span></a>
-    <ul><li><a href="#omp-introduction" title="Reconstruction">Reconstruction</a></li><li><a href="#policy-real-sim" title="Policy evaluation">Policy evaluation</a></li></ul>
+    <ul><li><a href="#omp-introduction" title="Reconstruction">Reconstruction</a></li><li><a href="#method-hardware" title="Real-robot trials">Real-robot trials</a></li><li><a href="#policy-curves" title="Policy Evaluation">Policy Evaluation</a></li></ul>
   </li>
   <li><a class="mw-rail-chapter" href="#how" title="Architecture"><span class="mw-rail-num" aria-hidden="true">06</span><span class="mw-rail-name">Architecture</span></a>
   </li>
@@ -644,7 +638,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v3.mp4?v=20261129-w-placement-intro" poster="assets-v22/MoraWorld-overview-v3.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
   </div>
   <section class="mw-section-story" id="practice-overview" aria-labelledby="practice-overview-title">
-    <h3 id="practice-overview-title">A world robots can practice in</h3>
+    <h3 id="practice-overview-title">What if the basket moved?</h3>
     <p class="mw-practice-lead">Imagine a robot carrying an apple to a basket. Move the basket, and the arm takes a different path, the wrist camera sees the basket from a new angle, and the apple has to land somewhere new.</p>
     <p>A world model for robot practice generates what the cameras would see during that new attempt. It has to respond when a person or policy changes the next action and keep the scene coherent when the camera looks away and comes back.</p>
     <p>MoraWorld builds on MiniMax H3’s 33B-parameter video backbone. With a 3D scene, <strong>we can change the task geometry without filming a new demonstration.</strong> H3 turns the modified scene and commanded motion into the views the robot would see. We can then test whether training on these rollouts helps policies on real hardware.</p>
@@ -716,8 +710,8 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
         <h3><a href="#back">Robots <span aria-hidden="true">→</span></a></h3>
         <dl class="mw-overview-features">
           <div><dt><a href="#omp-introduction">Agentic data synthesis</a></dt><dd>Vary scene layouts and appearances while keeping the demonstrated actions.</dd></div>
-          <div><dt><a href="#policy-real-sim">Policy evaluation</a></dt><dd>Compare policy behavior on matched tasks in simulation.</dd></div>
-          <div><dt><a href="#real-world-deployment">Real-robot trials</a></dt><dd>Compare policies trained on real, generated, or mixed demonstrations.</dd></div>
+          <div><dt><a href="#policy-curves">Simulation vs. real-world results</a></dt><dd>Compare how often policies succeed in simulation and on a real robot.</dd></div>
+          <div><dt><a href="#method-hardware">Real-robot trials</a></dt><dd>Compare policies trained on real, generated, or mixed demonstrations.</dd></div>
         </dl>
       </div>
     </article>
@@ -793,7 +787,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
         <p>For visual control, we rendered layered white-clay guides for 17,541 task episodes. In the bowl-stacking example below, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
         <p>Thousands of recorded failures show what happens when an action falls short, such as a stapler slipping after the gripper closes. We also draw on six collections of camera paths that leave and return to the same place. Those revisits show which scene details should persist after a landmark goes out of view.</p>
       </div>
-      <div class="mw-closeup-head"><h3>Up close</h3><p>Examples from four parts of the training mix.</p></div>
+      <div class="mw-closeup-head"><h3>Training data examples</h3><p>Four parts of the training mix.</p></div>
       <nav class="mw-study-nav" aria-label="Training data examples">
         <a class="mw-study-link" href="#data-white-clay" style="--c:#e7d0a4"><span class="mw-study-art" style="background-image:url('assets-v22/training-data/bowls-head.webp?v=bowls-640')" aria-hidden="true"></span><i aria-hidden="true"></i>White clay</a>
         <a class="mw-study-link" href="#data-failure" style="--c:#f7a692"><span class="mw-study-art" style="background-image:url('assets-v22/training-data/stapler-fail.webp')" aria-hidden="true"></span><i aria-hidden="true"></i>Failure</a>
@@ -885,7 +879,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   <p class="mw-chapter-deck">A moving camera and a moving gripper can both make an object slide across the image. MoraWorld conditions on both motions. The same rollout can span navigation and manipulation, with control ranging from a projected gripper trace to a full grey-box scene.</p>
 </header>
 
-<div style="margin-top: 64px; padding-top: 40px; border-top: 1px solid #1F242B">
+<div class="mw-feature-boundary">
 <div class="mw-feature mw-article-feature" id="visual-control">
 <div class="mw-feature-heading" style="min-width: 0">
 <h3>From a gripper trace to a full scene</h3>
@@ -1035,7 +1029,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <script type="text/plain" data-mw-near="control-demo" data-mw-src="assets-control/control.cpfs-20261125.js?v=autoloop"></script>
 </div>
 
-<div id="embodiment-showcase" class="ev-gallery" role="region" aria-labelledby="em-title">
+<div id="embodiment-showcase" class="ev-gallery mw-feature-boundary" role="region" aria-labelledby="em-title">
 <link rel="stylesheet" href="assets/movement/embodiments/gallery.cpfs-20261125.css?v=20">
 <div class="mw-feature ev-feature mw-article-feature">
   <header class="ev-head mw-feature-heading">
@@ -1407,7 +1401,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <link rel="stylesheet" href="assets/showcase/navigation/controls.css?rev=roaming-cards">
 <link rel="stylesheet" href="assets/showcase/track-overlay.css">
 <link rel="stylesheet" href="assets/showcase/mobile-rollouts/feature.css?v=16">
-<section id="mobile-showcase" class="motion-gallery" data-rollout-focus data-loop-previews data-translucent-tracks data-route-carousel aria-labelledby="motion-title">
+<section id="mobile-showcase" class="motion-gallery mw-feature-boundary" data-rollout-focus data-loop-previews data-translucent-tracks data-route-carousel aria-labelledby="motion-title">
   <header class="mg-heading mw-feature-heading">
     <h3 id="motion-title"><span>Manipulate</span> on the move</h3>
     <p class="demo-deck">What can a robot do once it can leave its workstation? In this demo, it picks up a toy from the bed, drives across the room, and puts it in a basket. MoraWorld combines navigation and manipulation in one continuous rollout, so a single task can span multiple work areas.</p>
@@ -1506,7 +1500,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   <p class="mw-chapter-deck">A world model for robotics has to keep the scene coherent as the robot moves through it and acts. A grasp should carry across video chunks, and familiar details should still be there when the robot’s camera looks back. During live control, the video also has to show the effect of each command in time to guide the operator’s next move.</p>
 </header>
 
-<div id="memory-demo" class="mx stay-feature">
+<section id="memory-demo" class="mx mw-feature-boundary" aria-labelledby="mem-title">
 <header class="stay-feature-heading stay-memory-heading">
   <div class="mw-feature-heading">
     <h3 id="mem-title"><span>Look away</span> and come back</h3>
@@ -1688,7 +1682,6 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </div>
  </div>
  <video id="mx-source" playsinline muted preload="auto" hidden></video><video id="mx-baseline" playsinline muted preload="auto" hidden></video><video id="mx-map" playsinline muted preload="auto" hidden></video>
-</div>
 <style>.mx{--purple:#A582FF;--ink:#0B0D10;--line:#2A3038;--muted:#939DAA;scroll-margin-top:30px}.mx *{box-sizing:border-box}.mx-intro{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:26px}.mx-eyebrow{font:10px/1.5 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--purple);margin:0}.mx-intro h3{font:500 clamp(27px,3.2vw,38px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:12px 0 0}.mx-intro h3 span{color:var(--purple)}.mx-intro>p{font:14px/1.7 Inter,sans-serif;color:var(--muted);margin:0}.mx-shell{border:1px solid var(--line);border-radius:16px;background:#101317;overflow:hidden}.mx button,.mx select{font:12px Inter,sans-serif;cursor:pointer;background:transparent;border:1px solid transparent;color:#A3AAB5;border-radius:6px;padding:9px 12px;min-height:36px}.mx button:hover{color:#FFF;background:#ffffff0a}.mx button:focus-visible,.mx input:focus-visible,.mx summary:focus-visible,.mx select:focus-visible{outline:2px solid var(--purple);outline-offset:3px}.mx button[aria-pressed=true]{background:#A582FF1c;color:#CCB8FF}.mx button:disabled{opacity:.35;cursor:not-allowed}.mx-datasets{display:flex;padding:10px 20px 0;gap:20px;border-bottom:1px solid var(--line);overflow-x:auto}.mx-datasets button{border-radius:0;padding:13px 0 15px;white-space:nowrap;border-bottom:2px solid transparent}.mx-datasets button[aria-pressed=true]{background:transparent;border-bottom-color:var(--purple);color:#ECEEF1}.mx-datasets small{font-size:10px;opacity:.5;margin-left:8px}.mx-cases{padding:18px 22px 0;display:flex;gap:8px;flex-wrap:wrap}.mx-cases button{border-color:#2A3038;font-size:11px}.mx-toolbar{padding:10px 18px;display:flex;justify-content:space-between;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap}.mx-modes{display:flex;background:#0B0D10;padding:3px;border-radius:8px}.mx-tools{display:flex;align-items:center;gap:3px}.mx-tools button{font-size:11px}.mx-stage{position:relative;background:#080A0C;min-height:100px}.mx-stage canvas{display:block;width:100%;height:auto}.mx-stage:fullscreen{display:flex;align-items:center;justify-content:center;flex-direction:column}.mx-stage:fullscreen canvas{max-height:90vh;object-fit:contain}.mx-labels{position:absolute;top:14px;left:0;width:100%;display:flex;pointer-events:none}.mx-labels span{font:10px/1.5 'JetBrains Mono',monospace;padding:6px 10px;background:#0B0D10cf;border:1px solid #ffffff30;border-radius:5px;margin-left:14px;backdrop-filter:blur(5px)}.mx-labels .on{color:#DDCEFF}.mx-label-cell{flex:1;min-width:0}#mx-overlay-label{position:absolute;bottom:12px;left:14px;background:#0B0D10d9;color:#B9FFDE;font:9px monospace;padding:6px 8px;border-radius:4px}#mx-wipe{position:absolute;width:100%;margin:0;left:0;bottom:0;accent-color:var(--purple);height:22px}#mx-message{position:absolute;inset:0;display:grid;place-items:center;background:#101317e8;font-size:14px;color:#C9CED6}#mx-message:empty{display:none}.mx-transport{display:flex;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--line)}.mx-transport button{font-size:18px;padding:6px 10px;color:#DDD}.mx-transport input{flex:1;min-width:40px;accent-color:var(--purple);height:4px;cursor:pointer}.mx-transport output{font:10px monospace;white-space:nowrap;color:#A3AAB5;margin-left:10px}.mx-transport select{background:#171B21;color:#AAA;border-color:#2A3038;padding:5px}.mx-observation{display:flex;align-items:center;gap:11px;padding:16px 24px}.mx-observation p{font-size:13px;line-height:1.65;margin:0;color:#C9CED6;flex:1}.mx-observation button{color:#CAB8FF;font-size:11px;white-space:nowrap}.mx-dot{height:5px;width:5px;flex:0 0 5px;border-radius:50%;background:var(--purple)}.mx-details{border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.mx summary{cursor:pointer;padding:16px 24px;font-size:12px;color:#BAC1CA;list-style:none}.mx summary:before{content:'+';color:var(--purple);margin-right:10px}.mx details[open]>summary:before{content:'−'}.mx summary>span{float:right;color:#6F7985;font:10px/1.7 monospace}.mx-details-body{padding:0 24px 20px;line-height:1.75}.mx-details-body p{max-width:850px}.mx-details-body dl{display:grid;grid-template-columns:150px 1fr;gap:6px;font-size:11px}.mx-details-body dd{margin:0;overflow-wrap:anywhere}.mx-details-body dt{color:#626E7E}.mx-details-body a{color:#BFA5FF}.mx-method{margin-top:16px;border:1px solid #242931;border-radius:10px}.mx-method-flow{display:flex;align-items:center;gap:22px;padding:12px 24px}.mx-method-flow>div{flex:1}.mx-method-flow b{font:12px monospace;color:#DAC9FF}.mx-method-flow p{font-size:12px;line-height:1.7;color:#939DAA}.mx-method-flow>span{color:#616777}.mx-fine{font-size:11px;color:#6F7985;padding:0 24px 12px}.mx-bridge{font-size:12px;color:#7E8794;line-height:1.7;margin:20px 0 0}.mx-bridge a{margin-left:12px;text-decoration:none}.mx-camera-panel{border-top:1px solid var(--line);background:#0C0F13;padding:20px 24px}.mx-camera-panel[hidden],.mx [hidden]{display:none!important}.mx-camera-top{display:flex;justify-content:space-between;gap:15px}.mx-camera-top p{font-size:12px;line-height:1.6;color:#939DAA;margin:8px 0}.mx-camera-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center}.mx-camera-grid canvas{width:100%;height:auto;display:block;border:1px solid #202630;border-radius:8px;cursor:grab}.mx-camera-grid p,.mx-camera-grid small,.mx-orbit-control{color:#727E8E;font:10px/1.6 monospace}.mx-camera-grid small{display:block;margin-top:7px}.mx-orbit-control{display:flex;gap:15px;margin-top:10px;align-items:center}.mx-orbit-control input{flex:1;accent-color:var(--purple)}#mx-camera-metric{color:#C2ABFF;font:11px monospace}.mx-camera-grid #mx-angle{cursor:crosshair;border:0}.mx-cases button img{width:40px;height:24px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:7px}
 @media(max-width:760px){.mx-intro{display:block}.mx-intro>p{margin-top:14px}.mx-datasets{padding:6px 14px 0;gap:22px}.mx-cases{padding:14px 14px 0}.mx-toolbar{padding:8px 10px;gap:6px}.mx-toolbar button{font-size:10px;padding:8px}.mx-tools{width:100%;justify-content:space-between}.mx-labels span{font-size:8px;margin-left:7px;padding:4px 6px}.mx-labels{top:8px}.mx-transport{padding:8px;gap:2px}.mx-transport output{font-size:9px;margin-left:3px}.mx-observation{padding:14px;flex-wrap:wrap}.mx-observation p{font-size:12px}.mx-observation button{margin-left:auto}.mx summary{padding:14px}.mx summary>span{float:none;display:block;margin:5px 0 0 17px}.mx-camera-grid{grid-template-columns:1fr;gap:12px}.mx-camera-panel{padding:16px}.mx-method-flow{flex-direction:column;align-items:stretch;gap:5px}.mx-method-flow>span{display:none}.mx-details-body dl{grid-template-columns:1fr;gap:2px}.mx-details-body dd{margin-bottom:10px}}
 
@@ -1996,18 +1989,19 @@ warmMemory.observe(q('#memory-gallery'));
 </script>
 
 <p class="mw-figure-caption" id="method-memory">Recent frames carry the motion of the reach. When the cabinet comes back into view, the target camera pose queries a bank of older visual latents. Selection favors views that add coverage, with penalties for redundant views and distant camera positions. Open Technical approach to see the five views retrieved at 13.6 seconds and compare the first retrieved frame with the generated return.</p>
-<section id="real-time" class="stay-feature" aria-labelledby="realtime-title">
+</section>
+<section id="real-time" class="mw-feature-boundary" aria-labelledby="realtime-title">
   <header class="mw-feature-heading stay-feature-heading">
     <h3 id="realtime-title"><span>Real-time</span>: fast enough to drive</h3>
     <p class="stay-feature-copy">In the VR demo, the operator steers the generated scene with a handheld controller. Each command has to show up soon enough to guide the next move.</p>
   </header>
   <div class="mw-section-story" id="method-streaming">
-    <h3>How MoraWorld streams interactive video</h3>
+    <h4>How MoraWorld streams interactive video</h4>
     <p>MoraWorld builds on the 33B-parameter generative transformer in MiniMax H3. For live control, we adapt and distill the model to generate short video chunks in fewer denoising steps. Each chunk provides context for the next. Training on its own predictions prepares the distilled model to continue from generated history during a live session.</p>
     <p>The server prepares the control inputs for a 17-frame chunk, denoises the video in latent space, then decodes the latents into RGB frames with the TAE decoder. Fewer denoising steps shorten the most expensive part of that sequence. For the operator, the relevant interval starts earlier, at the controller input, and ends when the motion becomes visible.</p>
     <figure class="mw-stream-profile">
       <table>
-        <caption>Timing a live session with SGF4700 and controller actions sampled at 45 Hz</caption>
+        <caption>Timing a live session with controller actions sampled at 45 Hz</caption>
         <thead><tr><th scope="col">Measured interval</th><th scope="col">Median</th><th scope="col"><abbr title="95th percentile">P95</abbr></th></tr></thead>
         <tbody>
           <tr><th scope="row">Denoising one chunk</th><td>241 ms</td><td>245 ms</td></tr>
@@ -2042,12 +2036,18 @@ warmMemory.observe(q('#memory-gallery'));
     });
   })();
   </script>
-<div id="long-horizon" aria-hidden="true"></div>
-<aside id="extended-rollouts" aria-labelledby="er-heading">
-<link rel="stylesheet" href="assets/showcase/long-horizon-lyx-20261125/extended.css">
+</section>
+<section id="long-horizon" class="mw-feature-boundary" aria-labelledby="er-heading">
+  <header class="mw-feature-heading stay-feature-heading">
+    <h3 id="er-heading">Long-horizon generation</h3>
+    <p class="stay-feature-copy">Each offline rollout starts from one RGB frame. Once H3 finishes a chunk, it feeds those generated latents into the next one alongside the next actions. Scrub toward the end to see whether the scene layout and robot motion remain coherent after many chunk boundaries.</p>
+  </header>
+  <div id="extended-rollouts">
+<link rel="stylesheet" href="assets/showcase/long-horizon-lyx-20261125/extended.css?v=headings-grid-1">
 <div class="er-grid"><div class="er-media"><div class="er-stage"><video id="er-video" controls muted playsinline loop preload="none" poster="assets/showcase/long-horizon-lyx-20261125/posters/seen48_022_20261129.webp" src="assets/showcase/long-horizon-lyx-20261125/videos/seen48_022_20261129.mp4" aria-label="Handling a cap and bag generated video"></video><span class="er-badge">8× playback</span><div class="er-meter"><i></i></div></div><div class="er-time"><span>Original video timeline</span><span class="er-elapsed">0:00 / 2:10</span></div></div>
-<div class="er-copy"><span class="er-label">Extended rollouts</span><h4 id="er-heading">Long-horizon generation</h4><p>Each offline rollout starts from one RGB frame. Once H3 finishes a chunk, it feeds those generated latents into the next one alongside the next actions. Scrub toward the end to see whether the scene layout and robot motion remain coherent after many chunk boundaries.</p><p class="er-case-title">Handling a cap and bag</p><p class="er-task">Follow the grippers between the sofa and coat rack during a continuous interaction.</p><p class="er-length">2:10 continuous video · AgiBot</p><div class="er-modes" role="group" aria-label="Playback mode"><button type="button" data-rate="8" aria-pressed="true">Quick look · 8×</button><button type="button" data-rate="1" aria-pressed="false">Full pace · 1×</button><button type="button" class="er-play">Play</button></div><p class="er-note">Playback is accelerated, not inference. These are offline generated videos, not live VR recordings. Full pace uses the original 24 fps playback.</p></div></div>
-<details open><summary>Explore all 3 long rollouts</summary><div class="er-picker" role="group" aria-label="More rollout examples"></div></details><p class="er-error" hidden>Video could not be loaded. Please reload or choose another example.</p><script class="er-data" type="application/json">[{"id": "seen48_022_20261129", "title": "Handling a cap and bag", "shortTitle": "Sofa and coat rack", "description": "Follow the grippers between the sofa and coat rack during a continuous interaction.", "dataset": "AgiBot", "duration": 130, "frames": 3120, "video": "assets/showcase/long-horizon-lyx-20261125/videos/seen48_022_20261129.mp4", "poster": "assets/showcase/long-horizon-lyx-20261125/posters/seen48_022_20261129.webp"}, {"id": "seen48_010_20261129", "title": "Making the bed", "shortTitle": "Bed interaction", "description": "Follow a continuous, action-conditioned interaction around the bed.", "dataset": "Galaxea", "duration": 110, "frames": 2640, "video": "assets/showcase/long-horizon-lyx-20261125/videos/seen48_010_20261129.mp4", "poster": "assets/showcase/long-horizon-lyx-20261125/posters/seen48_010_20261129.webp"}, {"id": "seen48_040_20261129", "title": "Putting shoes away", "shortTitle": "Shoe arrangement", "description": "Watch a tabletop interaction with shoes and a shoe rack.", "dataset": "RoboChallenge", "duration": 96, "frames": 2304, "video": "assets/showcase/long-horizon-lyx-20261125/videos/seen48_040_20261129.mp4", "poster": "assets/showcase/long-horizon-lyx-20261125/posters/seen48_040_20261129.webp"}]</script><script src="assets/showcase/long-horizon-lyx-20261125/extended.js"></script></aside>
+<div class="er-copy"><p class="er-case-title">Handling a cap and bag</p><p class="er-task">Follow the grippers between the sofa and coat rack during a continuous interaction.</p><p class="er-length">2:10 continuous video · AgiBot</p><div class="er-modes" role="group" aria-label="Playback mode"><button type="button" data-rate="8" aria-pressed="true">Quick look · 8×</button><button type="button" data-rate="1" aria-pressed="false">Full pace · 1×</button><button type="button" class="er-play">Play</button></div><p class="er-note">Playback is accelerated, not inference. These are offline generated videos, not live VR recordings. Full pace uses the original 24 fps playback.</p></div></div>
+<details open><summary>Explore all 3 long rollouts</summary><div class="er-picker" role="group" aria-label="More rollout examples"></div></details><p class="er-error" hidden>Video could not be loaded. Please reload or choose another example.</p><script class="er-data" type="application/json">[{"id": "seen48_022_20261129", "title": "Handling a cap and bag", "shortTitle": "Sofa and coat rack", "description": "Follow the grippers between the sofa and coat rack during a continuous interaction.", "dataset": "AgiBot", "duration": 130, "frames": 3120, "video": "assets/showcase/long-horizon-lyx-20261125/videos/seen48_022_20261129.mp4", "poster": "assets/showcase/long-horizon-lyx-20261125/posters/seen48_022_20261129.webp"}, {"id": "seen48_010_20261129", "title": "Making the bed", "shortTitle": "Bed interaction", "description": "Follow a continuous, action-conditioned interaction around the bed.", "dataset": "Galaxea", "duration": 110, "frames": 2640, "video": "assets/showcase/long-horizon-lyx-20261125/videos/seen48_010_20261129.mp4", "poster": "assets/showcase/long-horizon-lyx-20261125/posters/seen48_010_20261129.webp"}, {"id": "seen48_040_20261129", "title": "Putting shoes away", "shortTitle": "Shoe arrangement", "description": "Watch a tabletop interaction with shoes and a shoe rack.", "dataset": "RoboChallenge", "duration": 96, "frames": 2304, "video": "assets/showcase/long-horizon-lyx-20261125/videos/seen48_040_20261129.mp4", "poster": "assets/showcase/long-horizon-lyx-20261125/posters/seen48_040_20261129.webp"}]</script><script src="assets/showcase/long-horizon-lyx-20261125/extended.js"></script>
+  </div>
 </section>
 </div>
 </section>
@@ -2127,12 +2127,20 @@ warmMemory.observe(q('#memory-gallery'));
 })();
 </script>
 
-<div id="real-world-results" style="margin-top:72px;padding-top:32px;border-top:1px solid #252932">
+<div id="real-world-results" class="mw-feature-boundary">
 <div class="mw-section-story" id="method-hardware">
   <h3>Evaluating policies on a real robot</h3>
   <p>We ran 60 scored trials on a real robot across two tasks, sorting fruit and placing a bottle on a tray. For each task, we tested five layouts and ran each policy twice per layout.</p>
-  <p>For each task, we compare three training sets. Real uses 25 collected demonstrations, OMP uses 25 photorealistic trajectories generated by MoraWorld, and Real + OMP combines the two sets. The generated trajectories pair rendered camera views with synchronized simulator actions as training targets.</p>
-  <p>For fruit sorting, all three conditions use a fine-tuned π<sub>0.5</sub> vision-language-action policy evaluated at 2,000 training steps. The mixed-data policy for bottle placement also uses a 2,000-step π<sub>0.5</sub> checkpoint. The results below show success rates and full recordings for all scored trials.</p>
+  <div class="mw-hardware-details">
+    <div>
+      <h4>Training data</h4>
+      <p>For each task, we compare three training sets. <strong>Real</strong> uses 25 collected demonstrations, <strong>OMP</strong> uses 25 photorealistic trajectories generated by MoraWorld, and <strong>Real + OMP</strong> combines the two sets. The generated trajectories pair rendered camera views with synchronized simulator actions as training targets.</p>
+    </div>
+    <div>
+      <h4>Policy checkpoints</h4>
+      <p>For fruit sorting, all three conditions use a fine-tuned <strong>π<sub>0.5</sub></strong> vision-language-action policy evaluated at <strong>2,000 training steps</strong>. The mixed-data policy for bottle placement also uses a 2,000-step π<sub>0.5</sub> checkpoint. The results below show success rates and full recordings for all scored trials.</p>
+    </div>
+  </div>
 </div>
 <iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
@@ -2151,8 +2159,8 @@ warmMemory.observe(q('#memory-gallery'));
 })();
 </script>
 
-<section id="policy-curves" aria-labelledby="pe-heading" style="margin:64px 0 0;scroll-margin-top:88px;color:#eceef1">
-<h3 id="pe-heading">Policy evaluation</h3>
+<section id="policy-curves" class="mw-feature-boundary" aria-labelledby="pe-heading">
+<h3 id="pe-heading">How closely simulation matches real-world results</h3>
 <!-- Policy evaluation: real/sim comparison, 2026-11-25 -->
 <section id="policy-real-sim" aria-labelledby="prs-heading">
 <style>
@@ -2293,7 +2301,7 @@ warmMemory.observe(q('#memory-gallery'));
     <header class="h3-heading mw-chapter-heading">
       <p class="mw-chapter-label">Architecture</p>
       <h2 id="h3-method-title">How it works</h2>
-      <p class="mw-chapter-deck">Follow one chunk of the toy-cart recording through H3. Switch the visual reference, then scrub forward as the cart comes into view. The head and wrist views show the recorded targets. The flow-sampling panels illustrate how H3 would generate those frames.</p>
+      <p class="mw-chapter-deck">Follow a short chunk from the toy-cart recording to see how MoraWorld uses robot motion and camera inputs to generate the next views. Switch the visual reference and scrub forward as the cart comes into view. The head and wrist panels show recorded frames. The flow-sampling panels illustrate how the model would generate them.</p>
     </header>
     <figure class="h3-figure" data-h3-method data-level="1">
       <div class="h3-main">
@@ -2364,11 +2372,11 @@ warmMemory.observe(q('#memory-gallery'));
     </figure>
     <div class="mw-section-story" id="method-next-chunk">
       <h3>From noise to video</h3>
-      <p>H3 works in latent space, a compressed representation of video. During training, it mixes clean video latents with noise and learns a velocity field pointing toward the clean latents. To generate a chunk, the sampler starts from noise and follows that field in steps. The video decoder turns the result into RGB frames.</p>
+      <p>MoraWorld starts each video chunk from noise. The video model works in latent space, a compressed representation of video. During training, it learns a velocity field from mixtures of clean video latents and noise. At generation time, the sampler follows that field from noise toward clean latents, which the video decoder turns into RGB frames.</p>
       <h3>Control motion and viewpoint</h3>
-      <p>The first RGB frame anchors the scene’s appearance. A projected gripper trace shows where the gripper should move, while a fuller grey-box render can also show objects and support surfaces. Robot commands modulate the transformer through adaptive layer normalization. Camera poses and intrinsics condition attention, helping the model relate the head and wrist views.</p>
+      <p>The first RGB frame establishes what the scene looks like. A projected gripper trace shows the intended path, and a grey-box render can also show objects and support surfaces. Robot commands steer the transformer through adaptive layer normalization. Camera poses and intrinsics guide attention across the head and wrist views.</p>
       <h3>Maintain continuity across chunks</h3>
-      <p>Each new chunk reads recent generated latents through causal attention, so a grasp can continue across a chunk boundary. If a landmark has been out of view longer than the recent context covers, viewpoint memory favors earlier views that overlap the target camera’s field of view in 3D. The retrieved visual features help guide the next chunk.</p>
+      <p>To carry a grasp across chunk boundaries, the model uses causal attention to read recently generated latents. When a landmark has been out of view beyond that recent window, viewpoint memory favors earlier views that overlap the target camera’s field of view in 3D. Visual features from those views help guide the next chunk.</p>
     </div>
   </div>
 </section>

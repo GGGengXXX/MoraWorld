@@ -1,5 +1,10 @@
 /* Article typography and spacing around the interactive demos. */
 #moraworld-article {
+  --article-width: 1120px;
+  --article-gutter: 24px;
+  --feature-gap: clamp(32px, 4vw, 52px);
+  --feature-inset: clamp(22px, 3vw, 32px);
+  --section-ink: #edf0f6;
   --prose-face: Inter, system-ui, sans-serif;
   --display-face: 'Space Grotesk', Inter, sans-serif;
   --prose-size: clamp(1rem, .95rem + .22vw, 1.125rem);
@@ -9,7 +14,27 @@
   --prose-end-inset: clamp(.75rem, 4vw, 3.5rem);
   --chapter-size: clamp(2.15rem, 4vw, 3.15rem);
   --section-size: clamp(1.5rem, 1.25rem + 1.16vw, 2rem);
+  --subsection-size: clamp(1.125rem, 1.02rem + .6vw, 1.5rem);
   --figure-size: clamp(1.05rem, 1.7vw, 1.3rem);
+}
+
+#moraworld-article :is(.mw-overview, .mw-chapter-content, #how .h3-wrap, #data .mw-training .mw-wrap) {
+  box-sizing: content-box;
+  max-width: var(--article-width);
+  padding-inline: var(--article-gutter);
+}
+
+#moraworld-article #data .mw-hero {
+  inset-inline: max(var(--article-gutter), calc((100% - var(--article-width)) / 2));
+}
+
+#moraworld-article .mw-feature-boundary {
+  margin-block-start: var(--feature-gap);
+  padding-block-start: var(--feature-inset);
+  border-block-start: 1px solid #1f242b;
+}
+#moraworld-article .mw-feature-boundary > .mw-section-story:first-child {
+  margin-block-start: 0;
 }
 
 #moraworld-article :is([id^="method-"], #practice-overview) { scroll-margin-top: 4.5rem; }
@@ -18,13 +43,9 @@
   margin-block: clamp(2rem, 4vw, 3.5rem);
 }
 
-#moraworld-article .mw-section-story > h3 {
-  margin: 0;
-  color: #edf0f6;
-}
-
 #moraworld-article :is(
-  .mw-section-story > p, .mw-intro-topics,
+  .mw-section-story > p, .mw-hardware-details, .mw-hardware-details p,
+  .mw-intro-topics,
   .mw-chapter-deck, .mw-overview-intro > p,
   .mw-feature-lead, .mw-feature-detail,
   .stay-feature-copy, .mg-heading .demo-deck,
@@ -65,13 +86,42 @@
   #method-training, #method-mobile, #method-trajectories, #method-hardware, #method-streaming,
   #method-next-chunk, #policy-real-sim > .mw-section-story
 ) > p,
-#moraworld-article #method-streaming > .mw-stream-profile {
+#moraworld-article #method-hardware > .mw-hardware-details {
   margin-inline-start: 0;
   max-inline-size: var(--prose-measure);
 }
 
+#moraworld-article #method-streaming > .mw-stream-profile {
+  margin-inline-start: 0;
+  max-inline-size: clamp(38rem, 88%, 44rem);
+}
+
+#moraworld-article .mw-hardware-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem clamp(1.5rem, 4vw, 3rem);
+  margin-block-start: clamp(1.3rem, 3vw, 2rem);
+  margin-inline-end: var(--story-end);
+  padding-block-start: clamp(1rem, 2vw, 1.4rem);
+  border-block-start: 1px solid #303541;
+}
+
+#moraworld-article .mw-hardware-details h4 {
+  margin: 0 0 .45rem;
+  color: #edf0f6;
+  font: 600 clamp(1.1rem, 1rem + .3vw, 1.25rem)/1.3 var(--display-face);
+}
+
+#moraworld-article .mw-hardware-details p { margin: 0; }
+#moraworld-article .mw-hardware-details strong { color: #edf0f6; font-weight: 600; }
+#moraworld-article .mw-hardware-details sub { line-height: 0; }
+
+@media (max-width: 760px) {
+  #moraworld-article .mw-hardware-details { grid-template-columns: minmax(0, 1fr); }
+}
+
 #moraworld-article #method-next-chunk > h3 {
-  font-size: clamp(1.125rem, 1.02rem + .6vw, 1.5rem);
+  font-size: var(--subsection-size);
 }
 
 #moraworld-article #method-next-chunk > h3 + p { margin-block-start: .35em; }
@@ -79,19 +129,25 @@
 
 .mw-stream-profile {
   --stream-table-size: 1rem;
-  margin-block: 1.4rem 0;
+  margin-block: 1.25rem 0;
   color: var(--prose-color);
-  font: 400 var(--prose-size)/1.5 var(--prose-face);
+  font: 400 var(--prose-size)/1.45 var(--prose-face);
 }
 
 .mw-stream-profile table { width: 100%; border-collapse: collapse; font-size: var(--stream-table-size); }
-.mw-stream-profile caption { text-align: start; padding-bottom: .75rem; font-weight: 600; color: #eceff5; }
-.mw-stream-profile :is(th, td) { padding: .55rem .45rem; border-bottom: 1px solid #363741; }
+.mw-stream-profile caption { text-align: start; padding-block-end: .55rem; font-weight: 600; color: #eceff5; }
+.mw-stream-profile :is(th, td) { padding: .42rem .5rem; border-bottom: 1px solid #363741; }
 .mw-stream-profile th { font-weight: 500; }
+.mw-stream-profile thead th { color: #b5bdca; font-size: .875em; }
 .mw-stream-profile :is(th, td):first-child { text-align: start; padding-inline-start: 0; }
 .mw-stream-profile :is(th, td):nth-child(n+2) { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .mw-stream-profile small, .mw-stream-profile figcaption { color: #b5bdca; font-size: .9em; }
-.mw-stream-profile figcaption { margin-top: .75rem; font-size: calc(var(--stream-table-size) * .9); }
+.mw-stream-profile figcaption {
+  margin-block-start: .65rem;
+  font-size: calc(var(--stream-table-size) * .9);
+  text-wrap: pretty;
+}
+
 @media (max-width: 660px) {
   #moraworld-article .mw-section-story { --story-start: .5rem; --story-end: .25rem; }
   .mw-stream-profile { --stream-table-size: .9375rem; }
@@ -234,7 +290,18 @@
   letter-spacing: -.035em; margin: 0; text-wrap: balance;
 }
 #moraworld-article :is(.mw-feature-heading > h3, .mw-section-story h3, .mw-closeup-head h3, #pe-heading) {
-  font: 600 var(--section-size)/1.22 var(--display-face); letter-spacing: -.028em; text-wrap: balance;
+  margin: 0;
+  color: var(--section-ink);
+  font: 600 var(--section-size)/1.22 var(--display-face);
+  letter-spacing: -.028em;
+  text-wrap: balance;
+}
+#moraworld-article #method-streaming > h4 {
+  margin: 0;
+  color: var(--section-ink);
+  font: 600 var(--subsection-size)/1.25 var(--display-face);
+  letter-spacing: -.02em;
+  text-wrap: balance;
 }
 #moraworld-article :is(.mw-figure-title, .mc-head h4, .ev-exhibit-head h4, .mw-training-wall .mw-title, .prs-task-title) {
   font: 600 var(--figure-size)/1.22 var(--display-face); letter-spacing: -.02em;
@@ -284,8 +351,11 @@
   .mw-reading-rail:not(:hover):not(:focus-within) ul a { color: transparent; }
 }
 
-#moraworld-article #pe-heading { margin: 0; }
 #moraworld-article #policy-real-sim { margin-top: 1rem; }
+@media (max-width: 390px) {
+  #policy-real-sim .prs-tabs { min-width: 0; gap: 2px; }
+  #policy-real-sim .prs-tabs button { min-width: 0; padding-inline: 4px; }
+}
 @media (min-width: 840px) {
   #moraworld-article :is(.mg-transport, script, iframe) + .mw-figure-caption { max-width: 100%; }
 }
