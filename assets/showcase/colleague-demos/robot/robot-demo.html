@@ -141,6 +141,8 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 /* Three continuously playing comparisons on a diagonal, layered deck. */
 .hero-stack{position:relative;isolation:isolate;perspective:1800px;margin:12px 0 44px;--deck-step:140px;--deck-inset:24px}
 .hero-stack .hero-comparison{position:absolute;top:0;left:0;width:74%;margin:0;transform-origin:50% 50%;transition:transform .8s cubic-bezier(.22,.68,.18,1),filter .8s;will-change:transform}
+.hero-stack .hero-comparison:first-child:not([data-stack-slot]) {position: relative}
+.hero-stack .hero-comparison:not(:first-child):not([data-stack-slot]) {visibility: hidden}
 .hero-stack .hero-media{box-shadow:0 18px 38px #0005,0 2px 5px #0006;border-color:#777d8755;cursor:pointer;outline-offset:4px}
 .hero-stack .hero-media:focus-visible{outline:2px solid #d5d9df}
 .hero-stack .hero-media video{pointer-events:none}
