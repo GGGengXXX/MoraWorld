@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="preload" as="image" href="editorial/interactive-cover/poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=data-caption-3">
+<link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=data-windows">
 <script type="module" src="assets-v22/training-data/showcase.js?v=bowls-640"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MoraWorld · A world robots can practice in</title>
@@ -698,8 +698,8 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
       <div class="mw-wall-mask"><canvas class="mw-wall" tabindex="0" aria-label="183 training clips across five categories. Hover a tile to highlight its category."></canvas></div>
       <div class="mw-hero" aria-live="off">
         <header class="mw-intro"><h2 id="mw-data-title">What it learned from</h2></header>
-        <p class="mw-hero-figure"><strong data-count="5175">5,175</strong><span>hours</span></p>
-        <p class="mw-hero-caption">of human and robot manipulation for pretraining<br><span>8.1M training windows · 8 sources · real and simulated · including mobile manipulation</span></p>
+        <p class="mw-hero-figure"><strong><span data-count="8.1" data-decimals="1">8.1</span>M</strong></p>
+        <p class="mw-hero-caption">training windows across eight sources<br><span>5,175 hours of human and robot footage</span></p>
       </div>
       <button type="button" class="mw-play" aria-label="Pause all motion" title="Pause all motion"><i aria-hidden="true"></i></button>
     </div>
@@ -738,11 +738,11 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
           <span class="mw-note">20.4 h of recorded task failures</span>
         </button>
       </div>
-      <p class="mw-footnote">Total hours count unique human and robot footage. White-clay renders, revisits, and failures are reported separately and may share source recordings.</p>
+      <p class="mw-footnote">Training windows are time segments sampled from recordings. Total hours count unique human and robot footage. White-clay renders, revisits, and failures are reported separately and may share source recordings.</p>
 
       <div class="mw-section-story" id="method-training">
         <h3>How we designed the training mix</h3>
-        <p>The pretraining mix brings together more than 5,000 hours of footage from eight sources. First-person human video broadens the range of everyday interactions. Real and simulated robot trajectories add single-arm, dual-arm, and mobile embodiments, including sequences where the robot moves through the scene and manipulates objects in the same task.</p>
+        <p>We built the mix to capture variation in who acts, what the cameras see, and how an interaction unfolds. First-person human video covers everyday manipulation. Real and simulated robot trajectories span single-arm, dual-arm, and mobile systems, including tasks that combine navigation and object handling.</p>
         <p>We rendered geometry in layers for more than 17,000 episodes. In the bowl-stacking example below, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
         <p>Thousands of recorded failures show what happens when an action falls short, such as a stapler slipping after the gripper closes. We also draw on six collections of camera paths that leave and return to the same place. Those revisits show which scene details should persist after a landmark goes out of view.</p>
       </div>
