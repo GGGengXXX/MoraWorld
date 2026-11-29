@@ -533,7 +533,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </style>
 <link rel="stylesheet" href="editorial/overview-cards.css?v=10">
 <link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
-<link rel="stylesheet" href="editorial/technical-article.css?v=10">
+<link rel="stylesheet" href="editorial/technical-article.css?v=11">
 <script defer src="editorial/overview-cards.js?v=loop-app-flow-2"></script>
 </head>
 <body>
@@ -733,8 +733,16 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 
       <div class="mw-section-story" id="method-training">
         <h3>What goes into one training example?</h3>
-        <p>A single grasp can appear in several overlapping training windows. One H3 recipe uses 73 frames at 832 × 480. A video encoder caches the RGB targets as latents, so the trainer can pair the same footage with a gripper trace or a grey-box render. The hours above count footage. The windows count intervals the model can train on.</p>
-        <p id="method-views">For a three-camera example, the loader takes the same interval from the head and both wrists, attaches each camera’s poses and first frame, and passes all three views through H3 together. When a wrist camera sees the gripper close on a bowl, the head camera shows where that grasp happened on the table.</p>
+        <dl class="mw-training-example">
+          <div>
+            <dt>One training window</dt>
+            <dd>One H3 recipe uses 73 frames at 832 × 480. The same cached video latents can be paired with a gripper trace or a grey-box render.</dd>
+          </div>
+          <div id="method-views">
+            <dt>Three synchronized views</dt>
+            <dd>H3 reads the head and both wrist cameras together. Each view has its own first frame and camera poses, aligned to the same grasp.</dd>
+          </div>
+        </dl>
       </div>
       <div class="mw-closeup-head"><h3>Up close</h3><p>Examples from four parts of the training mix.</p></div>
       <nav class="mw-study-nav" aria-label="Training data examples">
