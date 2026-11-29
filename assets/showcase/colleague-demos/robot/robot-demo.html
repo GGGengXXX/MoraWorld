@@ -154,6 +154,24 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 </style>
 <style>
 .hero-insight{max-width:950px;width:calc(100% - 48px);margin:0 auto 56px;color:#A3AAB5;font-size:clamp(16px,1.5vw,19px);font-weight:400;line-height:1.7;text-align:center;text-wrap:pretty}.hero-insight span{color:#E2E5EA;font-weight:500}
+.pipeline-notes {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto clamp(32px, 4vw, 52px);
+  color: #C5CBD5;
+  font: 400 clamp(16px, 1.55vw, 18px)/1.65 Inter, sans-serif;
+}
+.pipeline-notes h2 {
+  margin: 0;
+  color: #EDF0F6;
+  font: 600 clamp(23px, 2.6vw, 30px)/1.25 'Space Grotesk', Inter, sans-serif;
+  letter-spacing: -.02em;
+}
+.pipeline-notes ol {margin: 1em 0 0; padding-inline-start: 1.6em; list-style: decimal}
+.pipeline-notes li + li {margin-block-start: .9em}
+.pipeline-notes li::marker {color: #C4A7ED; font-weight: 600}
+.pipeline-notes h3 {margin: 0; color: #EDF0F6; font: 600 1em/1.45 'Space Grotesk', Inter, sans-serif}
+.pipeline-notes p {margin: .18em 0 0; text-wrap: pretty}
 </style>
 </head>
 <body>
@@ -180,6 +198,27 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 <!-- HERO_END -->
 <p class="hero-insight"><span>Photorealistic rendering helps policies reproduce nearly identical motions in the real world.</span> Increasing layout diversity builds a growing library of reusable embodied data. We believe this can substantially narrow the sim-to-real gap and strengthen future embodied models.</p>
 <div class="intro"><div><div class="eyebrow">ONE DEMONSTRATION. MANY POSSIBILITIES.</div><h1>From one demonstration to the real world.</h1></div><span class="task-chip"><i></i>Fruit sorting</span></div>
+<section class="pipeline-notes" aria-labelledby="pipeline-notes-title">
+  <h2 id="pipeline-notes-title">From demonstration to deployment</h2>
+  <ol>
+    <li>
+      <h3>Whitebox Generation</h3>
+      <p>The Harness reconstructs the tabletop by fitting object position, orientation, and scale to silhouettes in the top and wrist views. It turns the approach, grasp, transfer, and release into a task program defined relative to the objects. The first simulation exports a grey-box replay of the demonstrated setup.</p>
+    </li>
+    <li>
+      <h3>Layout Diversity</h3>
+      <p>Move the basket and the same program recomputes where to carry and release the fruit. PhysX simulates contacts and object motion for each new arrangement. The layout wall shows 50 recorded variations on a shared timeline.</p>
+    </li>
+    <li>
+      <h3>Photorealistic Rendering</h3>
+      <p>The simulator exports grey-box video from the top and both wrists, synchronized with robot states and actions. MoraWorld uses the grey-box views for geometry and an RGB reference for appearance. The resulting frames stay aligned with the actions that produced them, forming training pairs for a vision-based robot policy.</p>
+    </li>
+    <li>
+      <h3>Real-world Deployment</h3>
+      <p>The final tab shows the physical robot performing the fruit-placement task. In the trials below, we compare policies trained on collected demonstrations, generated trajectories, or both across the same physical layouts to test how the generated data transfers.</p>
+    </li>
+  </ol>
+</section>
 <nav class="steps" aria-label="Pipeline stages" id="steps"></nav>
 <div class="filmstrip" id="filmstrip" aria-label="Video chapter previews"></div>
 <div class="stage-head"><div class="stage-title" id="stageTitle"></div><div class="options" id="options"></div></div>
