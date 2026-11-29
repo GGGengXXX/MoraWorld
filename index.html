@@ -275,7 +275,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #ECEEF1;
+  color: #cfbcff;
   font: 600 20px/1 'Space Grotesk', Inter, sans-serif;
   letter-spacing: -0.025em;
   text-decoration: none;
@@ -537,13 +537,20 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </style>
 <link rel="stylesheet" href="editorial/overview-cards.css?v=10">
 <link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
-<link rel="stylesheet" href="editorial/technical-article.css?v=9">
+<link rel="stylesheet" href="editorial/technical-article.css?v=10">
 <script defer src="editorial/overview-cards.js?v=loop-app-flow-2"></script>
 </head>
 <body>
-  <div class="mw-cover__nav" data-on-cover>
+  <div class="mw-cover__nav">
     <a class="mw-cover__nav-mark" href="#cover">MoraWorld</a>
-    <span class="mw-reading-location" aria-hidden="true"></span>
+    <nav class="mw-site-links" aria-label="Main navigation">
+      <a href="#top">Overview</a>
+      <a href="#data">Data</a>
+      <a href="#bring">Control</a>
+      <a href="#stay">Continuity</a>
+      <a href="#back">Robots</a>
+      <a href="#how">Architecture</a>
+    </nav>
     <details class="mw-sections-menu">
       <summary>Sections <span aria-hidden="true"></span></summary>
       <nav aria-label="Main navigation">
@@ -2241,9 +2248,8 @@ warmMemory.observe(q('#memory-gallery'));
   });
 
   const rail = document.querySelector('.mw-reading-rail');
-  const locationLabel = nav.querySelector('.mw-reading-location');
   const linksById = new Map();
-  for (const link of [...menu.querySelectorAll('a'), ...rail.querySelectorAll('.mw-rail-chapter')]) {
+  for (const link of [...nav.querySelectorAll('nav a'), ...rail.querySelectorAll('.mw-rail-chapter')]) {
     const id = link.hash.slice(1);
     if (!linksById.has(id)) linksById.set(id, []);
     linksById.get(id).push(link);
@@ -2258,10 +2264,9 @@ warmMemory.observe(q('#memory-gallery'));
 
   function update() {
     frame = 0;
-    const readingLine = nav.offsetHeight + 24;
+    const readingLine = nav.getBoundingClientRect().bottom + 12;
     const onCover = article.getBoundingClientRect().top > readingLine;
     rail.hidden = onCover;
-    nav.toggleAttribute('data-on-cover', onCover);
     const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     const next = atEnd ? chapters.at(-1) : chapters.findLast(section => section.getBoundingClientRect().top <= readingLine);
     const sub = subsections.get(next?.id)?.findLast(([, target]) => target.getBoundingClientRect().top <= readingLine)?.[0];
@@ -2270,8 +2275,6 @@ warmMemory.observe(q('#memory-gallery'));
       sub?.setAttribute('aria-current', 'location');
       currentSub = sub;
     }
-    const label = [next && linksById.get(next.id)[0].textContent, sub?.textContent].filter(Boolean).join('  /  ');
-    if (label !== locationLabel.textContent) locationLabel.textContent = label;
     if (next === current) return;
     if (current) linksById.get(current.id).forEach(link => link.removeAttribute('aria-current'));
     if (next) linksById.get(next.id).forEach(link => link.setAttribute('aria-current', 'location'));

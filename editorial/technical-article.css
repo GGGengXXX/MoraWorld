@@ -110,21 +110,11 @@
 #moraworld-article :is(.mw-figure-title, .mc-head h4, .ev-exhibit-head h4, .mw-training-wall .mw-title, .prs-task-title) {
   font: 600 var(--figure-size)/1.22 var(--display-face); letter-spacing: -.02em;
 }
-.mw-cover__nav {
-  inset: 0 0 auto; transform: none; box-sizing: border-box;
-  width: 100%; max-width: none; height: 3.5rem;
-  padding: 0 clamp(1rem, 2.6vw, 3rem); border: 0; border-bottom: 1px solid #35353e;
-  border-radius: 0; box-shadow: none; background: rgb(15 16 22 / 94%);
-}
-.mw-reading-location {
-  color: #c5c4d1; font: 500 .8rem/1.3 Inter, sans-serif; letter-spacing: .015em;
-}
 .mw-reading-rail { display: none; }
 #moraworld-article :is(section, .mw-feature[id], .ev-gallery, #memory-demo, #omp-introduction, .mw-cap h4[id]) {
   scroll-margin-top: 4.25rem;
 }
 
-.mw-cover__nav[data-on-cover] { visibility: hidden; pointer-events: none; }
 @media (min-width: 840px) {
   #moraworld-article { margin-inline-start: 3.5rem; }
   .mw-reading-rail:not([hidden]) {
@@ -163,10 +153,6 @@
   .mw-reading-rail ul a[aria-current]::before { box-shadow: 0 0 0 3px #bd9df630; }
   .mw-reading-rail:not(:hover):not(:focus-within) .mw-rail-name { opacity: 0; }
   .mw-reading-rail:not(:hover):not(:focus-within) ul a { color: transparent; }
-}
-@media (max-width: 839px) {
-  .mw-sections-menu { display: block; }
-  .mw-reading-location { display: none; }
 }
 
 #moraworld-article #pe-heading { margin: 0; }
