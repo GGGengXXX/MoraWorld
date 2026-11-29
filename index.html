@@ -1931,8 +1931,8 @@ warmMemory.observe(q('#memory-gallery'));
     <p class="stay-feature-copy">In the VR demo, the operator steers the generated scene with a handheld controller. Each command has to show up soon enough to guide the next move.</p>
   </header>
   <div class="mw-section-story" id="method-streaming">
-    <h3>How H3 streams interactive video</h3>
-    <p>For live control, we distill H3 into a model that generates short video chunks with fewer denoising steps. Each chunk becomes part of the context for the next. Training with its own generated history prepares the model to continue from the kind of video it sees during live generation.</p>
+    <h3>How MoraWorld streams interactive video</h3>
+    <p>MoraWorld builds on the 33B-parameter generative transformer in MiniMax H3. For live control, we adapt and distill the model to generate short video chunks in fewer denoising steps. Each chunk provides context for the next. Training on its own predictions prepares the distilled model to continue from generated history during a live session.</p>
     <p>For each 17-frame chunk, denoising takes a median of <strong>241 ms</strong> and 245 ms at P95. With input preparation and TAE decoding included, chunk generation takes a median of <strong>262 ms</strong> and 266 ms at P95.</p>
     <p>From pressing Start to receiving the first inference metadata on the client takes about 0.4–0.5 seconds. During control, the software estimates a median of <strong>663 ms</strong> and a P95 of <strong>669 ms</strong> from a controller action to visible motion. That last interval measures the feedback the operator can use to steer.</p>
   </div>
