@@ -253,6 +253,14 @@
 .ev-credit small { color: var(--ev-soft); font: .65rem/1.25 'JetBrains Mono', ui-monospace, monospace; }
 .ev-task { color: var(--ev-ink); font-size: clamp(.86rem, 1.4vw, 1.07rem); }
 
+@container eef (width >= 35rem) {
+  .ev-eef-sources li { font-size: .83rem; }
+  .ev-eef-sources img { width: 35px; height: 27px; }
+  .ev-eef-arm-pair img { width: 28px; }
+  .ev-eef-frame { font-size: .84rem; }
+  .ev-eef-group dt, .ev-eef-values { font-size: .8rem; }
+  .ev-eef-values { min-height: 34px; }
+}
 @container eef (width < 30.5rem) {
   .ev-eef-flow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .ev-eef-sources { grid-template-columns: repeat(3, minmax(0, 1fr)); }

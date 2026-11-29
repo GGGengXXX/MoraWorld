@@ -164,6 +164,20 @@
 @media (840px <= width < 1200px) {
   #visual-control.mw-article-feature { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }
+@media (840px <= width < 1024px) {
+  #bring .ev-feature.mw-article-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+@media (min-width: 1024px) {
+  #bring .ev-feature.mw-article-feature {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  #bring .ev-feature .ev-head > :is(.mw-feature-lead, .mw-feature-detail) {
+    margin-inline-end: 0;
+  }
+}
 @media (max-width: 839px) {
   #bring .mw-article-feature > :is(.mc-method, .ev-eef) { margin-top: 1rem; }
 }
