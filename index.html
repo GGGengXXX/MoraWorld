@@ -935,7 +935,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   <header class="ev-head mw-feature-heading">
     <h3 id="em-title">From robot arms to human hands</h3>
     <p class="mw-feature-lead">A human hand and a robot gripper can both turn a handle. MoraWorld describes that motion in camera coordinates, giving the model a shared action representation across bodies.</p>
-    <p class="mw-feature-detail">Each effector contributes three translation values, six values from the first two columns of the relative rotation matrix, and the next grip value. The action adapter groups motion across frames and uses adaptive layer normalization to modulate the transformer blocks.</p>
+    <p class="mw-feature-detail">The action adapter groups these 10-dimensional signals across frames. It uses adaptive layer normalization to condition H3’s transformer blocks on the resulting motion.</p>
   </header>
   <figure class="ev-eef" aria-labelledby="ev-eef-heading">
     <h4 class="mw-figure-title" id="ev-eef-heading">A shared end-effector action</h4>
@@ -977,7 +977,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 
       </div>
     </div>
-    <figcaption class="mw-figure-caption">Turn the wrist in place and only its orientation changes. Reach straight ahead with the wrist held steady and only its position changes.</figcaption>
+    <figcaption class="mw-figure-caption">The six rotation values come from the first two columns of the relative rotation matrix. The grip slot stores the next grip value. Turn the wrist in place and only rotation changes. Reach straight ahead with the wrist steady and only translation changes.</figcaption>
   </figure>
 </div>
 <section class="ev-exhibit" aria-labelledby="ev-gallery-title">
