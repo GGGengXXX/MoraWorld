@@ -844,7 +844,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <h3>From a gripper trace to a full scene</h3>
 <p class="mw-feature-lead">A trace shows where the gripper moves. The grey-box layers add the arm, then the object it touches, and finally the surfaces that support them. The first RGB frame supplies the scene’s appearance.</p>
 </div>
-<link rel="stylesheet" href="assets-control/control.css">
+<link rel="stylesheet" href="assets-control/control.css?v=2">
 <div class="mc-method" aria-labelledby="mc-method-title">
   <h4 id="mc-method-title" class="mw-figure-title">Four levels of visual control</h4>
 
@@ -869,6 +869,59 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </div>
 <p class="mw-feature-detail" id="method-conditions">A frozen video encoder compresses the visual guide to latents. H3 aligns the reference and target patches by time and image position, giving the model a spatial cue where each arm or object is visible. A trace gives that cue at the end effector. Adding geometry extends it to the arm, the object in contact, and the surrounding surfaces.</p>
 </div>
+
+<figure id="method-reference-video" class="mc-reference-flow" aria-labelledby="mc-reference-title">
+  <h4 id="mc-reference-title" class="mw-figure-title">How H3 reads the reference video</h4>
+  <ol class="mc-reference-steps" role="list">
+    <li>
+      <h5>Tokenize the reference</h5>
+      <div class="mc-reference-chain">
+        <div class="mc-reference-node">Reference video</div>
+        <span class="mc-reference-arrow" aria-hidden="true">↓</span>
+        <div class="mc-reference-node">Video VAE + patches</div>
+        <span class="mc-reference-arrow" aria-hidden="true">↓</span>
+        <div class="mc-reference-node mc-reference-source">Reference tokens <small>2 Hz time grid</small></div>
+      </div>
+    </li>
+    <li>
+      <span class="mc-reference-next" aria-hidden="true"></span>
+      <h5>Position encoding</h5>
+      <div class="mc-reference-match">
+        <div class="mc-reference-node mc-reference-source">
+          <span class="mc-reference-patch" aria-hidden="true"></span>
+          Reference patch
+        </div>
+        <div class="mc-reference-coordinates">Same <code>(t, y, x)</code> Matching view</div>
+        <div class="mc-reference-node mc-reference-target">
+          <span class="mc-reference-patch" aria-hidden="true"></span>
+          Target patch
+        </div>
+      </div>
+      <p><strong>3D RoPE</strong> rotates queries and keys by time, patch row, and column.</p>
+      <p><strong>Camera PRoPE</strong> uses camera pose and intrinsics to transform the camera-aware channels of queries, keys, and values.</p>
+    </li>
+    <li>
+      <span class="mc-reference-next" aria-hidden="true"></span>
+      <h5>Joint self-attention</h5>
+      <div class="mc-reference-attention">
+        <div>
+          <div class="mc-reference-label">Query</div>
+          <div class="mc-reference-node mc-reference-target">Noisy RGB patch</div>
+        </div>
+        <span class="mc-reference-arrow" aria-hidden="true">→</span>
+        <div>
+          <div class="mc-reference-label">Keys and values</div>
+          <ul class="mc-reference-context" role="list">
+            <li class="mc-reference-node mc-reference-source">Reference tokens</li>
+            <li class="mc-reference-node mc-reference-target">Noisy RGB</li>
+            <li class="mc-reference-node">First RGB frame + text</li>
+          </ul>
+        </div>
+      </div>
+      <p>The query scores keys across the shared window and mixes their values to update the RGB patch.</p>
+    </li>
+  </ol>
+</figure>
 
 <section id="control-demo" class="mc-demo" data-layout="multi" aria-labelledby="mc-demo-title">
   <header class="mc-head">
