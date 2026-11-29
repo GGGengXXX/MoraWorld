@@ -2057,16 +2057,13 @@ warmMemory.observe(q('#memory-gallery'));
 </div>
 </section>
 
-<section id="back" class="mw-chapter" aria-labelledby="mw-back-title">
-<div class="mw-chapter-content">
-<header class="mw-chapter-heading">
-  <p class="mw-chapter-label">Robots</p>
-  <h2 id="mw-back-title">Take it back to the robot</h2>
-  <p class="mw-chapter-deck">A single demonstration shows the robot placing fruit in one arrangement. To train for a different arrangement, we reconstruct the task, run it with the objects in new positions, and pair the rendered camera views with the actions that produced them.</p>
-</header>
+<section id="back" aria-labelledby="mw-back-title" style="border-top: 1px solid #1F242B">
+<div style="max-width: 1120px; margin: 0 auto; padding: 120px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #A582FF">03</p>
+<h2 id="mw-back-title" style="margin: 12px 0 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(2.25rem, 4.5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em">Take it back to the robot</h2>
 
 <style>
-#omp-introduction .omp-description{max-width:none;margin:14px 0 0;padding-bottom:3px;color:#A6ACB8;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(0.9rem,1.4vw,1rem);line-height:1.65;text-wrap:pretty}
+#omp-introduction .omp-description{max-width:none;margin:14px 0 0;padding-bottom:3px;color:#A6ACB8;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(0.9rem,1.4vw,1rem);line-height:1.65;white-space:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#443a56 transparent}
 #omp-introduction .omp-harness{font-weight:500}
 #omp-introduction .omp-brand-name{color:#937CBD}
 #omp-introduction .omp-harness-name{color:#E58161}
@@ -2077,10 +2074,21 @@ warmMemory.observe(q('#memory-gallery'));
 }
 @keyframes omp-spectrum-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){#omp-introduction .omp-spectrum{animation:none}}
+#back .omp-blog{max-width:780px;margin:44px auto 0;color:#C9CED6;font:400 16px/1.74 Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+#back .omp-blog-kicker{margin:0 0 8px;color:#A582FF;font:500 11px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+#back .omp-blog h3{margin:0 0 20px;color:#ECEEF1;font:600 clamp(1.35rem,2.4vw,1.75rem)/1.25 'Space Grotesk',Inter,sans-serif;letter-spacing:-.025em}
+#back .omp-blog-steps{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+#back .omp-blog-steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 14px;margin:0 -14px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:background .18s ease,border-color .18s ease}#back .omp-blog-steps li:hover{background:#11141A;border-color:#222731}#back .omp-blog-steps li:focus-visible{outline:2px solid #A582FF;outline-offset:2px}#back .omp-step-jump{display:inline-block;margin-left:8px;color:#A582FF;font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;opacity:.75;transition:opacity .18s}#back .omp-blog-steps li:hover .omp-step-jump{opacity:1}
+#back .omp-blog-num{color:#A582FF;font:500 12px/1.6 'JetBrains Mono',ui-monospace,monospace}
+#back .omp-blog-steps p{margin:0;text-wrap:pretty}
+#back .omp-blog strong{color:#ECEEF1;font-weight:600}
+#back .omp-outlook{max-width:780px;margin:38px auto 0;padding:18px 22px;border-left:2px solid #A582FF;border-radius:0 12px 12px 0;background:#101317;color:#C9CED6;font:400 15.5px/1.72 Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+#back .omp-outlook p{margin:6px 0 0;text-wrap:pretty}
+@media(max-width:760px){#back .omp-blog{margin-top:32px;font-size:15px}#back .omp-blog-steps li{grid-template-columns:22px minmax(0,1fr);gap:9px}#back .omp-outlook{margin-top:28px;padding:15px 16px;font-size:14.5px}}
 </style>
 <div id="omp-introduction" style="margin-top:32px">
 <h3 style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.25em;margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:500;line-height:1.35;letter-spacing:-0.025em"><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#DED6EB">One</span><span style="color:#C4A7ED;opacity:0.6">→</span><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#C4A7ED">Many</span><span style="color:#A779EF;opacity:0.75">→</span><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#A779EF">Photorealistic</span></h3>
-<p class="omp-description"><span class="omp-harness"><img class="omp-harness-icon" src="assets/showcase/moraworld-robot-mark-jade.png" width="128" height="128" alt="" loading="lazy"><span class="omp-brand-name">MoraWorld</span> <span class="omp-harness-name">Harness</span></span> turns one demonstration into diverse photorealistic trajectories for <span class="omp-spectrum">Customizable Real2Sim2Real</span>.</p>
+<p class="omp-description"><span class="omp-harness"><img class="omp-harness-icon" src="assets/showcase/moraworld-robot-mark-jade.png" width="128" height="128" alt="" loading="lazy"><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></span> turns one demonstration into diverse photorealistic trajectories for <span class="omp-spectrum">Customizable Real2Sim2Real</span>.</p>
 </div>
 <div id="real-world-deployment" style="margin-top: 48px; scroll-margin-top: 78px">
 <div class="mw-section-story" id="method-trajectories">
@@ -2088,7 +2096,7 @@ warmMemory.observe(q('#memory-gallery'));
   <p>The Harness fits object position, orientation, and scale by projecting the reconstructed scene into the top and wrist cameras and comparing silhouettes. The demonstrated task becomes a program with approach, grasp, transfer, and release defined relative to the objects. When the basket moves, rerunning the program recomputes the transfer and release for the new location.</p>
   <p>PhysX computes contacts and object motion for each new arrangement. The export keeps three grey-box camera views, robot states, and actions on a common timeline. The MoraWorld renderer uses the grey-box views for geometry and an RGB reference for appearance. At each instant, the rendered observation can then be paired with the corresponding action from the simulator to train a vision-based policy.</p>
 </div>
-<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html?v=current-media-20261129-pipeline-grid-harness-mark-inset#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html?v=omp-public-merge-20261129#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 <script>
 (()=>{
@@ -2122,9 +2130,8 @@ warmMemory.observe(q('#memory-gallery'));
  }
  frame.addEventListener('load', showDeployment);
  window.addEventListener('hashchange', showDeployment);
- document.addEventListener('click', event => {
-  if (location.hash !== deploymentHash || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (!(event.target instanceof Element) || !event.target.closest('a[href="' + deploymentHash + '"]')) return;
+ document.querySelector('a[href="' + deploymentHash + '"]').addEventListener('click', event => {
+  if (location.hash !== deploymentHash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   showDeployment();
  });
@@ -2132,22 +2139,12 @@ warmMemory.observe(q('#memory-gallery'));
 })();
 </script>
 
-<div id="real-world-results" class="mw-feature-boundary">
-<div class="mw-section-story" id="method-hardware">
-  <h3>Evaluating policies on a real robot</h3>
-  <p>We ran 60 scored trials on a real robot across two tasks, sorting fruit and placing a bottle on a tray. For each task, we tested five layouts and ran each policy twice per layout.</p>
-  <div class="mw-hardware-details">
-    <div>
-      <h4>Training data</h4>
-      <p>For each task, we compare three training sets. <strong>Real</strong> uses 25 collected demonstrations, <strong>OMP</strong> uses 25 photorealistic trajectories generated by MoraWorld, and <strong>Real + OMP</strong> combines the two sets. The generated trajectories pair rendered camera views with synchronized simulator actions as training targets.</p>
-    </div>
-    <div>
-      <h4>Policy checkpoints</h4>
-      <p>For fruit sorting, all three conditions use a fine-tuned <strong>π<sub>0.5</sub></strong> vision-language-action policy evaluated at <strong>2,000 training steps</strong>. The mixed-data policy for bottle placement also uses a 2,000-step π<sub>0.5</sub> checkpoint. The results below show success rates and full recordings for all scored trials.</p>
-    </div>
-  </div>
+
+
+<div id="real-world-results" style="margin-top:72px;padding-top:32px;border-top:1px solid #252932">
+<div id="method-hardware" style="scroll-margin-top:78px">
+<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html?v=omp-public-merge-20261129" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
-<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 <script>
 (()=>{
@@ -2163,6 +2160,11 @@ warmMemory.observe(q('#memory-gallery'));
  new IntersectionObserver(entries=>{for(const e of entries)frame.contentWindow?.postMessage({type:'moraworld-results-visible',visible:e.isIntersecting},'*')}).observe(frame);
 })();
 </script>
+
+<aside class="omp-outlook" aria-label="Looking ahead">
+ <p class="omp-blog-kicker" style="margin-bottom:4px">Looking ahead</p>
+ <p><strong>Building a compounding embodied data flywheel.</strong> Each completed task leaves behind calibrated 3D scenes, executable task programs, physics-verified trajectories, and multi-view visual data. Looking ahead, feeding real-robot failure layouts directly back into <strong>OMP Harness</strong> closes an iterative loop—targeting weak spatial configurations on each cycle so a single demonstration compounds into a growing library of reusable embodied experience.</p>
+</aside>
 
 <section id="policy-curves" class="mw-feature-boundary" aria-labelledby="pe-heading">
 <h3 id="pe-heading">How closely simulation matches real-world results</h3>
