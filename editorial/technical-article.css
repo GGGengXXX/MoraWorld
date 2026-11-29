@@ -108,7 +108,6 @@
 #embodiment-showcase { scroll-margin-top: 5rem; }
 #bring .mw-article-feature :is(.mc-method, .ev-eef) { padding: clamp(.9rem, 1.5vw, 1.25rem); }
 #bring .mw-feature-detail a { color: #cfc4f2; text-underline-offset: .2em; }
-#embodiment-showcase .ev-eef-group dt { flex-wrap: wrap; }
 #bring .mw-figure-title { margin-bottom: .85rem; }
 #bring .mw-feature-heading > .mw-feature-detail { margin-block-start: .8em; }
 #bring .mw-article-feature .mw-figure-caption { font-size: .875rem; line-height: 1.5; margin-top: .85rem; padding-left: .7rem; }

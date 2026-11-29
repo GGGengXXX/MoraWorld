@@ -38,6 +38,7 @@
 .ev-head h3 span { color: #a582ff; }
 .ev-head > p:last-child { margin: 12px 0 0; color: #d5d9df; font-size: 1rem; line-height: 1.7; }
 .ev-eef {
+  container: eef / inline-size;
   min-width: 0;
   padding: clamp(16px, 2.4vw, 26px);
   border: 1px solid var(--ev-line);
@@ -103,15 +104,15 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 3px 10px;
-  flex-wrap: wrap;
+  gap: 6px;
   margin: 0 0 9px;
-  font-size: .78rem;
+  white-space: nowrap;
+  font-size: .75rem;
 }
 .ev-eef-frame span { color: #dec9ff; font-weight: 600; }
 .ev-eef-vector {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(36px, 1.25fr);
+  grid-template-columns: minmax(min-content, 3fr) minmax(min-content, 6fr) minmax(min-content, 1.25fr);
   gap: 6px;
   margin: 0;
 }
@@ -127,6 +128,7 @@
   color: var(--ev-eef-ink);
   font-size: .72rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 .ev-eef-group dt span { color: var(--ev-soft); font: 500 .59rem/1.2 'JetBrains Mono', ui-monospace, monospace; }
 .ev-eef-group dd { margin: 0; }
@@ -251,10 +253,12 @@
 .ev-credit small { color: var(--ev-soft); font: .65rem/1.25 'JetBrains Mono', ui-monospace, monospace; }
 .ev-task { color: var(--ev-ink); font-size: clamp(.86rem, 1.4vw, 1.07rem); }
 
-@media (max-width: 900px) {
+@container eef (width < 30.5rem) {
   .ev-eef-flow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .ev-eef-sources { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ev-eef-arrow { justify-self: center; transform: rotate(90deg); }
+}
+@media (max-width: 900px) {
   .ev-models { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
@@ -264,6 +268,7 @@
 @media (max-width: 540px) {
   .ev-eef-sources li { flex-direction: column; align-items: center; gap: 3px; padding: 4px; text-align: center; }
   .ev-eef-action { padding: 8px; }
+  .ev-eef-frame { font-size: clamp(.65rem, 4cqi, .7rem); }
   .ev-eef-vector { gap: 4px; }
   .ev-eef-group dt { gap: 3px; font-size: .65rem; }
   .ev-eef-values { font-size: .65rem; }
