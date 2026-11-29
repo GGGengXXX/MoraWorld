@@ -6,15 +6,9 @@
   const chapters = [...figure.querySelectorAll('.cm-phases button')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const clock = figure.querySelector('#cm-time');
+  const anchorFrame = figure.querySelector('.cm-bank-anchor');
   const writtenFrame = figure.querySelector('.cm-saved-frame');
-  const photoStack = figure.querySelector('.cm-bank-photo');
-  const recall = figure.querySelector('#cm-history-packet');
-  const motion = figure.querySelector('#cm-motion-packet');
-  const output = figure.querySelector('#cm-output-packet');
-  const historyLine = figure.querySelector('#cm-history-line');
-  const recentLine = figure.querySelector('#cm-recent-line');
-  const historyLength = historyLine.getTotalLength();
-  const recentLength = recentLine.getTotalLength();
+  const bankLabel = figure.querySelector('[data-cm-bank-frame]');
 
   // Times refer to the 15 fps shoe cabinet rollout. The chunk beginning at
   // frame 204 retrieves generated frame 13 as its first memory entry.
@@ -28,13 +22,6 @@
   let inView = false;
   let wantsPlay = !reducedMotion.matches;
   let tick = 0;
-
-  function movePacket(packet, line, length, fraction, show) {
-    packet.setAttribute('opacity', show ? '1' : '0');
-    if (!show) return;
-    const point = line.getPointAtLength(length * fraction);
-    packet.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ')');
-  }
 
   function draw() {
     const time = pendingSeek ?? video.currentTime;
@@ -52,17 +39,12 @@
     chapters[index].style.setProperty('--progress', fraction.toFixed(3));
     const stamp = time.toFixed(1) + ' s';
     if (clock.textContent !== stamp) clock.textContent = stamp;
-    const written = Math.min(1, time / (13 / 15));
-    writtenFrame.setAttribute('opacity', time >= 13 / 15 ? '1' : '0');
-    photoStack.setAttribute('transform', 'translate(' + (1 - written) * 7 + ' ' + (written - 1) * 6 + ')');
-    // These moving markers illustrate the two inputs. They share the same
-    // pause, seek and visibility behavior as the generated camera view.
-    const cycle = (elapsed / 2.4) % 1;
-    movePacket(recall, historyLine, historyLength, cycle / 0.74, index === 2 && cycle < 0.74);
-    const emitted = index === 2 && cycle >= 0.74;
-    output.setAttribute('opacity', emitted ? '1' : '0');
-    if (emitted) output.setAttribute('cx', 372 + 23 * (cycle - 0.74) / 0.26);
-    movePacket(motion, recentLine, recentLength, (time / 1.6) % 1, index > 0);
+    const frameStored = time >= 13 / 15;
+    if (writtenFrame.hidden === frameStored) {
+      writtenFrame.hidden = !frameStored;
+      anchorFrame.hidden = frameStored;
+      bankLabel.textContent = frameStored ? 'Frame 13' : 'Frame 0';
+    }
   }
 
   function schedule() {
