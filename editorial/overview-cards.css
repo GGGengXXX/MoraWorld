@@ -35,18 +35,6 @@
     radial-gradient(ellipse at 50% 66%, color-mix(in srgb, var(--story-accent) 14%, #151521), #131520 73%, #10121a);
 }
 
-.mw-overview-card-media::before {
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(rgb(183 166 230 / 7%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(183 166 230 / 7%) 1px, transparent 1px);
-  background-position: center center;
-  background-size: 18px 18px;
-  mask-image: radial-gradient(ellipse at center, #000, transparent 83%);
-  pointer-events: none;
-  content: '';
-}
-
 .mw-overview-card-media canvas {
   position: absolute;
   inset: 0;
