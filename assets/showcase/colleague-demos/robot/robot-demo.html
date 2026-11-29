@@ -153,13 +153,21 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 @media(prefers-reduced-motion:reduce){.hero-stack .hero-comparison{transition:none}}
 </style>
 <style>
-.hero-insight{max-width:950px;width:calc(100% - 48px);margin:0 auto 56px;color:#A3AAB5;font-size:clamp(16px,1.5vw,19px);font-weight:400;line-height:1.7;text-align:center;text-wrap:pretty}.hero-insight span{color:#E2E5EA;font-weight:500}
+.hero-insight,
 .pipeline-notes {
-  width: 100%;
-  max-width: 950px;
-  margin: 0 auto clamp(32px, 4vw, 52px);
+  width: min(100%, 880px);
+  margin: 0 auto clamp(30px, 4vw, 44px);
+}
+.hero-insight {
+  color: #A3AAB5;
+  font: 400 clamp(16px, 1.5vw, 19px)/1.7 Inter, sans-serif;
+  text-align: center;
+  text-wrap: pretty;
+}
+.hero-insight span {color: #E2E5EA; font-weight: 500}
+.pipeline-notes {
   color: #C5CBD5;
-  font: 400 clamp(16px, 1.55vw, 18px)/1.65 Inter, sans-serif;
+  font: 400 clamp(16px, 1.55vw, 18px)/1.6 Inter, sans-serif;
 }
 .pipeline-notes h2 {
   margin: 0;
@@ -167,11 +175,11 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
   font: 600 clamp(23px, 2.6vw, 30px)/1.25 'Space Grotesk', Inter, sans-serif;
   letter-spacing: -.02em;
 }
-.pipeline-notes ol {margin: 1em 0 0; padding-inline-start: 1.6em; list-style: decimal}
-.pipeline-notes li + li {margin-block-start: .9em}
+.pipeline-notes ol {margin: clamp(16px, 2vw, 22px) 0 0; padding-inline-start: 1.3em; list-style: decimal}
+.pipeline-notes li + li {margin-block-start: clamp(12px, 1.4vw, 18px)}
 .pipeline-notes li::marker {color: #C4A7ED; font-weight: 600}
-.pipeline-notes h3 {margin: 0; color: #EDF0F6; font: 600 1em/1.45 'Space Grotesk', Inter, sans-serif}
-.pipeline-notes p {margin: .18em 0 0; text-wrap: pretty}
+.pipeline-notes h3 {margin: 0; color: #EDF0F6; font: 600 1em/1.4 'Space Grotesk', Inter, sans-serif}
+.pipeline-notes p {margin: .25em 0 0; text-wrap: pretty}
 </style>
 </head>
 <body>
