@@ -5,7 +5,6 @@
   const playButton = figure.querySelector('#cm-play');
   const chapters = [...figure.querySelectorAll('.cm-phases button')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const caption = figure.querySelector('#cm-caption');
   const clock = figure.querySelector('#cm-time');
   const writtenFrame = figure.querySelector('.cm-saved-frame');
   const photoStack = figure.querySelector('.cm-bank-photo');
@@ -20,12 +19,9 @@
   // Times refer to the 15 fps shoe cabinet rollout. The chunk beginning at
   // frame 204 retrieves generated frame 13 as its first memory entry.
   const stages = [
-    { key: 'store', start: 0, jump: 0, rate: 0.5,
-      text: 'The cabinet view enters memory with its camera pose.' },
-    { key: 'reach', start: 20 / 15, jump: 108 / 15, rate: 1.75,
-      text: 'Recent frames and actions guide the reach toward the slippers.' },
-    { key: 'return', start: 204 / 15, jump: 210 / 15, rate: 1,
-      text: 'At 13.6 s, the return pose retrieves the cabinet view from 0.9 s.' }
+    { key: 'store', start: 0, jump: 0, rate: 0.5 },
+    { key: 'reach', start: 20 / 15, jump: 108 / 15, rate: 1.75 },
+    { key: 'return', start: 204 / 15, jump: 210 / 15, rate: 1 }
   ];
   let active = -1;
   let pendingSeek = null;
@@ -47,7 +43,6 @@
     if (index !== active) {
       active = index;
       figure.dataset.phase = stage.key;
-      caption.textContent = stage.text;
       chapters.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
       video.playbackRate = stage.rate;
     }
@@ -87,16 +82,31 @@
     playButton.title = label;
   }
 
+  let clipReady;
   function loadVideo() {
-    if (!video.hasAttribute('src')) video.src = video.dataset.src;
+    // This short replay must also support random access on static preview servers.
+    if (!clipReady) {
+      clipReady = fetch(video.dataset.src, { priority: 'high' })
+        .then(response => {
+          if (!response.ok) throw new Error('Replay unavailable');
+          return response.blob();
+        })
+        .then(blob => URL.createObjectURL(blob))
+        .catch(() => video.dataset.src)
+        .then(source => {
+          video.preload = 'auto';
+          video.src = source;
+        });
+    }
+    return clipReady;
   }
 
-  function synchronize() {
+  async function synchronize() {
+    if (inView && !document.hidden && wantsPlay) await loadVideo();
     if (!inView || document.hidden || !wantsPlay) {
       video.pause();
       return;
     }
-    loadVideo();
     video.play().catch(error => {
       if (error.name === 'NotAllowedError') wantsPlay = false;
       setControl();
@@ -104,6 +114,8 @@
   }
 
   chapters.forEach((button, index) => button.addEventListener('click', () => {
+    wantsPlay = false;
+    video.pause();
     const target = stages[index].jump;
     if (video.readyState >= 1) {
       video.currentTime = target;
@@ -113,6 +125,12 @@
     }
     draw();
   }));
+  figure.querySelector('.cm-trace').addEventListener('toggle', event => {
+    if (event.currentTarget.open) {
+      wantsPlay = false;
+      video.pause();
+    }
+  });
   playButton.addEventListener('click', () => {
     wantsPlay = video.paused;
     synchronize();
