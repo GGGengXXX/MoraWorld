@@ -564,7 +564,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </style>
 <link rel="stylesheet" href="editorial/overview-cards.css?v=11">
 <link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
-<link rel="stylesheet" href="editorial/technical-article.css?v=22">
+<link rel="stylesheet" href="editorial/technical-article.css?v=23">
 <script defer src="editorial/overview-cards.js?v=loop-app-flow-2"></script>
 </head>
 <body>
@@ -2353,8 +2353,9 @@ warmMemory.observe(q('#memory-gallery'));
     </figure>
     <div class="mw-section-story" id="method-next-chunk">
       <h3>How H3 predicts the next chunk</h3>
-      <p>During training, H3 mixes the target video latents with noise and learns the velocity field that takes the mixture toward the clean latents. At generation time, the sampler starts each chunk from noise and follows the predicted field while conditioning on the first RGB frame, the selected control signal, and the camera geometry. The video decoder turns the clean latents back into RGB frames.</p>
-      <p>At the chunk boundary, the newly generated latents become history. Causal attention lets H3 read the completed chunks as it predicts the next one, so a grasp can continue across the boundary. The same dependence can propagate an error, such as a misplaced gripper. Viewpoint memory adds a way to recover older scene details when a landmark returns to the frame.</p>
+      <p>H3 generates one chunk at a time in latent space, a compressed representation of the video frames. During training, it mixes target video latents with noise and learns a velocity field that points toward the clean latents. At generation time, the sampler starts each target chunk from noise and follows that field in steps. The video decoder then turns the resulting latents into RGB frames.</p>
+      <p>The inputs guide different parts of the prediction. The first RGB frame anchors the scene’s appearance. A gripper trace or grey-box render provides visual guidance for the current chunk, while robot actions modulate the transformer blocks directly. Camera poses and intrinsics condition attention so the model can relate the head and wrist views.</p>
+      <p>At a chunk boundary, the newly generated latents join the recent history. Causal attention lets the next chunk read that history, so a grasp can continue across the boundary. A misplaced gripper can carry forward in the same way. When a landmark returns after its earlier appearance has fallen outside the recent window, viewpoint memory can retrieve older views based on how much of the same 3D space they cover.</p>
     </div>
   </div>
 </section>
