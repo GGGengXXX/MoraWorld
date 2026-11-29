@@ -66,10 +66,14 @@
   #method-training, #method-mobile, #method-trajectories, #method-hardware, #method-streaming,
   #method-next-chunk, #policy-real-sim > .mw-section-story
 ) > p,
-#moraworld-article #method-hardware > .mw-hardware-details,
-#moraworld-article #method-streaming > .mw-stream-profile {
+#moraworld-article #method-hardware > .mw-hardware-details {
   margin-inline-start: 0;
   max-inline-size: var(--prose-measure);
+}
+
+#moraworld-article #method-streaming > .mw-stream-profile {
+  margin-inline-start: 0;
+  max-inline-size: clamp(38rem, 88%, 44rem);
 }
 
 #moraworld-article .mw-hardware-details {
@@ -105,19 +109,25 @@
 
 .mw-stream-profile {
   --stream-table-size: 1rem;
-  margin-block: 1.4rem 0;
+  margin-block: 1.25rem 0;
   color: var(--prose-color);
-  font: 400 var(--prose-size)/1.5 var(--prose-face);
+  font: 400 var(--prose-size)/1.45 var(--prose-face);
 }
 
 .mw-stream-profile table { width: 100%; border-collapse: collapse; font-size: var(--stream-table-size); }
-.mw-stream-profile caption { text-align: start; padding-bottom: .75rem; font-weight: 600; color: #eceff5; }
-.mw-stream-profile :is(th, td) { padding: .55rem .45rem; border-bottom: 1px solid #363741; }
+.mw-stream-profile caption { text-align: start; padding-block-end: .55rem; font-weight: 600; color: #eceff5; }
+.mw-stream-profile :is(th, td) { padding: .42rem .5rem; border-bottom: 1px solid #363741; }
 .mw-stream-profile th { font-weight: 500; }
+.mw-stream-profile thead th { color: #b5bdca; font-size: .875em; }
 .mw-stream-profile :is(th, td):first-child { text-align: start; padding-inline-start: 0; }
 .mw-stream-profile :is(th, td):nth-child(n+2) { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .mw-stream-profile small, .mw-stream-profile figcaption { color: #b5bdca; font-size: .9em; }
-.mw-stream-profile figcaption { margin-top: .75rem; font-size: calc(var(--stream-table-size) * .9); }
+.mw-stream-profile figcaption {
+  margin-block-start: .65rem;
+  font-size: calc(var(--stream-table-size) * .9);
+  text-wrap: pretty;
+}
+
 @media (max-width: 660px) {
   #moraworld-article .mw-section-story { --story-start: .5rem; --story-end: .25rem; }
   .mw-stream-profile { --stream-table-size: .9375rem; }
