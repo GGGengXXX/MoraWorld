@@ -2353,11 +2353,11 @@ warmMemory.observe(q('#memory-gallery'));
     </figure>
     <div class="mw-section-story" id="method-next-chunk">
       <h3>From noise to video</h3>
-      <p>Each chunk starts as noise. H3 denoises it in latent space, then a video decoder turns it into RGB frames.</p>
+      <p>H3 generates video in latent space, a compressed representation of the frames. The flow sampler starts each chunk from noise and refines it over several steps. A video decoder then turns the resulting latents into RGB frames.</p>
       <h3>Control motion and viewpoint</h3>
-      <p>The first RGB frame anchors appearance. Visual references, robot actions, and camera poses guide what moves and how it is seen.</p>
+      <p>The first RGB frame anchors the scene’s appearance. A projected gripper trace shows where the gripper should move, while a fuller grey-box render can also show objects and support surfaces. Robot actions and camera poses separately guide the robot’s motion and how it appears in each view.</p>
       <h3>Maintain continuity across chunks</h3>
-      <p>Recent chunks carry motion forward. When the camera revisits a landmark, viewpoint memory can retrieve older views to recover scene details.</p>
+      <p>The latents from a finished chunk become context for the next one, letting a grasp continue across the boundary. When the camera returns to a landmark that is no longer in the recent history, viewpoint memory can retrieve earlier views that cover the same area.</p>
     </div>
   </div>
 </section>
