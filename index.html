@@ -82,6 +82,31 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 .stay-method-trigger strong {display: block; font-size: 14px; font-weight: 600}
 .stay-method-trigger small {display: block; margin-top: 3px; color: #A3AAB5; font-size: 12px}
 .stay-method-trigger > svg {width: 16px; height: 16px; color: #C9B8FF}
+.stay-method-flow {
+  grid-column: 1 / -1;
+  display: grid;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #363342;
+  border-radius: 8px;
+  background: #11141A;
+  color: #DBD7E5;
+  font: 500 12px/1.35 Inter, sans-serif;
+  text-align: center;
+}
+.stay-method-flow-title {margin-bottom: 6px; color: #EEEAF7; font-weight: 600; text-align: left}
+.stay-method-flow-inputs {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px}
+.stay-method-flow-inputs > span,
+.stay-method-flow-retrieval,
+.stay-method-flow-output {
+  padding: 4px 5px;
+  border-radius: 4px;
+  background: #1E222B;
+}
+.stay-method-flow-arrow {color: #B39AE7; line-height: 1.2}
+.stay-method-flow-retrieval {background: #2D2640; color: #E2D2FF}
+.stay-method-flow-output {font-weight: 600}
+.stay-method-flow-output > span {display: block; margin-top: 1px; color: #AEB4C1; font-size: 11px; font-weight: 400}
 .stay-method-trigger:focus-visible,
 .stay-method-close:focus-visible {outline: 2px solid #A582FF; outline-offset: 2px}
 .stay-method-dialog {
@@ -1486,7 +1511,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   <div class="mw-feature-heading">
     <h3 id="mem-title"><span>Look away</span> and come back</h3>
     <p class="stay-feature-copy">Watch what happens when the camera leaves a landmark and returns. Both runs use the same camera path and robot actions, with viewpoint memory enabled in one run.</p>
-    <p class="stay-feature-copy">H3 stores visual features with their camera poses. To generate the next video chunk, H3 retrieves earlier views based on how much of the same 3D space they cover as the target camera views. It uses the retrieved features alongside recent frames and robot actions. In the shoe-cabinet example, watch the cabinet and countertop as the camera looks back up.</p>
+    <p class="stay-feature-copy">Viewpoint memory stores visual features together with their camera poses and intrinsics. Before generating a new chunk, the model retrieves older views that overlap the target cameras’ coverage in 3D. The video transformer uses those views alongside recent frames and robot actions. As the camera looks back up, watch what reappears around the cabinet and countertop.</p>
   </div>
   <button type="button" class="stay-method-trigger" id="memory-method-trigger" aria-haspopup="dialog" aria-controls="memory-method-dialog">
     <img src="assets/showcase/memory-originals/thumbnails/galaxea_9636eca52052-on-f0.webp"
@@ -1496,6 +1521,20 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M9 2h5v5M14 2 9 7M7 14H2V9M2 14l5-5"/>
     </svg>
+    <span class="stay-method-flow" aria-hidden="true">
+      <span class="stay-method-flow-title">Memory architecture</span>
+      <span class="stay-method-flow-inputs">
+        <span>Viewpoint bank</span>
+        <span>Target camera views</span>
+      </span>
+      <span class="stay-method-flow-arrow">↓</span>
+      <span class="stay-method-flow-retrieval">Retrieve views by 3D overlap</span>
+      <span class="stay-method-flow-arrow">↓</span>
+      <span class="stay-method-flow-output">
+        Video transformer → Next chunk
+        <span>with recent frames and robot actions</span>
+      </span>
+    </span>
   </button>
 </header>
 <dialog class="stay-method-dialog" id="memory-method-dialog" aria-labelledby="memory-architecture">
