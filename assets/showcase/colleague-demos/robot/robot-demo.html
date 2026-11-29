@@ -582,6 +582,7 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 </style>
 <style>.board-bar b:before{display:none}.omp-mark{display:inline-block;width:1.6em;height:1.6em;margin-right:.35em;vertical-align:middle}</style>
 <link rel="stylesheet" href="../../../../editorial/prose.css?v=1">
+<link rel="stylesheet" href="../../../../editorial/brand.css?v=1">
 </head>
 <body>
 <!-- ICONS_START -->
@@ -611,13 +612,13 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 <div class="hero-blog mw-prose-group" aria-label="Chapter overview">
  <div class="hero-tldr"><b>TL;DR</b> — One real demonstration becomes an aligned 3D task, diverse physics-verified layouts, and photorealistic multi-view data that transfers back to real hardware.</div>
  <p class="mw-prose">Above, a real dual-arm robot (left) and <strong>MoraWorld Renderer</strong> (right) execute nearly identical motions in the fruit-sorting task. A single demonstration shows what to do and how to make contact, yet stays tied to one arrangement of objects.</p>
- <p class="mw-prose"><strong>OMP (One → Many → Photorealistic)</strong> turns that single demonstration into a reusable data engine. <strong>OMP Harness</strong> rebuilds the scene into an executable, physics-verified task across diverse layouts, and <strong>MoraWorld Renderer</strong> renders matching visual rollouts ready for real-robot policy learning.</p>
+ <p class="mw-prose"><strong>OMP (One → Many → Photorealistic)</strong> turns that single demonstration into a reusable data engine. <strong class="omp-harness"><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></strong> rebuilds the scene into an executable, physics-verified task across diverse layouts, and <strong>MoraWorld Renderer</strong> renders matching visual rollouts ready for real-robot policy learning.</p>
 </div>
 <div class="intro"><div><div class="eyebrow">ONE DEMONSTRATION. MANY POSSIBILITIES.</div><h1>From one demonstration to the real world.</h1></div><span class="task-chip"><i></i>Fruit sorting</span></div>
 <section class="pipeline-notes" aria-labelledby="pipeline-notes-title">
   <h2 id="pipeline-notes-title">From demonstration to deployment</h2>
   <ol role="list">
-    <li><h3>Align and verify</h3><p class="mw-prose">For the fruit-sorting task, <strong>OMP Harness</strong> fits 3D object templates to demonstration silhouettes from calibrated top and dual-wrist views—cutting contour error from <strong>7.97 px to 4.55 px</strong> and lifting mask IoU from <strong>0.626 to 0.773</strong>. A coding agent compiles the interaction into a geometric task program executed in <strong>PhysX</strong> (4 ms), using contact and collision feedback for targeted repair and confirming every pass with an independent fresh reset. <a class="pipeline-jump" href="#whitebox" data-omp-stage="whitebox" aria-label="View Whitebox Generation">View <span aria-hidden="true">↓</span></a></p>
+    <li><h3>Align and verify</h3><p class="mw-prose">For the fruit-sorting task, <strong class="omp-harness"><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></strong> fits 3D object templates to demonstration silhouettes from calibrated top and dual-wrist views—cutting contour error from <strong>7.97 px to 4.55 px</strong> and lifting mask IoU from <strong>0.626 to 0.773</strong>. A coding agent compiles the interaction into a geometric task program executed in <strong>PhysX</strong> (4 ms), using contact and collision feedback for targeted repair and confirming every pass with an independent fresh reset. <a class="pipeline-jump" href="#whitebox" data-omp-stage="whitebox" aria-label="View Whitebox Generation">View <span aria-hidden="true">↓</span></a></p>
     </li>
     <li><h3>Designable layout diversity</h3><p class="mw-prose">Expanding the task across <strong>diverse layouts</strong> varies object and container positions alongside asymmetric orientations like the banana and woven basket. Each arrangement changes reach distance, wrist angle, and clearance, turning spatial diversity into a controllable lever where every new layout teaches a distinct observation-to-action mapping. <a class="pipeline-jump" href="#layouts" data-omp-stage="layouts" aria-label="View Layout Diversity">View <span aria-hidden="true">↓</span></a></p>
     </li>
@@ -644,7 +645,7 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 </section>
 <!-- RENDER_VIEWS_END -->
 <section class="agent-board" id="agentBoard" hidden aria-label="Whitebox generation workflow">
- <div class="board-bar"><span><b><img class="omp-mark" src="../../moraworld-robot-mark-jade.png" width="128" height="128" alt="">OMP Harness</b><span class="board-slash">/</span>Whitebox Generation</span><span class="board-hint">Click any stage to jump</span><span class="recorded-pill"></span></div>
+ <div class="board-bar"><span><b class="omp-harness"><img class="omp-mark" src="../../moraworld-robot-mark-jade.png" width="128" height="128" alt=""><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></b><span class="board-slash">/</span>Whitebox Generation</span><span class="board-hint">Click any stage to jump</span><span class="recorded-pill"></span></div>
  <div class="agent-flow" id="agentFlow"><svg class="flow-wires" id="flowWires" aria-hidden="true"></svg>
   <article class="flow-card agent-card">
    <h3><span class="panel-title"><span class="flow-number">1</span>Agent</span><span class="card-symbol"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span></h3>
@@ -859,7 +860,7 @@ function load(){
  $('stageTitle').innerHTML=chapterId()==='layouts'?'':'<small>'+esc(c.sub).replace('One ','<span class="story-emphasis">One</span> ')+'</small>';
  document.querySelectorAll('[data-step]').forEach(b=>{const on=+b.dataset.step===index;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'step':'false')});
  src(p,chapterId()==='render'&&mode==='white'?'white_p017_mobact_20261128':c.file);if(chapterId()==='render'&&mode==='compare')src(s,'white_p017_mobact_20261128');options();
- $('caption').innerHTML=chapterId()==='whitebox'?'<div class="whitebox-phases">'+['Alignment','Planning','Physics','Whitebox'].map((n,i)=>`<button class="whitebox-phase" data-wb-phase="${i}" data-time="${[0,8.1,12,43.6][i]}"><i>0${i+1}</i>${n}</button>`).join('')+'</div>':['layouts','render'].includes(c.id)?'<strong><img class="omp-mark" src="../../moraworld-robot-mark-jade.png" width="128" height="128" alt="">OMP Harness</strong><span class="caption-slash"> / </span>'+esc(c.title):esc(c.note);
+ $('caption').innerHTML=chapterId()==='whitebox'?'<div class="whitebox-phases">'+['Alignment','Planning','Physics','Whitebox'].map((n,i)=>`<button class="whitebox-phase" data-wb-phase="${i}" data-time="${[0,8.1,12,43.6][i]}"><i>0${i+1}</i>${n}</button>`).join('')+'</div>':['layouts','render'].includes(c.id)?'<strong class="omp-harness"><img class="omp-mark" src="../../moraworld-robot-mark-jade.png" width="128" height="128" alt=""><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></strong><span class="caption-slash"> / </span>'+esc(c.title):esc(c.note);
  $('caption').querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{p.currentTime=+b.dataset.time;start()});
  $('nextTitle').textContent=index===chapters.length-1?'Back to whitebox generation':'Next · '+chapters[index+1].title;
  $('progress').value=0;$('time').textContent='0:00 / 0:00';

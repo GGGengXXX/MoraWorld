@@ -561,6 +561,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <link rel="stylesheet" href="editorial/technical-article.css?v=prose-20261129">
 <script defer src="editorial/overview-cards.js?v=iso-4"></script>
 <link rel="stylesheet" href="editorial/prose.css?v=1">
+<link rel="stylesheet" href="editorial/brand.css?v=1">
 </head>
 <body>
   <div class="mw-cover__nav">
@@ -2066,8 +2067,6 @@ warmMemory.observe(q('#memory-gallery'));
 <style>
 #omp-introduction .omp-description{max-width:none;margin:14px 0 0;padding-bottom:3px;color:#A6ACB8;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(0.9rem,1.4vw,1rem);line-height:1.65;white-space:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#443a56 transparent}
 #omp-introduction .omp-harness{font-weight:500}
-#omp-introduction .omp-brand-name{color:#937CBD}
-#omp-introduction .omp-harness-name{color:#E58161}
 #omp-introduction .omp-harness-icon{display:inline-block;width:1.75em;height:1.75em;margin-right:0.3em;vertical-align:-0.45em}
 #omp-introduction .omp-spectrum{font-weight:600;color:#C4A7ED}
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
@@ -2097,7 +2096,7 @@ warmMemory.observe(q('#memory-gallery'));
   <p class="mw-prose">The Harness fits object position, orientation, and scale by projecting the reconstructed scene into the top and wrist cameras and comparing silhouettes. The demonstrated task becomes a program with approach, grasp, transfer, and release defined relative to the objects. When the basket moves, rerunning the program recomputes the transfer and release for the new location.</p>
   <p class="mw-prose">PhysX computes contacts and object motion for each new arrangement. The export keeps three grey-box camera views, robot states, and actions on a common timeline. The MoraWorld renderer uses the grey-box views for geometry and an RGB reference for appearance. At each instant, the rendered observation can then be paired with the corresponding action from the simulator to train a vision-based policy.</p>
 </div>
-<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html?v=prose-20261129#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html?v=omp-brand-20261129#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 <script>
 (()=>{
@@ -2150,7 +2149,7 @@ warmMemory.observe(q('#memory-gallery'));
 
 <div id="real-world-results" style="margin-top:72px;padding-top:32px;border-top:1px solid #252932">
 <div id="method-hardware" style="scroll-margin-top:78px">
-<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html?v=prose-20261129" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html?v=copy-20261129" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 </div>
 <script>
@@ -2170,7 +2169,7 @@ warmMemory.observe(q('#memory-gallery'));
 
 <aside class="omp-outlook mw-prose-group" aria-label="Looking ahead">
  <p class="omp-blog-kicker" style="margin-bottom:4px">Looking ahead</p>
- <p class="mw-prose"><strong>Building a compounding embodied data flywheel.</strong> Each completed task leaves behind calibrated 3D scenes, executable task programs, physics-verified trajectories, and multi-view visual data. Looking ahead, feeding real-robot failure layouts directly back into <strong>OMP Harness</strong> closes an iterative loop—targeting weak spatial configurations on each cycle so a single demonstration compounds into a growing library of reusable embodied experience.</p>
+ <p class="mw-prose"><strong>Building a compounding embodied data flywheel.</strong> Each completed task leaves behind calibrated 3D scenes, executable task programs, physics-verified trajectories, and multi-view visual data. Looking ahead, feeding real-robot failure layouts directly back into <strong class="omp-harness"><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></strong> closes an iterative loop—targeting weak spatial configurations on each cycle so a single demonstration compounds into a growing library of reusable embodied experience.</p>
 </aside>
 
 <section id="policy-curves" class="mw-feature-boundary" aria-labelledby="pe-heading">
