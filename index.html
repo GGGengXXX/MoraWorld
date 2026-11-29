@@ -549,7 +549,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   <li><a class="mw-rail-chapter" href="#top" title="Overview"><span class="mw-rail-num" aria-hidden="true">01</span><span class="mw-rail-name">Overview</span></a>
   </li>
   <li><a class="mw-rail-chapter" href="#data" title="Data"><span class="mw-rail-num" aria-hidden="true">02</span><span class="mw-rail-name">Data</span></a>
-    <ul><li><a href="#method-training" title="Training windows">Training windows</a></li><li><a href="#data-white-clay-title" title="White clay">White clay</a></li><li><a href="#data-memory-title" title="Memory">Memory</a></li></ul>
+    <ul><li><a href="#method-training" title="Data design">Data design</a></li><li><a href="#data-white-clay-title" title="White clay">White clay</a></li><li><a href="#data-memory-title" title="Memory">Memory</a></li></ul>
   </li>
   <li><a class="mw-rail-chapter" href="#bring" title="Control"><span class="mw-rail-num" aria-hidden="true">03</span><span class="mw-rail-name">Control</span></a>
     <ul><li><a href="#visual-control" title="Visual control">Visual control</a></li><li><a href="#embodiment-showcase" title="Embodiments">Embodiments</a></li><li><a href="#mobile-showcase" title="Mobile motion">Mobile motion</a></li></ul>
@@ -741,9 +741,10 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
       <p class="mw-footnote">Total hours count unique human and robot footage. White-clay renders, revisits, and failures are reported separately and may share source recordings.</p>
 
       <div class="mw-section-story" id="method-training">
-        <h3>What goes into one training example?</h3>
-        <p>One H3 recipe pairs 73 frames at 832 × 480 with a gripper trace or a grey-box render. The recorded RGB is encoded into training targets once, so the same clip can be paired with different visual guides. In the stacking example below, adding the bowls and table changes what the model is told about the contact while the target footage stays fixed.</p>
-        <p><span id="method-views">For a three-camera grasp, the loader slices the head and both wrist views over the same interval and supplies each view’s first RGB frame and camera poses. H3 sees the wrist close on the object at the same instant that the head camera sees where the contact happens in the scene.</span></p>
+        <h3>How we designed the training mix</h3>
+        <p>The pretraining mix brings together more than 5,000 hours of footage from eight sources. First-person human video broadens the range of everyday interactions. Real and simulated robot trajectories add single-arm, dual-arm, and mobile embodiments, including sequences where the robot moves through the scene and manipulates objects in the same task.</p>
+        <p>We rendered geometry in layers for more than 17,000 episodes. In the bowl-stacking example below, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
+        <p>Thousands of recorded failures show what happens when an action falls short, such as a stapler slipping after the gripper closes. We also draw on six collections of camera paths that leave and return to the same place. Those revisits show which scene details should persist after a landmark goes out of view.</p>
       </div>
       <div class="mw-closeup-head"><h3>Up close</h3><p>Examples from four parts of the training mix.</p></div>
       <nav class="mw-study-nav" aria-label="Training data examples">
