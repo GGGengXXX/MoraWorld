@@ -2098,7 +2098,8 @@ warmMemory.observe(q('#memory-gallery'));
 <div id="real-world-results" style="margin-top:72px;padding-top:32px;border-top:1px solid #252932">
 <div class="mw-section-story" id="method-hardware">
   <h3>Evaluating policies on a real robot</h3>
-  <p>Three policies share the same architecture. One trains on 25 collected demonstrations, one on 25 generated trajectories, and the third on both sets. Each task has five layouts, with two planned attempts per policy on each. Reported success rates use completed trials. The runs let you see where a trial succeeds or fails, from the grasp through the release.</p>
+  <p>We ran 60 scored trials on a real robot across two tasks, sorting fruit and placing a bottle on a tray. For each task, we tested five layouts and ran each policy twice per layout.</p>
+  <p>The three policies share the same architecture. One was trained on real demonstrations, one on generated trajectories, and one on both. See the success rates below and watch every scored trial, from grasp to release.</p>
 </div>
 <iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
