@@ -658,7 +658,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
         <dl class="mw-overview-features">
           <div><dt><a href="#omp-introduction">Agentic data synthesis</a></dt><dd>Vary scene layouts and appearances while keeping the demonstrated actions.</dd></div>
           <div><dt><a href="#policy-real-sim">Policy evaluation</a></dt><dd>Compare policy behavior on matched tasks in simulation.</dd></div>
-          <div><dt><a href="#real-world-results">Real-robot trials</a></dt><dd>Compare policies trained on real, generated, or mixed demonstrations.</dd></div>
+          <div><dt><a href="#real-world-deployment">Real-robot trials</a></dt><dd>Compare policies trained on real, generated, or mixed demonstrations.</dd></div>
         </dl>
       </div>
     </article>
@@ -1875,7 +1875,7 @@ warmMemory.observe(q('#memory-gallery'));
 <h3 style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.25em;margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:500;line-height:1.35;letter-spacing:-0.025em"><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#DED6EB">One</span><span style="color:#C4A7ED;opacity:0.6">→</span><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#C4A7ED">Many</span><span style="color:#A779EF;opacity:0.75">→</span><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#A779EF">Photorealistic</span></h3>
 <p class="omp-description"><span class="omp-harness"><svg class="omp-harness-icon" viewBox="0 0 16 24" aria-hidden="true"><g transform="rotate(15 8 12)"><rect x="3" y="2" width="10" height="20" rx="5" fill="#E58161"/><path d="M3 12V7a5 5 0 0 1 10 0v5Z" fill="#937CBD"/></g></svg><span class="omp-brand-name">MoraWorld</span> <span class="omp-harness-name">Harness</span></span> turns one demonstration into diverse photorealistic trajectories for <span class="omp-spectrum">Customizable Real2Sim2Real</span>.</p>
 </div>
-<div style="margin-top: 48px">
+<div id="real-world-deployment" style="margin-top: 48px; scroll-margin-top: 78px">
 <iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html?hero=mobactworld-p017#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 <script>
@@ -1891,6 +1891,31 @@ warmMemory.observe(q('#memory-gallery'));
   if(Number.isFinite(height)&&height>=300&&height<=6000){frame.style.height=Math.ceil(height)+'px';schedule()}
  });
  new IntersectionObserver(entries=>{for(const entry of entries)frame.contentWindow?.postMessage({type:'moraworld-demo-visible',visible:entry.isIntersecting},'*')}).observe(frame);
+
+ const deploymentAnchor = frame.parentElement;
+ const deploymentHash = '#' + deploymentAnchor.id;
+ function showDeployment() {
+  if (location.hash !== deploymentHash) return;
+  const steps = frame.contentDocument?.getElementById('steps');
+  if (!steps?.firstElementChild) return;
+  const demo = frame.contentWindow;
+  if (demo.location.hash !== '#deployment') {
+   const chapterUrl = new URL(demo.location.href);
+   chapterUrl.hash = 'deployment';
+   demo.location.replace(chapterUrl.href);
+  }
+  const margin = parseFloat(getComputedStyle(deploymentAnchor).scrollMarginTop);
+  const stepTop = frame.getBoundingClientRect().top + steps.getBoundingClientRect().top;
+  window.scrollBy({top: stepTop - margin, behavior: 'instant'});
+ }
+ frame.addEventListener('load', showDeployment);
+ window.addEventListener('hashchange', showDeployment);
+ document.querySelector('a[href="' + deploymentHash + '"]').addEventListener('click', event => {
+  if (location.hash !== deploymentHash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  showDeployment();
+ });
+ showDeployment();
 })();
 </script>
 
