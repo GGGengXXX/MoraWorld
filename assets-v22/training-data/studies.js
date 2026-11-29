@@ -23,6 +23,11 @@ export function initializeFilms(wall, sync) {
     const base = Math.floor(level);
     function lane(index, opacity) {
       context.globalAlpha = opacity;
+    // Draw at the clip's own resolution; the canvas is scaled to fit by CSS.
+    if (proxy.width !== Math.round(width) || proxy.height !== video.videoHeight) {
+      proxy.width = Math.round(width);
+      proxy.height = video.videoHeight;
+    }
       context.drawImage(video, (index + 1) * width, 0, width, video.videoHeight,
         0, 0, proxy.width, proxy.height);
     }
@@ -163,29 +168,4 @@ export function initializeFilms(wall, sync) {
   steps.forEach(step => step.querySelector('button').addEventListener('click', () => {
     if (attempt.readyState >= 1) attempt.currentTime = Number(step.querySelector('button').dataset.t);
   }));
-}
-
-// Up close folds like an accordion: one panel open, the others collapse to labelled strips.
-{
-  const fold = document.querySelector('.mw-training-wall');
-  const panels = [...fold.querySelectorAll(':scope > .mw-cell')];
-  const OPEN = 7.8;
-  function measure() {
-    const gaps = parseFloat(getComputedStyle(fold).columnGap) || 0;
-    const free = fold.clientWidth - gaps * (panels.length - 1);
-    fold.style.setProperty('--open-w', Math.round(free * OPEN / (OPEN + panels.length - 1)) + 'px');
-  }
-  function open(panel) {
-    panels.forEach(p => {
-      const isOpen = p === panel;
-      p.classList.toggle('mw-open', isOpen);
-      p.querySelector('.mw-tab').setAttribute('aria-expanded', String(isOpen));
-      p.querySelector('.mw-cell-body').inert = !isOpen;
-    });
-    fold.dispatchEvent(new Event('mw-fold'));
-  }
-  panels.forEach(p => p.querySelector('.mw-tab').addEventListener('click', () => open(p)));
-  new ResizeObserver(measure).observe(fold);
-  measure();
-  open(panels.find(p => p.classList.contains('mw-open')) || panels[0]);
 }
