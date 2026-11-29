@@ -50,7 +50,37 @@
 #moraworld-article .mw-section-story > p + p { margin-block-start: 1.12em; }
 #moraworld-article .mw-section-note { margin-block: 1rem 1.65rem; }
 
-#moraworld-article #practice-overview {
+#moraworld-article /* Keep long-form explanations on one shared, gently inset reading line. */
+#moraworld-article .mw-section-story {
+  --story-start: clamp(.5rem, 4vw, 3.5rem);
+  --story-end: clamp(.5rem, 2vw, 1.5rem);
+}
+
+#moraworld-article .mw-section-story > :is(p, dl, .mw-stream-profile) {
+  margin-inline: var(--story-start) var(--story-end);
+  max-inline-size: none;
+}
+
+.mw-stream-profile {
+  margin-block: 1.4rem 0;
+  color: var(--prose-color);
+  font: 400 1rem/1.5 var(--prose-face);
+}
+
+.mw-stream-profile table { width: 100%; border-collapse: collapse; }
+.mw-stream-profile caption { text-align: start; padding-bottom: .75rem; font-weight: 600; color: #eceff5; }
+.mw-stream-profile :is(th, td) { padding: .55rem .45rem; border-bottom: 1px solid #363741; }
+.mw-stream-profile th { font-weight: 500; }
+.mw-stream-profile :is(th, td):first-child { text-align: start; padding-inline-start: 0; }
+.mw-stream-profile :is(th, td):nth-child(n+2) { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mw-stream-profile small, .mw-stream-profile figcaption { color: #b5bdca; font-size: .9em; }
+.mw-stream-profile figcaption { margin-top: .75rem; }
+@media (max-width: 660px) {
+  #moraworld-article .mw-section-story { --story-start: .5rem; --story-end: .25rem; }
+  .mw-stream-profile { font-size: .9375rem; }
+}
+
+#practice-overview {
   margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
   border-top: 1px solid #2a3038;
   padding-block-start: clamp(1.75rem, 4vw, 3.25rem);

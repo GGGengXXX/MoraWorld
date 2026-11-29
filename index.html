@@ -564,7 +564,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </style>
 <link rel="stylesheet" href="editorial/overview-cards.css?v=11">
 <link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
-<link rel="stylesheet" href="editorial/technical-article.css?v=19">
+<link rel="stylesheet" href="editorial/technical-article.css?v=20">
 <script defer src="editorial/overview-cards.js?v=loop-app-flow-2"></script>
 </head>
 <body>
@@ -1995,8 +1995,19 @@ warmMemory.observe(q('#memory-gallery'));
   <div class="mw-section-story" id="method-streaming">
     <h3>How MoraWorld streams interactive video</h3>
     <p>MoraWorld builds on the 33B-parameter generative transformer in MiniMax H3. For live control, we adapt and distill the model to generate short video chunks in fewer denoising steps. Each chunk provides context for the next. Training on its own predictions prepares the distilled model to continue from generated history during a live session.</p>
-    <p>For each 17-frame chunk, denoising takes a median of <strong>241 ms</strong> and 245 ms at P95. With input preparation and TAE decoding included, chunk generation takes a median of <strong>262 ms</strong> and 266 ms at P95.</p>
-    <p>From pressing Start to receiving the first inference metadata on the client takes about 0.4–0.5 seconds. During control, the software estimates a median of <strong>663 ms</strong> and a P95 of <strong>669 ms</strong> from a controller action to visible motion. That last interval measures the feedback the operator can use to steer.</p>
+    <p>The server prepares the control inputs for a 17-frame chunk, denoises the video in latent space, then decodes the latents into RGB frames with the TAE decoder. Fewer denoising steps shorten the most expensive part of that sequence. For the operator, the relevant interval starts earlier, at the controller input, and ends when the motion becomes visible.</p>
+    <figure class="mw-stream-profile">
+      <table>
+        <caption>Timing a live session with SGF4700 and controller actions sampled at 45 Hz</caption>
+        <thead><tr><th scope="col">Measured interval</th><th scope="col">Median</th><th scope="col"><abbr title="95th percentile">P95</abbr></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Denoising one chunk</th><td>241 ms</td><td>245 ms</td></tr>
+          <tr><th scope="row">Preparing, denoising and decoding one chunk</th><td>262 ms</td><td>266 ms</td></tr>
+          <tr><th scope="row">Controller input to visible motion <small>(software estimate)</small></th><td>663 ms</td><td>669 ms</td></tr>
+        </tbody>
+      </table>
+      <figcaption>On startup, the client received the first inference metadata about 0.4–0.5 s after the operator pressed Start. Once the session was running, the longest estimated input-to-motion interval was 742 ms.</figcaption>
+    </figure>
   </div>
   <iframe id="showcase-teleop" src="assets/showcase/colleague-demos/teleop/long.html?player=5" loading="lazy" title="Synchronized VR teleoperation recordings" allow="autoplay; fullscreen" allowfullscreen></iframe>
   <script>
