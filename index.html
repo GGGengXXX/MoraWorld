@@ -2363,7 +2363,7 @@ warmMemory.observe(q('#memory-gallery'));
     </figure>
     <div class="mw-section-story" id="method-next-chunk">
       <h3>From noise to video</h3>
-      <p>MoraWorld starts each video chunk from noise. Its MiniMax H3 backbone works in latent space, a compressed representation of video. During training, the model learns a velocity field from mixtures of clean video latents and noise. At generation time, the sampler follows that field from noise toward clean latents, which the video decoder turns into RGB frames.</p>
+      <p>MoraWorld starts each video chunk from noise. The video model works in latent space, a compressed representation of video. During training, it learns a velocity field from mixtures of clean video latents and noise. At generation time, the sampler follows that field from noise toward clean latents, which the video decoder turns into RGB frames.</p>
       <h3>Control motion and viewpoint</h3>
       <p>The first RGB frame establishes what the scene looks like. A projected gripper trace shows the intended path, and a grey-box render can also show objects and support surfaces. Robot commands steer the transformer through adaptive layer normalization. Camera poses and intrinsics guide attention across the head and wrist views.</p>
       <h3>Maintain continuity across chunks</h3>
