@@ -789,8 +789,8 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 
       <div class="mw-section-story" id="method-training">
         <h3>How we designed the training mix</h3>
-        <p>We built the mix to capture variation in who acts, what the cameras see, and how an interaction unfolds. First-person human video covers everyday manipulation. Real and simulated robot trajectories span single-arm, dual-arm, and mobile systems, including tasks that combine navigation and object handling.</p>
-        <p>We rendered geometry in layers for more than 17,000 episodes. In the bowl-stacking example below, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
+        <p>MoraWorld’s training mix brings together first-person human video, real and simulated robot trajectories, layered 3D guides, recorded failures, and camera revisits. It spans everyday human manipulation and tasks performed by single-arm, dual-arm, and mobile robots, including sequences that combine navigation and object handling.</p>
+        <p>For visual control, we rendered layered white-clay guides for 17,541 task episodes. In the bowl-stacking example below, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
         <p>Thousands of recorded failures show what happens when an action falls short, such as a stapler slipping after the gripper closes. We also draw on six collections of camera paths that leave and return to the same place. Those revisits show which scene details should persist after a landmark goes out of view.</p>
       </div>
       <div class="mw-closeup-head"><h3>Up close</h3><p>Examples from four parts of the training mix.</p></div>
