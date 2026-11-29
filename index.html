@@ -1992,7 +1992,7 @@ warmMemory.observe(q('#memory-gallery'));
     <p>The server prepares the control inputs for a 17-frame chunk, denoises the video in latent space, then decodes the latents into RGB frames with the TAE decoder. Fewer denoising steps shorten the most expensive part of that sequence. For the operator, the relevant interval starts earlier, at the controller input, and ends when the motion becomes visible.</p>
     <figure class="mw-stream-profile">
       <table>
-        <caption>Timing a live session with SGF4700 and controller actions sampled at 45 Hz</caption>
+        <caption>Timing a live session with controller actions sampled at 45 Hz</caption>
         <thead><tr><th scope="col">Measured interval</th><th scope="col">Median</th><th scope="col"><abbr title="95th percentile">P95</abbr></th></tr></thead>
         <tbody>
           <tr><th scope="row">Denoising one chunk</th><td>241 ms</td><td>245 ms</td></tr>
