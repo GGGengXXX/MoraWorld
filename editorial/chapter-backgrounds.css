@@ -27,6 +27,13 @@
   --chapter-base: #141116;
 }
 
+#paper {
+  --chapter-light: 161 135 214;
+  --chapter-label: #cdb8fb;
+  --chapter-top: #171622;
+  --chapter-base: #101117;
+}
+
 #moraworld-article > .mw-chapter {
   position: relative;
   --chapter-depth: clamp(310px, 31vw, 510px);
@@ -106,6 +113,76 @@
 
 #how .h3-wrap { padding-top: var(--chapter-inset); }
 #how .h3-heading { display: block; margin-bottom: 26px; }
+
+.mw-next-cards {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+  margin: clamp(26px, 4vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mw-next-card {
+  --next-accent: #c8b0ef;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid #2e303c;
+  border-radius: 17px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--next-accent) 7%, #181a22), #12141a 70%);
+}
+
+.mw-next-card:nth-child(2) { --next-accent: #a8d9d3; }
+.mw-next-card:nth-child(3) { --next-accent: #e2b9cc; }
+
+.mw-next-card::before {
+  width: 25px;
+  height: 2px;
+  margin-bottom: 18px;
+  border-radius: 2px;
+  background: var(--next-accent);
+  content: '';
+}
+
+.mw-next-card h3 {
+  margin: 0;
+  color: #eceef1;
+  font: 600 clamp(1.35rem, 2.2vw, 1.72rem)/1.15 'Space Grotesk', Inter, sans-serif;
+  letter-spacing: -.035em;
+}
+
+.mw-next-card p {
+  flex: 1;
+  margin: 12px 0 20px;
+  color: #b3b8c5;
+  font-size: 15px;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.mw-next-card a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #2e303c;
+  color: var(--next-accent);
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mw-next-card a:is(:hover, :focus-visible) { color: #f1edf8; text-decoration: underline; }
+.mw-next-card a:focus-visible { outline: 2px solid var(--next-accent); outline-offset: 3px; }
+
+@media (max-width: 810px) {
+  .mw-next-cards { grid-template-columns: minmax(0, 1fr); }
+  .mw-next-card p { max-width: 60ch; }
+}
 
 #data .mw-training { background: #0e1218; }
 #data .mw-scale { --mw-bg: #0e1218; }

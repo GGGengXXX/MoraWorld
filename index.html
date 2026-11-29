@@ -473,7 +473,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 }
 :is(#top, #overview, #take, #bring, #stay, #back, #how, #memory-demo, #real-time,
     #embodiment-showcase, #control-demo, #mobile-showcase, #long-horizon,
-    #omp-introduction, #real-world-results) {
+    #omp-introduction, #real-world-results, #paper) {
   scroll-margin-top: 78px;
 }
 #cover:focus { outline: none; }
@@ -536,7 +536,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 }
 </style>
 <link rel="stylesheet" href="editorial/overview-cards.css?v=10">
-<link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=3">
+<link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
 <script defer src="editorial/overview-cards.js?v=loop-app-flow-2"></script>
 </head>
 <body>
@@ -2122,72 +2122,30 @@ warmMemory.observe(q('#memory-gallery'));
   </div>
 </section>
 
-<section id="paper" style="border-top: 1px solid #1F242B">
-<div style="max-width: 1120px; margin: 0 auto; padding: 120px 24px 96px">
-<style>
-  #paper .mw-whats-next {
-    padding: clamp(24px, 4.5vw, 50px);
-    border: 1px solid #252628;
-    border-radius: 28px;
-    background: #121313;
-    font-family: Inter, sans-serif;
-  }
-  #paper .mw-whats-next__eyebrow {
-    margin: 0;
-    color: #A3AAB5;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  #paper .mw-whats-next h2 {
-    margin: clamp(18px, 3vw, 32px) 0 0;
-    color: #F7F7F8;
-    font-size: clamp(1.85rem, 3.5vw, 2.65rem);
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.035em;
-  }
-  #paper .mw-whats-next__copy {
-    margin: clamp(18px, 3vw, 30px) 0 0;
-    color: #C6C8CE;
-    font-size: clamp(1.0625rem, 1.9vw, 1.35rem);
-    line-height: 1.65;
-  }
-  #paper .mw-whats-next__steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin: clamp(24px, 3.6vw, 40px) 0 0;
-    padding: clamp(24px, 3.5vw, 38px) 0 0;
-    border-top: 1px solid #424346;
-    list-style: none;
-    color: #F7F7F8;
-    font-size: clamp(1rem, 2vw, 1.35rem);
-    font-weight: 500;
-    line-height: 1.35;
-  }
-  #paper .mw-whats-next__number {
-    display: block;
-    margin-bottom: 6px;
-    color: #A3AAB5;
-    font-size: 0.875rem;
-    font-weight: 400;
-  }
-  @media (max-width: 620px) {
-    #paper .mw-whats-next__steps { grid-template-columns: 1fr; }
-  }
-</style>
-<div class="mw-whats-next">
-  <p class="mw-whats-next__eyebrow">What’s next</p>
-  <h2>Beyond generating worlds.</h2>
-  <p class="mw-whats-next__copy">We want robots to practice in worlds that remember what they’ve changed, even after they leave and come back. MoraWorld is a step toward that vision. The next question is how much that practice helps robots handle unfamiliar situations on real hardware.</p>
-  <ol class="mw-whats-next__steps" role="list">
-    <li><span class="mw-whats-next__number" aria-hidden="true">01</span>Create worlds.</li>
-    <li><span class="mw-whats-next__number" aria-hidden="true">02</span>Experience worlds.</li>
-    <li><span class="mw-whats-next__number" aria-hidden="true">03</span>Learn from worlds.</li>
-  </ol>
-</div>
+<section id="paper" class="mw-chapter" aria-labelledby="mw-next-title">
+<div class="mw-chapter-content">
+<header class="mw-chapter-heading">
+  <p class="mw-chapter-label">What’s next</p>
+  <h2 id="mw-next-title">Beyond generating worlds.</h2>
+  <p class="mw-chapter-deck">A robot should be able to practice a task in a new room, make a mistake, and try again. With MoraWorld, we want to give robots that range of experience and measure which kinds of practice make them more capable on real hardware.</p>
+</header>
+<ol class="mw-next-cards" role="list">
+  <li class="mw-next-card">
+    <h3>Create worlds.</h3>
+    <p>Start with a real demonstration and build variations in the layout, objects, and robot setup. The challenge is to keep the actions physically plausible as the scene changes.</p>
+    <a href="#omp-introduction">See scene variations <span aria-hidden="true">→</span></a>
+  </li>
+  <li class="mw-next-card">
+    <h3>Experience worlds.</h3>
+    <p>A robot can put an object down, leave the room, and return later. We want to test whether the object stays where the robot left it and whether the head and wrist views agree.</p>
+    <a href="#memory-demo">See the memory demo <span aria-hidden="true">→</span></a>
+  </li>
+  <li class="mw-next-card">
+    <h3>Learn from worlds.</h3>
+    <p>Use closed-loop rollouts to find where policies fail and train them to recover. Then test whether that practice helps real robots handle unfamiliar objects and layouts.</p>
+    <a href="#policy-real-sim">See policy evaluation <span aria-hidden="true">→</span></a>
+  </li>
+</ol>
 <div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 280px; min-width: 0">
 <p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; color: #7E8794">TEAM</p>
