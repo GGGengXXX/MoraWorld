@@ -2108,8 +2108,9 @@ warmMemory.observe(q('#memory-gallery'));
  }
  frame.addEventListener('load', showDeployment);
  window.addEventListener('hashchange', showDeployment);
- document.querySelector('a[href="' + deploymentHash + '"]').addEventListener('click', event => {
-  if (location.hash !== deploymentHash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+ document.addEventListener('click', event => {
+  if (location.hash !== deploymentHash || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!(event.target instanceof Element) || !event.target.closest('a[href="' + deploymentHash + '"]')) return;
   event.preventDefault();
   showDeployment();
  });
@@ -2383,7 +2384,7 @@ warmMemory.observe(q('#memory-gallery'));
   <li class="mw-next-card">
     <h3>Learn from worlds.</h3>
     <p>A missed grasp on hardware can tell us what a policy needs to practice. We want to replay that failure in closed-loop rollouts, vary the starting layout, and train on the recoveries. The next test is to give the real robot an unfamiliar object or arrangement and measure whether it succeeds more often.</p>
-    <a href="#policy-real-sim">See policy evaluation <span aria-hidden="true">→</span></a>
+    <a href="#real-world-deployment">See real-world deployment <span aria-hidden="true">→</span></a>
   </li>
 </ol>
 <div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 40px">
