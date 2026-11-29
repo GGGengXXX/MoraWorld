@@ -4,6 +4,9 @@ const presentation = document.querySelector('#data .mw-training');
 const featured = presentation.querySelector('.mw-training-wall');
 const studies = Array.from(featured.querySelectorAll(':scope > .mw-cell'));
 const shots = Array.from(featured.querySelectorAll('video'));
+const studyTriggers = Array.from(presentation.querySelectorAll('.mw-study-trigger'));
+const closeButton = featured.querySelector('.mw-study-close');
+let activeStudy = null;
 const visibleStudies = new Set();
 const scale = presentation.querySelector('.mw-scale');
 const canvas = presentation.querySelector('.mw-wall');
@@ -210,7 +213,7 @@ function playIfPaused(video) {
 function sync() {
   const active = wantsPlayback && !document.hidden;
   for (const video of shots) {
-    if (active && visibleStudies.has(video.closest('.mw-cell')) && video.readyState >= 2) playIfPaused(video);
+    if (active && visibleStudies.has(activeStudy) && activeStudy.contains(video) && video.readyState >= 2) playIfPaused(video);
     else video.pause();
   }
   if (atlasVisible && active) loadTexture();
@@ -246,8 +249,7 @@ function countUp(element, delay = 0) {
 // Fade sections in as they arrive; without JavaScript everything stays visible.
 const revealTargets = [
   presentation.querySelector('.mw-intro'), scale,
-  ...legendButtons, presentation.querySelector('.mw-footnote'),
-  presentation.querySelector('.mw-closeup-head'), ...studies
+  ...legendButtons, presentation.querySelector('.mw-footnote')
 ];
 if (!motionPreference.matches) {
   const reveal = new IntersectionObserver(entries => {
@@ -262,9 +264,56 @@ if (!motionPreference.matches) {
     }
   }, { rootMargin: '0px 0px -12% 0px' });
   legendButtons.forEach((button, i) => button.style.setProperty('--d', (i * .08).toFixed(2)));
-  studies.forEach((cell, i) => cell.style.setProperty('--d', ((i % 2) * .1).toFixed(2)));
   for (const target of revealTargets) { target.classList.add('mw-reveal'); reveal.observe(target); }
 }
+
+function displayStudy(study) {
+  activeStudy = study;
+  if (study) study.prepend(closeButton);
+  featured.hidden = !study;
+  for (const cell of studies) cell.hidden = cell !== study;
+  for (const trigger of studyTriggers) {
+    trigger.setAttribute('aria-expanded', String(trigger.hash === '#' + study?.id));
+  }
+  sync();
+}
+
+function showLinkedStudy() {
+  const target = document.getElementById(location.hash.slice(1));
+  const study = studies.find(cell => cell.contains(target));
+  displayStudy(study);
+  if (!study) return;
+  requestAnimationFrame(() => {
+    if (activeStudy !== study) return;
+    study.focus({ preventScroll: true });
+    study.scrollIntoView({ block: 'start' });
+  });
+}
+
+function closeStudy() {
+  const trigger = studyTriggers.find(link => link.hash === '#' + activeStudy.id);
+  history.replaceState(history.state, '', '#method-training');
+  displayStudy(null);
+  trigger?.focus();
+}
+
+for (const trigger of studyTriggers) {
+  trigger.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (trigger.hash === '#' + activeStudy?.id) {
+      closeStudy();
+      return;
+    }
+    if (location.hash !== trigger.hash) history.pushState(history.state, '', trigger.hash);
+    showLinkedStudy();
+  });
+}
+closeButton.addEventListener('click', closeStudy);
+featured.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeStudy();
+});
+window.addEventListener('hashchange', showLinkedStudy);
 
 initializeFilms(featured, sync);
 playToggle.onclick = () => { wantsPlayback = !wantsPlayback; sync(); };
@@ -318,4 +367,4 @@ for (const study of studies) {
 }
 visibility.observe(scale);
 layout();
-sync();
+showLinkedStudy();
