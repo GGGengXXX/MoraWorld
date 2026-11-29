@@ -62,7 +62,7 @@
 }
 
 #moraworld-article :is(
-  #method-trajectories, #method-hardware, #method-streaming,
+  #method-mobile, #method-trajectories, #method-hardware, #method-streaming,
   #method-next-chunk, #policy-real-sim > .mw-section-story
 ) > p {
   margin-inline-start: 0;
