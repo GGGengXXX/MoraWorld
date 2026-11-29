@@ -114,6 +114,27 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   cursor: pointer;
 }
 .stay-method-close:hover {background: #27242F}
+@media (min-width: 960px) {
+  .stay-memory-heading {
+    grid-template-columns: minmax(0, 1fr) clamp(270px, 24vw, 312px);
+  }
+  .stay-method-trigger {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) 18px;
+    gap: 10px 12px;
+    padding: 12px;
+    border-color: #484457;
+  }
+  .stay-method-trigger img {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.1;
+  }
+  .stay-method-trigger strong {font-size: 15px}
+  .stay-method-trigger small {font-size: 13px}
+  .stay-method-trigger > svg {width: 18px; height: 18px}
+}
 @media (max-width: 620px) {
   .stay-memory-heading {grid-template-columns: minmax(0, 1fr)}
   .stay-method-trigger {justify-self: start}
@@ -1468,7 +1489,9 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <p class="stay-feature-copy">H3 stores visual features with their camera poses. To generate the next video chunk, H3 retrieves earlier views based on how much of the same 3D space they cover as the target camera views. It uses the retrieved features alongside recent frames and robot actions. In the shoe-cabinet example, watch the cabinet and countertop as the camera looks back up.</p>
   </div>
   <button type="button" class="stay-method-trigger" id="memory-method-trigger" aria-haspopup="dialog" aria-controls="memory-method-dialog">
-    <img src="assets/showcase/memory-originals/thumbnails/galaxea_9636eca52052-on-f0.webp" alt="" width="72" height="44" loading="lazy">
+    <img src="assets/showcase/memory-originals/thumbnails/galaxea_9636eca52052-on-f0.webp"
+         srcset="assets/showcase/memory-originals/thumbnails/galaxea_9636eca52052-on-f0.webp 160w, assets/showcase/memory-originals/galaxea_9636eca52052-on-f0.webp 832w"
+         sizes="(min-width: 960px) 286px, 72px" alt="" width="72" height="44" loading="lazy">
     <span><strong>Viewpoint memory</strong><small>Technical approach</small></span>
     <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M9 2h5v5M14 2 9 7M7 14H2V9M2 14l5-5"/>
