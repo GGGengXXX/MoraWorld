@@ -172,6 +172,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   letter-spacing: -.01em;
   text-wrap: balance;
 }
+:is(#motion-title, #mem-title, #realtime-title) > span {color:#a582ff}
 #showcase-teleop{display:block;width:100%;height:520px;border:0;color-scheme:dark}
 #back #omp-introduction .omp-description{white-space:normal;overflow:visible}
 @media(max-width:760px){#memory-demo .memory-method-showcase{grid-template-columns:1fr;gap:15px}.memory-method-showcase em{display:inline}.memory-method-showcase a{margin-top:6px}#showcase-teleop{height:750px}}
@@ -1402,7 +1403,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <link rel="stylesheet" href="assets/showcase/mobile-rollouts/feature.css?v=16">
 <section id="mobile-showcase" class="motion-gallery mw-feature-boundary" data-rollout-focus data-loop-previews data-translucent-tracks data-route-carousel aria-labelledby="motion-title">
   <header class="mg-heading mw-feature-heading">
-    <h3 id="motion-title">Manipulate on the move</h3>
+    <h3 id="motion-title"><span>Manipulate</span> on the move</h3>
     <p class="demo-deck">What can a robot do once it can leave its workstation? In this demo, it picks up a toy from the bed, drives across the room, and puts it in a basket. MoraWorld combines navigation and manipulation in one continuous rollout, so a single task can span multiple work areas.</p>
   </header>
 
@@ -1502,7 +1503,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <section id="memory-demo" class="mx mw-feature-boundary" aria-labelledby="mem-title">
 <header class="stay-feature-heading stay-memory-heading">
   <div class="mw-feature-heading">
-    <h3 id="mem-title">Look away and come back</h3>
+    <h3 id="mem-title"><span>Look away</span> and come back</h3>
     <p class="stay-feature-copy">Watch what happens when the camera leaves a landmark and returns. Both runs use the same camera path and robot actions, with viewpoint memory enabled in one run.</p>
     <p class="stay-feature-copy">Viewpoint memory stores visual features together with their camera poses and intrinsics. Before generating a new chunk, the model retrieves older views that overlap the target cameras’ coverage in 3D. The video transformer uses those views alongside recent frames and robot actions. As the camera looks back up, watch what reappears around the cabinet and countertop.</p>
   </div>
@@ -1982,7 +1983,7 @@ warmMemory.observe(q('#memory-gallery'));
 </section>
 <section id="real-time" class="mw-feature-boundary" aria-labelledby="realtime-title">
   <header class="mw-feature-heading stay-feature-heading">
-    <h3 id="realtime-title">Real-time: fast enough to drive</h3>
+    <h3 id="realtime-title"><span>Real-time</span>: fast enough to drive</h3>
     <p class="stay-feature-copy">In the VR demo, the operator steers the generated scene with a handheld controller. Each command has to show up soon enough to guide the next move.</p>
   </header>
   <div class="mw-section-story" id="method-streaming">
