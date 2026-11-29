@@ -61,6 +61,16 @@
   max-inline-size: none;
 }
 
+#moraworld-article :is(#method-hardware, #method-streaming, #policy-real-sim > .mw-section-story) > p {
+  margin-inline-start: 0;
+  max-inline-size: var(--prose-measure);
+}
+
+#moraworld-article #method-streaming > .mw-stream-profile {
+  max-inline-size: 50rem;
+  margin-inline: auto;
+}
+
 .mw-stream-profile {
   margin-block: 1.4rem 0;
   color: var(--prose-color);
