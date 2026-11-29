@@ -2057,10 +2057,10 @@ warmMemory.observe(q('#memory-gallery'));
 </div>
 </section>
 
-<section id="back" style="border-top: 1px solid #1F242B">
+<section id="back" aria-labelledby="mw-back-title" style="border-top: 1px solid #1F242B">
 <div style="max-width: 1120px; margin: 0 auto; padding: 120px 24px">
 <p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #A582FF">03</p>
-<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(2.25rem, 4.5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em">Take it back to the robot</h2>
+<h2 id="mw-back-title" style="margin: 12px 0 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(2.25rem, 4.5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em">Take it back to the robot</h2>
 
 <style>
 #omp-introduction .omp-description{max-width:none;margin:14px 0 0;padding-bottom:3px;color:#A6ACB8;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(0.9rem,1.4vw,1rem);line-height:1.65;white-space:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#443a56 transparent}
@@ -2142,7 +2142,9 @@ warmMemory.observe(q('#memory-gallery'));
 
 
 <div id="real-world-results" style="margin-top:72px;padding-top:32px;border-top:1px solid #252932">
+<div id="method-hardware" style="scroll-margin-top:78px">
 <iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html?v=omp-public-merge-20261129" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+</div>
 </div>
 <script>
 (()=>{
