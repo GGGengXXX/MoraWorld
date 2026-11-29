@@ -3,6 +3,7 @@
   if (!demo) return;
 
   const assets = new URL(".", document.currentScript.src);
+  const feeds = demo.querySelector(".mc-feeds");
   const videos = [...demo.querySelectorAll("video[data-role]")];
   const master = demo.querySelector('[data-role="generated"]');
   const modes = [...demo.querySelectorAll("[data-mode]")];
@@ -24,6 +25,8 @@
   let duration = 5;
   let ready = false;
   let playing = false;
+  let visible = false;
+  let wantsPlayback = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   let frame;
   let selection;
   let playRequest = 0;
@@ -66,7 +69,8 @@
     if (!playing) return;
     if (master.ended || master.currentTime >= duration) {
       pause();
-      seek(duration);
+      seek(0);
+      void play();
       return;
     }
     if (!videos.some(video => video.seeking)) {
@@ -94,6 +98,16 @@
       showStatus("Playback could not start. Press Play to try again.");
     }
   }
+
+  function playIfVisible() {
+    if (visible && wantsPlayback && !playing) void play();
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) playIfVisible();
+    else if (playing) pause();
+  }).observe(feeds);
 
   function waitForMetadata(video, signal) {
     if (video.error) return Promise.reject(video.error);
@@ -129,13 +143,12 @@
     button.setAttribute("aria-pressed", String(value));
   }
 
-  async function loadExample({ time = 0, resume = false } = {}) {
+  async function loadExample({ time = 0 } = {}) {
     selection?.abort();
     selection = new AbortController();
     const { signal } = selection;
     pause();
     ready = false;
-    setPlaying(resume);
     showStatus("");
     playButton.disabled = true;
     timeline.disabled = true;
@@ -170,8 +183,7 @@
       ready = true;
       playButton.disabled = false;
       timeline.disabled = false;
-      if (resume && position < duration - 0.02) void play();
-      else setPlaying(false);
+      playIfVisible();
     } catch {
       if (signal.aborted) return;
       pause();
@@ -199,10 +211,14 @@
       label.textContent = example.title;
       button.append(image, label);
       button.addEventListener("click", () => {
-        if (example === currentExample && ready) return;
-        const resume = playing;
+        wantsPlayback = true;
+        if (example === currentExample && ready) {
+          showStatus("");
+          playIfVisible();
+          return;
+        }
         currentExample = example;
-        void loadExample({ resume });
+        void loadExample();
       });
       return button;
     });
@@ -214,7 +230,7 @@
   modes.forEach(button => button.addEventListener("click", () => {
     if (!currentExample || (ready && mode === button.dataset.mode)) return;
     mode = button.dataset.mode;
-    void loadExample({ time: position, resume: playing });
+    void loadExample({ time: position });
   }));
 
   durations.forEach(button => button.addEventListener("click", () => {
@@ -224,10 +240,11 @@
     const caseNumber = currentExample.id.split("-")[0];
     currentExample = matching.find(example => example.id === caseNumber + "-" + seconds + "s") || matching[0];
     renderLibrary(seconds);
-    void loadExample({ resume: playing });
+    void loadExample();
   }));
 
   playButton.addEventListener("click", () => {
+    wantsPlayback = !playing;
     if (playing) pause();
     else {
       showStatus("");

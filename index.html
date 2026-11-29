@@ -985,7 +985,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   </div>
   <noscript><p class="mc-status">Enable JavaScript to compare the videos.</p></noscript>
 </section>
-<script type="text/plain" data-mw-near="control-demo" data-mw-src="assets-control/control.cpfs-20261125.js"></script>
+<script type="text/plain" data-mw-near="control-demo" data-mw-src="assets-control/control.cpfs-20261125.js?v=autoloop"></script>
 </div>
 
 <div id="embodiment-showcase" class="ev-gallery" role="region" aria-labelledby="em-title">
@@ -1363,11 +1363,11 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <section id="mobile-showcase" class="motion-gallery" data-rollout-focus data-loop-previews data-translucent-tracks data-route-carousel aria-labelledby="motion-title">
   <header class="mg-heading mw-feature-heading">
     <h3 id="motion-title"><span>Manipulate</span> on the move</h3>
-    <p class="demo-deck">As the robot carries a toy to a basket, the bed sweeps across the camera’s view. In the room, the bed stays put and the toy changes places. Can a world model keep the changing viewpoint and the changing scene coherent from the first reach all the way back to the bed?</p>
+    <p class="demo-deck">What can a robot do once it can leave its workstation? Here, it picks up a toy from the bed, drives across the room, and puts it in a basket. Combining navigation and manipulation lets a single task span work areas beyond the reach of a fixed arm.</p>
   </header>
 
   <div class="mw-section-story mw-section-note" id="method-mobile">
-    <p>H3 receives camera poses and end-effector actions as separate inputs. Camera-aware attention uses the camera geometry to relate image patches across viewpoints. The action input describes the grippers’ motion. Compare the Navigation, Manipulation, and Mobile manipulation tabs to see how those signals shape the generated video.</p>
+    <p>The same H3 model handles fixed-base manipulation across a range of objects and work surfaces, from sliding a plate into a microwave to fitting a lid onto a box. It also follows new camera trajectories through held-out scenes, including a metro station and a museum gallery. H3 takes camera poses and gripper actions as separate inputs, so the two can guide where the robot goes and what it does along the way.</p>
   </div>
 
   <div class="mg-gallery-nav">
@@ -1422,7 +1422,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <p class="mg-status" id="mg-error" role="status" hidden></p>
   </div>
 
-<p class="mw-figure-caption">In the mobile rollout, follow the camera track to see the route through the room. Use the gripper tracks to pick out the reach and carry.</p>
+<p class="mw-figure-caption">The camera track traces the route between work areas. The gripper tracks show where the robot reaches for the toy and where it releases it.</p>
   <dialog class="mg-dialog" id="mg-detail" aria-labelledby="mg-detail-title">
     <header><div><span id="mg-detail-label" class="mg-label"></span><h4 id="mg-detail-title"></h4></div>
       <button type="button" class="mg-icon-button" id="mg-close" aria-label="Close detail"><span class="mg-symbol" data-icon="close"></span></button>
@@ -1981,7 +1981,7 @@ warmMemory.observe(q('#memory-gallery'));
 #omp-introduction .omp-harness{font-weight:500}
 #omp-introduction .omp-brand-name{color:#937CBD}
 #omp-introduction .omp-harness-name{color:#E58161}
-#omp-introduction .omp-harness-icon{display:inline-block;width:1em;height:1.5em;margin-right:0.4em;vertical-align:-0.375em}
+#omp-introduction .omp-harness-icon{display:inline-block;width:1.75em;height:1.75em;margin-right:0.3em;vertical-align:-0.45em}
 #omp-introduction .omp-spectrum{font-weight:600;color:#C4A7ED}
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
  #omp-introduction .omp-spectrum{background-image:linear-gradient(90deg,#FF91AE 0%,#FFC08C 7.14%,#F5DF91 14.29%,#A2DEB0 21.43%,#8ADDE9 28.57%,#9CB5FF 35.71%,#C9A2FF 42.86%,#FF91AE 50%,#FFC08C 57.14%,#F5DF91 64.29%,#A2DEB0 71.43%,#8ADDE9 78.57%,#9CB5FF 85.71%,#C9A2FF 92.86%,#FF91AE 100%);background-size:200% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:omp-spectrum-flow 3s linear infinite}
@@ -1991,7 +1991,7 @@ warmMemory.observe(q('#memory-gallery'));
 </style>
 <div id="omp-introduction" style="margin-top:32px">
 <h3 style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.25em;margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:500;line-height:1.35;letter-spacing:-0.025em"><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#DED6EB">One</span><span style="color:#C4A7ED;opacity:0.6">→</span><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#C4A7ED">Many</span><span style="color:#A779EF;opacity:0.75">→</span><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#A779EF">Photorealistic</span></h3>
-<p class="omp-description"><span class="omp-harness"><svg class="omp-harness-icon" viewBox="0 0 16 24" aria-hidden="true"><g transform="rotate(15 8 12)"><rect x="3" y="2" width="10" height="20" rx="5" fill="#E58161"/><path d="M3 12V7a5 5 0 0 1 10 0v5Z" fill="#937CBD"/></g></svg><span class="omp-brand-name">MoraWorld</span> <span class="omp-harness-name">Harness</span></span> turns one demonstration into diverse photorealistic trajectories for <span class="omp-spectrum">Customizable Real2Sim2Real</span>.</p>
+<p class="omp-description"><span class="omp-harness"><img class="omp-harness-icon" src="assets/showcase/moraworld-robot-mark.png" width="128" height="128" alt="" loading="lazy"><span class="omp-brand-name">MoraWorld</span> <span class="omp-harness-name">Harness</span></span> turns one demonstration into diverse photorealistic trajectories for <span class="omp-spectrum">Customizable Real2Sim2Real</span>.</p>
 </div>
 <div id="real-world-deployment" style="margin-top: 48px; scroll-margin-top: 78px">
 <div class="mw-section-story" id="method-trajectories">
@@ -2044,7 +2044,7 @@ warmMemory.observe(q('#memory-gallery'));
 
 <div id="real-world-results" style="margin-top:72px;padding-top:32px;border-top:1px solid #252932">
 <div class="mw-section-story" id="method-hardware">
-  <h3>Testing the training data on hardware</h3>
+  <h3>Evaluating policies on a real robot</h3>
   <p>Three policies share the same architecture. One trains on 25 collected demonstrations, one on 25 generated trajectories, and the third on both sets. Each task has five layouts, with two planned attempts per policy on each. Reported success rates use completed trials. The runs let you see where a trial succeeds or fails, from the grasp through the release.</p>
 </div>
 <iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
