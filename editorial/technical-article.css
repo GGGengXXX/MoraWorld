@@ -63,11 +63,18 @@
 
 #moraworld-article :is(
   #method-trajectories, #method-hardware, #method-streaming,
-  #policy-real-sim > .mw-section-story
+  #method-next-chunk, #policy-real-sim > .mw-section-story
 ) > p {
   margin-inline-start: 0;
   max-inline-size: var(--prose-measure);
 }
+
+#moraworld-article #method-next-chunk > h3 {
+  font-size: clamp(1.125rem, 1.02rem + .6vw, 1.5rem);
+}
+
+#moraworld-article #method-next-chunk > h3 + p { margin-block-start: .35em; }
+#moraworld-article #method-next-chunk > p + h3 { margin-block-start: 1.25rem; }
 
 #moraworld-article #method-streaming > .mw-stream-profile {
   max-inline-size: 50rem;
