@@ -2,7 +2,7 @@
 #moraworld-article [id^="method-"] { scroll-margin-top: 4.5rem; }
 
 #moraworld-article {
-  --story-indent: clamp(.75rem, 5vw, 4.5rem);
+  --story-end-inset: clamp(.75rem, 4vw, 3.5rem);
 }
 
 #moraworld-article .mw-section-story {
@@ -22,7 +22,8 @@
 }
 
 #moraworld-article .mw-section-story p {
-  margin: .8rem 0 0 var(--story-indent);
+  margin: .8rem 0 0;
+  margin-inline-end: var(--story-end-inset);
 }
 
 #moraworld-article .mw-section-note {
@@ -30,7 +31,7 @@
 }
 
 @media (max-width: 660px) {
-  #moraworld-article { --story-indent: .75rem; }
+  #moraworld-article { --story-end-inset: .75rem; }
 }
 
 /* Feature introductions pair the explanation with its own compact diagram. */
