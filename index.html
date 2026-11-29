@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <link rel="preload" as="image" href="editorial/interactive-cover/poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=inline-studies">
-<script type="module" src="assets-v22/training-data/showcase.js?v=inline-studies"></script>
+<link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=example-hover-dismiss">
+<script type="module" src="assets-v22/training-data/showcase.js?v=example-hover-dismiss"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MoraWorld · A world robots can practice in</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" media="print" onload="this.onload=null;this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap"></noscript>
@@ -783,10 +783,20 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 
       <div class="mw-section-story" id="method-training">
         <h3>How we designed the training mix</h3>
-        <p>MoraWorld’s training mix brings together <a class="mw-study-trigger" href="#data-embodiments" aria-controls="data-embodiments" aria-expanded="false">first-person human video, real and simulated robot trajectories</a>, layered 3D guides, recorded failures, and camera revisits. It spans everyday human manipulation and tasks performed by single-arm, dual-arm, and mobile robots, including sequences that combine navigation and object handling.</p>
-        <p>For visual control, the white-clay production catalog contains 29,114 episodes, including episodes awaiting review. In the <a class="mw-study-trigger" href="#data-white-clay" aria-controls="data-white-clay" aria-expanded="false">bowl-stacking example</a>, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
-        <p>Thousands of <a class="mw-study-trigger" href="#data-failure" aria-controls="data-failure" aria-expanded="false">recorded failures</a> show what happens when an action falls short, such as a stapler slipping after the gripper closes. We also draw on six collections of <a class="mw-study-trigger" href="#data-memory" aria-controls="data-memory" aria-expanded="false">camera paths that leave and return</a> to the same place. Those revisits show which scene details should persist after a landmark goes out of view.</p>
+        <p>MoraWorld’s training mix brings together first-person human video, real and simulated robot trajectories, layered 3D guides, recorded failures, and camera revisits. It spans everyday human manipulation and tasks performed by single-arm, dual-arm, and mobile robots, including sequences that combine navigation and object handling.</p>
+        <p>For visual control, the white-clay production catalog contains 29,114 episodes, including episodes awaiting review. In the bowl-stacking example, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
+        <p>Thousands of recorded failures show what happens when an action falls short, such as a stapler slipping after the gripper closes. We also draw on six collections of camera paths that leave and return to the same place. Those revisits show which scene details should persist after a landmark goes out of view.</p>
       </div>
+      <div class="mw-examples">
+        <div class="mw-examples-toolbar">
+        <button type="button" class="mw-examples-toggle" aria-expanded="false" aria-controls="training-example-options"><span aria-hidden="true" class="mw-examples-icon"></span>Examples</button>
+        <nav aria-label="Training data examples" class="mw-example-options" id="training-example-options" hidden>
+          <a class="mw-study-trigger" href="#data-white-clay" aria-controls="data-white-clay" aria-expanded="false">White clay</a>
+          <a class="mw-study-trigger" href="#data-failure" aria-controls="data-failure" aria-expanded="false">Failure</a>
+          <a class="mw-study-trigger" href="#data-embodiments" aria-controls="data-embodiments" aria-expanded="false">Human + robot</a>
+          <a class="mw-study-trigger" href="#data-memory" aria-controls="data-memory" aria-expanded="false">Memory</a>
+        </nav>
+        </div>
       <div class="mw-training-wall" hidden>
         <button class="mw-study-close" type="button" aria-label="Close example"><span aria-hidden="true">&times;</span></button>
         <figure id="data-white-clay" hidden tabindex="-1" aria-labelledby="data-white-clay-title" class="mw-cell mw-clay" data-camera="head" style="--c:#e7d0a4">
@@ -860,6 +870,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
           </div>
           </div>
         </figure>
+      </div>
       </div>
     </div>
   </div>

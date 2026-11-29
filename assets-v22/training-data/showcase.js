@@ -6,6 +6,10 @@ const studies = Array.from(featured.querySelectorAll(':scope > .mw-cell'));
 const shots = Array.from(featured.querySelectorAll('video'));
 const studyTriggers = Array.from(presentation.querySelectorAll('.mw-study-trigger'));
 const closeButton = featured.querySelector('.mw-study-close');
+const examples = featured.closest('.mw-examples');
+const toolbar = examples.querySelector('.mw-examples-toolbar');
+const picker = examples.querySelector('.mw-examples-toggle');
+const options = examples.querySelector('.mw-example-options');
 let activeStudy = null;
 const visibleStudies = new Set();
 const scale = presentation.querySelector('.mw-scale');
@@ -269,7 +273,10 @@ if (!motionPreference.matches) {
 
 function displayStudy(study) {
   activeStudy = study;
-  if (study) study.prepend(closeButton);
+  if (study) {
+    setPickerOpen(true);
+    study.prepend(closeButton);
+  }
   featured.hidden = !study;
   for (const cell of studies) cell.hidden = cell !== study;
   for (const trigger of studyTriggers) {
@@ -282,19 +289,22 @@ function showLinkedStudy() {
   const target = document.getElementById(location.hash.slice(1));
   const study = studies.find(cell => cell.contains(target));
   displayStudy(study);
-  if (!study) return;
+  if (!study) {
+    if (!toolbar.matches(':hover') && !toolbar.contains(document.activeElement)) setPickerOpen(false);
+    return;
+  }
   requestAnimationFrame(() => {
     if (activeStudy !== study) return;
     study.focus({ preventScroll: true });
-    study.scrollIntoView({ block: 'start' });
+    examples.scrollIntoView({ block: 'start' });
   });
 }
 
 function closeStudy() {
-  const trigger = studyTriggers.find(link => link.hash === '#' + activeStudy.id);
-  history.replaceState(history.state, '', '#method-training');
+  setPickerOpen(false);
+  if (activeStudy) history.replaceState(history.state, '', '#method-training');
   displayStudy(null);
-  trigger?.focus();
+  picker.focus();
 }
 
 for (const trigger of studyTriggers) {
@@ -310,7 +320,32 @@ for (const trigger of studyTriggers) {
   });
 }
 closeButton.addEventListener('click', closeStudy);
-featured.addEventListener('keydown', event => {
+let dismissPickerTimer;
+function setPickerOpen(open) {
+  clearTimeout(dismissPickerTimer);
+  options.hidden = !open;
+  picker.setAttribute('aria-expanded', String(open));
+}
+toolbar.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') setPickerOpen(true);
+});
+toolbar.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse' && !activeStudy) {
+    dismissPickerTimer = setTimeout(() => {
+      if (!activeStudy && !toolbar.matches(':hover')) setPickerOpen(false);
+    }, 140);
+  }
+});
+toolbar.addEventListener('focusout', event => {
+  if (!activeStudy && !toolbar.contains(event.relatedTarget) && !toolbar.matches(':hover')) {
+    setPickerOpen(false);
+  }
+});
+picker.addEventListener('click', () => {
+  if (options.hidden) setPickerOpen(true);
+  else closeStudy();
+});
+examples.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeStudy();
 });
 window.addEventListener('hashchange', showLinkedStudy);
