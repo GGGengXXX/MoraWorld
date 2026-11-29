@@ -50,7 +50,7 @@
 #moraworld-article .mw-section-story > p + p { margin-block-start: 1.12em; }
 #moraworld-article .mw-section-note { margin-block: 1rem 1.65rem; }
 
-#moraworld-article /* Keep long-form explanations on one shared, gently inset reading line. */
+/* Keep long-form explanations on one shared, gently inset reading line. */
 #moraworld-article .mw-section-story {
   --story-start: clamp(.5rem, 4vw, 3.5rem);
   --story-end: clamp(.5rem, 2vw, 1.5rem);
@@ -80,7 +80,7 @@
   .mw-stream-profile { font-size: .9375rem; }
 }
 
-#practice-overview {
+#moraworld-article #practice-overview {
   margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
   border-top: 1px solid #2a3038;
   padding-block-start: clamp(1.75rem, 4vw, 3.25rem);
