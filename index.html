@@ -1853,12 +1853,10 @@ warmMemory.observe(q('#memory-gallery'));
 </div>
 </section>
 
-<section id="back" class="mw-chapter" aria-labelledby="mw-back-title">
-<div class="mw-chapter-content">
-<header class="mw-chapter-heading">
-  <p class="mw-chapter-label">Robots</p>
-  <h2 id="mw-back-title">Take it back to the robot</h2>
-</header>
+<section id="back" style="border-top: 1px solid #1F242B">
+<div style="max-width: 1120px; margin: 0 auto; padding: 120px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #A582FF">03</p>
+<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 600; font-size: clamp(2.25rem, 4.5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em">Take it back to the robot</h2>
 
 <style>
 #omp-introduction .omp-description{max-width:none;margin:14px 0 0;padding-bottom:3px;color:#A6ACB8;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(0.9rem,1.4vw,1rem);line-height:1.65;white-space:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#443a56 transparent}
@@ -1878,7 +1876,7 @@ warmMemory.observe(q('#memory-gallery'));
 <p class="omp-description"><span class="omp-harness"><svg class="omp-harness-icon" viewBox="0 0 16 24" aria-hidden="true"><g transform="rotate(15 8 12)"><rect x="3" y="2" width="10" height="20" rx="5" fill="#E58161"/><path d="M3 12V7a5 5 0 0 1 10 0v5Z" fill="#937CBD"/></g></svg><span class="omp-brand-name">MoraWorld</span> <span class="omp-harness-name">Harness</span></span> turns one demonstration into diverse photorealistic trajectories for <span class="omp-spectrum">Customizable Real2Sim2Real</span>.</p>
 </div>
 <div style="margin-top: 48px">
-<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html?hero=mobactworld-p017#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 <script>
 (()=>{
@@ -1897,7 +1895,7 @@ warmMemory.observe(q('#memory-gallery'));
 </script>
 
 <div id="real-world-results" style="margin-top:72px;padding-top:32px;border-top:1px solid #252932">
-<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/real-results.html?player=2" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 <script>
 (()=>{
@@ -1914,11 +1912,13 @@ warmMemory.observe(q('#memory-gallery'));
 })();
 </script>
 
+<section id="policy-curves" aria-labelledby="pe-heading" style="margin:64px 0 0;scroll-margin-top:88px;color:#eceef1">
+<h3 id="pe-heading" style="margin:0;font:500 clamp(1.65rem,3vw,2.25rem)/1.2 Space Grotesk,Inter,sans-serif;letter-spacing:-.025em">Policy evaluation</h3>
 <!-- Policy evaluation: real/sim comparison, 2026-11-25 -->
 <section id="policy-real-sim" aria-labelledby="prs-heading">
 <style>
 #policy-real-sim{margin-top:40px;scroll-margin-top:88px;color:#eceef1}
-#policy-real-sim #prs-heading{margin:0 0 22px;font:500 clamp(1.65rem,3vw,2.25rem)/1.2 'Space Grotesk',Inter,sans-serif;letter-spacing:-.025em;color:#eceef1}
+#policy-real-sim #prs-heading{margin:0;padding:18px 20px 8px;font:600 18px/1.35 'Space Grotesk',Inter,sans-serif;letter-spacing:-.025em;color:#eceef1}
 #policy-real-sim .prs-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:stretch}
 #policy-real-sim figure{min-width:0;margin:0;border:1px solid #2a2e37;border-radius:14px;overflow:hidden;background:#0b0d10}
 #policy-real-sim .prs-chart img{display:block;width:100%;height:auto}
@@ -1938,11 +1938,6 @@ warmMemory.observe(q('#memory-gallery'));
 #policy-real-sim .prs-tabs button[aria-selected=true]{background:#30273f;color:#d9c7ff}
 #policy-real-sim .prs-arrow{width:34px;height:34px;flex:none;border:1px solid #2a2e37;border-radius:8px;background:#111418;color:#eceef1;font:20px/1 Inter,sans-serif;cursor:pointer}
 #policy-real-sim .prs-arrow:hover{background:#23212b}
-@media (max-width:420px) {
-  #policy-real-sim .prs-navigation { gap:6px; }
-  #policy-real-sim .prs-tabs { min-width:0; }
-  #policy-real-sim .prs-tabs button { min-width:0; padding-inline:5px; }
-}
 #policy-real-sim .prs-navigation button:focus-visible{outline:2px solid #b497ff;outline-offset:3px}
 #policy-real-sim [role=tabpanel][hidden]{display:none}
 
@@ -1957,9 +1952,9 @@ warmMemory.observe(q('#memory-gallery'));
 #policy-real-sim .prs-demo video{height:0;min-height:0;flex:1;object-fit:contain}
 @media(max-width:760px){#policy-real-sim .prs-pager-inner{position:static}#policy-real-sim .prs-demos{grid-template-rows:auto auto auto}#policy-real-sim .prs-demo video{height:auto;flex:none}}
 </style>
-<h3 id="prs-heading">Real-world vs. simulation success</h3>
 <div class="prs-grid">
 <figure class="prs-chart">
+<h4 id="prs-heading">Real-world vs. simulation success</h4>
 <img src="assets-v22/policy-evaluation-20261125/success-rate-id-ood-two-colors.png" loading="lazy" alt="Real-world versus simulation success rates for Apple, Bottle and Banana tasks, with OOD and in-domain points, a linear fit and ideal agreement line.">
 </figure>
 <div class="prs-pager"><div class="prs-pager-inner">
@@ -1968,41 +1963,43 @@ warmMemory.observe(q('#memory-gallery'));
 <div class="prs-tabs" role="tablist" aria-label="Evaluation task">
 <button type="button" id="prs-tab-bottle" role="tab" aria-selected="true" aria-controls="prs-page-bottle" tabindex="0">Bottle</button>
 <button type="button" id="prs-tab-apple" role="tab" aria-selected="false" aria-controls="prs-page-apple" tabindex="-1">Apple</button>
-<button type="button" id="prs-tab-banana" role="tab" aria-selected="false" aria-controls="prs-page-banana" tabindex="-1">Banana</button>
+<button type="button" id="prs-tab-dp8" role="tab" aria-selected="false" aria-controls="prs-page-dp8" tabindex="-1">drawer</button>
 </div>
 <button type="button" class="prs-arrow" data-prs-next aria-label="Next task">›</button>
 </div>
 <div id="prs-page-bottle" class="prs-demos" role="tabpanel" aria-labelledby="prs-tab-bottle">
 <h4 class="prs-task-title">Bottle on tray</h4>
 <figure class="prs-demo">
-<span class="prs-outcome prs-success">Success</span>
-<video src="assets-v22/policy-evaluation-20261125/bottle_success_aligned_clean.mp4" poster="assets-v22/policy-evaluation-20261125/bottle_success_aligned_clean.jpg" controls muted playsinline loop preload="metadata" aria-label="Bottle success: real-world and simulation comparison"></video>
+<span class="prs-outcome prs-success">Real-world success</span>
+<video src="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_success_moraworld_aligned.mp4" poster="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_success_poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Bottle success: real-world and simulation comparison"></video>
+
+<figcaption>Generated view shows placement; the physical rollout did not pass.</figcaption>
 </figure>
 <figure class="prs-demo">
 <span class="prs-outcome prs-failure">Failure</span>
-<video src="assets-v22/policy-evaluation-20261125/bottle_failure_aligned_clean.mp4" poster="assets-v22/policy-evaluation-20261125/bottle_failure_aligned_clean.jpg" controls muted playsinline loop preload="metadata" aria-label="Bottle failure: real-world and simulation comparison"></video>
+<video src="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_failed_moraworld_aligned.mp4" poster="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_failed_poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Bottle failure: real-world and simulation comparison"></video>
 </figure>
 </div>
 <div id="prs-page-apple" class="prs-demos" role="tabpanel" aria-labelledby="prs-tab-apple" hidden>
 <h4 class="prs-task-title">Apple in basket</h4>
 <figure class="prs-demo">
 <span class="prs-outcome prs-success">Success</span>
-<video src="assets-v22/policy-evaluation-20261125/apple_success_aligned_clean.mp4" poster="assets-v22/policy-evaluation-20261125/apple_success_aligned_clean.jpg" controls muted playsinline loop preload="none" aria-label="Apple success: real-world and simulation comparison"></video>
+<video src="assets-v22/policy-evaluation-apple160034-black-elbow-20261129/apple_success_160034_black_elbow_moraworld_aligned.mp4" poster="assets-v22/policy-evaluation-apple160034-black-elbow-20261129/poster.jpg" controls muted playsinline loop preload="none" aria-label="Apple success: real-world and simulation comparison"></video>
 </figure>
 <figure class="prs-demo">
 <span class="prs-outcome prs-failure">Failure</span>
-<video src="assets-v22/policy-evaluation-20261125/apple_failed_initial_realtime_side_by_side.mp4" poster="assets-v22/policy-evaluation-20261125/apple_failed_initial_realtime_side_by_side.jpg" controls muted playsinline loop preload="none" aria-label="Apple failure: real-world and simulation comparison"></video>
+<video src="assets-v22/policy-evaluation-apple-bottle-20261128/apple_failed_moraworld_aligned.mp4" poster="assets-v22/policy-evaluation-apple-bottle-20261128/apple_failed_poster.jpg" controls muted playsinline loop preload="none" aria-label="Apple failure: real-world and simulation comparison"></video>
 </figure>
 </div>
-<div id="prs-page-banana" class="prs-demos" role="tabpanel" aria-labelledby="prs-tab-banana" hidden>
-<h4 class="prs-task-title">Banana on plate</h4>
+<div id="prs-page-dp8" class="prs-demos" role="tabpanel" aria-labelledby="prs-tab-dp8" hidden>
+<h4 class="prs-task-title">Close drawer</h4>
 <figure class="prs-demo">
 <span class="prs-outcome prs-success">Success</span>
-<video src="assets-v22/policy-evaluation-20261125/banana_success_aligned_side_by_side.mp4" poster="assets-v22/policy-evaluation-20261125/banana_success_aligned_side_by_side.jpg" controls muted playsinline loop preload="none" aria-label="Banana success: real-world and simulation comparison"></video>
+<video src="assets-v22/policy-evaluation-dp8-20261127/dp8_success_moraworld.mp4" poster="assets-v22/policy-evaluation-dp8-20261127/success_moraworld_poster.jpg" controls muted playsinline loop preload="none" aria-label="DP8 drawer success: Real World and MoraWorld comparison"></video>
 </figure>
 <figure class="prs-demo">
 <span class="prs-outcome prs-failure">Failure</span>
-<video src="assets-v22/policy-evaluation-20261125/banana_failed_aligned_side_by_side.mp4" poster="assets-v22/policy-evaluation-20261125/banana_failed_aligned_side_by_side.jpg" controls muted playsinline loop preload="none" aria-label="Banana failure: real-world and simulation comparison"></video>
+<video src="assets-v22/policy-evaluation-dp8-20261127/dp8_failed_moraworld.mp4" poster="assets-v22/policy-evaluation-dp8-20261127/failed_moraworld_poster.jpg" controls muted playsinline loop preload="none" aria-label="DP8 drawer failure: Real World and MoraWorld comparison"></video>
 </figure>
 </div>
 </div>
@@ -2043,6 +2040,7 @@ warmMemory.observe(q('#memory-gallery'));
 </script>
 </section>
 <!-- End policy real/sim comparison -->
+</section>
 
 
 </div>

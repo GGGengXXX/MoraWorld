@@ -81,7 +81,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#A582FF}
 .steps{gap:10px;border-color:#2A3038;margin-bottom:28px}.step{font-size:14px;color:#A3AAB5;line-height:1.5;align-items:flex-start}.step .num{border-color:#3A414B;color:#A3AAB5;flex-shrink:0}.step.active,.step:hover{color:#C9B8FF}.step.active:after{background:#A582FF}.step.active .num{background:#A582FF;border-color:#A582FF;color:#0B0D10}
 .stage-head{gap:15px;margin-bottom:16px}.stage-title{font-family:'Space Grotesk',Inter,sans-serif;font-size:18px;display:block}.stage-title small{font-family:Inter,system-ui,sans-serif;display:block;margin-top:5px;font-size:13px;color:#7E8794}.tag{font-family:'JetBrains Mono',monospace;color:#7E8794}.option{color:#A3AAB5;font-size:12px}.option.active,.option:hover{background:#252032;color:#C9B8FF}
 .theater{border-radius:16px;box-shadow:0 0 0 1px #2A3038;background:#14171C}.transport{color:#A3AAB5}.icon-button{color:#ECEEF1}.icon-button:hover{background:#232831}.progress{accent-color:#A582FF;background:#3A414B}.soundless,.time{color:#7E8794}.caption{color:#A3AAB5;font-size:13px}.next{background:#A582FF;color:#0B0D10;font-size:13px;font-weight:600}.next:hover{background:#C9B8FF}.next .arrow{display:none}.status-message{background:rgba(11,13,16,.75);color:#ECEEF1}
-.filmstrip{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}.filmstrip .preview{min-width:0}.preview .thumb{border:1px solid #2A3038;border-radius:12px}.preview.active .thumb{border-color:#A582FF;box-shadow:0 0 0 1px #A582FF}.preview p{font-size:12px;color:#A3AAB5}.preview.active p{color:#C9B8FF}.preview small{color:#7E8794}
+.filmstrip{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 30px}.filmstrip .preview{min-width:0}.preview .thumb{border:1px solid #2A3038;border-radius:12px}.preview.active .thumb{border-color:#A582FF;box-shadow:0 0 0 1px #A582FF}.preview p{font-size:12px;color:#A3AAB5}.preview.active p{color:#C9B8FF}.preview small{color:#7E8794}
 .agent-board{background:#101317;color:#ECEEF1;border:1px solid #2A3038;border-radius:16px;padding:22px 18px}.board-bar{color:#A3AAB5}.board-bar b{color:#ECEEF1;font-family:'Space Grotesk',Inter,sans-serif}.board-slash{color:#3A414B}.recorded-pill{color:#7E8794;border-color:#2A3038;background:transparent}
 .agent-flow{gap:36px 22px}.flow-card{background:#171B21!important;color:#ECEEF1;border:1px solid #2A3038;border-radius:20px;padding:16px 12px}.flow-card.flow-active{background:color-mix(in srgb,var(--phase) 11%,#14171C)!important;border-color:color-mix(in srgb,var(--phase) 40%,#2A3038)}.agent-card.flow-active{background:#221C2E!important;border-color:#504065;color:#ECEEF1}.environment-card.flow-active{background:#14231F!important;border-color:#284A40}
 .panel-title{background:#252A33;color:#ECEEF1;box-shadow:none;font-family:'Space Grotesk',Inter,sans-serif}.flow-number{background:#3A414B;color:#ECEEF1}.agent-card.flow-active .flow-number{background:#A582FF;color:#0B0D10}.card-symbol{color:#7E8794}.instruction-bubble,.instruction-bubble:after{background:#1C222A;border-color:#3A414B;color:#D5D9DF}.instruction-bubble{font-size:13px}.agent-core{background:#282134;color:#C9B8FF;border-color:#4C3A69;box-shadow:0 0 34px #A582FF12}.cycle-step{background:#171B21;border-color:#4A3C61;color:#C9B8FF}.cycle-step.active{background:#A582FF;color:#0B0D10;border-color:#A582FF}.agent-action,.context-caption{color:#BAA5DF}.context-docs{color:#C9B8FF}.context-docs i{background:#241F30;border-color:#4A3C61}.context-docs span{font-size:11px}.context-caption{font-size:10px}.tool-stack{background:#101317;border:1px solid #2A3038;border-radius:16px;padding:8px}.tool-row:not(.active){background:transparent;border-color:transparent}.tool-row.active{background:color-mix(in srgb,var(--row) 12%,#171B21);border-color:color-mix(in srgb,var(--row) 35%,#2A3038)}.tool-row code{color:#ECEEF1;font-size:12px}.tool-row small{color:#A3AAB5;font-size:10px}.tool-label{color:#8B93A1}.tool-row.active .tool-label{color:color-mix(in srgb,var(--row) 65%,#fff)}
@@ -125,6 +125,36 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 .story-emphasis{color:#CDB8F6;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:1.13em;letter-spacing:-.025em}
 .render-legend{justify-content:flex-end}
 </style>
+<style>
+/* One understated, locally hosted typeface for video annotations. */
+@font-face{font-family:MoraVideoMono;src:url('assets/video-mono-regular-20261128.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+:root{--video-mono:MoraVideoMono,'JetBrains Mono',Menlo,monospace}
+.video-rate-note{position:absolute;left:3.45%;bottom:4.5%;z-index:7;margin:0;padding:0;background:none;border:0;border-radius:0;color:#fff;font:400 clamp(15px,2.8vw,33px)/1.25 var(--video-mono);letter-spacing:0;text-shadow:0 1px 3px #000b;pointer-events:none;white-space:nowrap}
+.video-rate-note[hidden]{display:none!important}
+.hero-media .video-rate-note{left:auto;right:3.45%;bottom:4.5%;font-size:clamp(12px,1.6vw,20px)}
+.render-top .video-rate-note{left:4%;bottom:4%;font-size:clamp(12px,1.8vw,22px)}
+.camera-name,.scene-main>span,.scene-pair span,.scene-foot,.scene-state,.scene-toolbar,.contour-legend,.physics-mini,.physics-values,.physics-dialog-footer,.caption,.time,.playback-speed,.hero-controls,.program-code,.program-foot,.environment-card .scene-controls{font-family:var(--video-mono)!important;font-weight:400}
+#sceneFoot{color:#fff}
+@media(max-width:760px){.video-rate-note{font-size:16px}.hero-media .video-rate-note,.render-top .video-rate-note{font-size:11px}}
+</style>
+<style>
+/* Three continuously playing comparisons on a diagonal, layered deck. */
+.hero-stack{position:relative;isolation:isolate;perspective:1800px;margin:12px 0 44px;--deck-step:140px;--deck-inset:24px}
+.hero-stack .hero-comparison{position:absolute;top:0;left:0;width:74%;margin:0;transform-origin:50% 50%;transition:transform .8s cubic-bezier(.22,.68,.18,1),filter .8s;will-change:transform}
+.hero-stack .hero-media{box-shadow:0 18px 38px #0005,0 2px 5px #0006;border-color:#777d8755;cursor:pointer;outline-offset:4px}
+.hero-stack .hero-media:focus-visible{outline:2px solid #d5d9df}
+.hero-stack .hero-media video{pointer-events:none}
+.hero-stack [data-stack-slot="0"]{z-index:3;transform:translate3d(var(--deck-inset),calc(var(--deck-step) * 2 + 10px),0) rotateX(3deg) rotateY(-4deg)}
+.hero-stack [data-stack-slot="1"]{z-index:2;transform:translate3d(calc(var(--deck-inset) + var(--deck-step)),calc(var(--deck-step) + 10px),-45px) rotateX(3deg) rotateY(-4deg);filter:brightness(.97)}
+.hero-stack [data-stack-slot="2"]{z-index:1;transform:translate3d(calc(var(--deck-inset) + var(--deck-step) * 2),10px,-90px) rotateX(3deg) rotateY(-4deg);filter:brightness(.94)}
+.hero-stack [data-stack-slot]:not([data-stack-slot="0"]) .hero-controls{visibility:hidden;pointer-events:none}
+.hero-stack .hero-media:fullscreen{cursor:default;box-shadow:none;outline:none}
+.hero-stack .hero-media:fullscreen video{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.hero-stack .hero-comparison{transition:none}}
+</style>
+<style>
+.hero-insight{max-width:950px;width:calc(100% - 48px);margin:0 auto 56px;color:#A3AAB5;font-size:clamp(16px,1.5vw,19px);font-weight:400;line-height:1.7;text-align:center;text-wrap:pretty}.hero-insight span{color:#E2E5EA;font-weight:500}
+</style>
 </head>
 <body>
 <!-- ICONS_START -->
@@ -133,13 +163,25 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 <header><a class="brand" href="#input"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>DemoParty</a><div class="header-links"><button class="reel-link" id="filmLink"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-film"/></svg>60-second film</button></div></header>
 <main>
 <!-- HERO_START -->
-<section class="hero-comparison" id="heroComparison" aria-label="Real and MoraWorld Renderer comparison">
- <div class="hero-media"><video id="heroVideo" src="assets/real_renderer_hero.mp4?v=hero-neutral-v1-20261120" poster="assets/real_renderer_hero.jpg?v=hero-neutral-v1-20261120" muted playsinline loop preload="metadata" aria-label="Real on the left; MoraWorld Renderer on the right"></video></div>
+<div class="hero-stack" id="heroStack" aria-label="Video comparisons">
+<section class="hero-comparison" id="heroComparison" aria-label="Real-World and MoraWorld Renderer comparison">
+ <div class="hero-media"><video id="heroVideo" src="assets/real_renderer_hero.mp4?v=hero-neutral-v1-20261120" poster="assets/real_renderer_hero.jpg?v=hero-neutral-v1-20261120" muted playsinline loop preload="metadata" aria-label="Real-World on the left; MoraWorld Renderer on the right"></video></div>
  <div class="hero-controls"><button id="heroPlay" aria-label="Play or pause comparison">Play</button><input id="heroProgress" type="range" min="0" max="1000" value="0" aria-label="Comparison timeline"><span>Original-speed excerpts · Separate runs</span><button id="heroFullscreen" aria-label="Expand comparison">⤢</button></div>
 </section>
+<section class="hero-comparison" id="heroComparisonL9" data-extra-comparison aria-label="Real-World and MoraWorld Renderer comparison">
+ <div class="hero-media" style="aspect-ratio:80 / 27"><video src="assets/real_l9_p024_world_tight60.mp4" poster="assets/real_l9_p024_world_tight60.jpg" muted playsinline loop preload="metadata" aria-label="Real-World on the left; MoraWorld Renderer on the right"></video></div>
+ <div class="hero-controls"><button data-play aria-label="Play or pause comparison">Play</button><input data-progress type="range" min="0" max="1000" value="0" aria-label="Comparison timeline"><span>Separate runs · Render retimed</span><select class="playback-speed" data-speed aria-label="Comparison playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select><button data-fullscreen style="font-size:21px" aria-label="Expand comparison">⤢</button></div>
+</section>
+<section class="hero-comparison" id="heroComparisonL10" data-extra-comparison aria-label="Real-World and MoraWorld Renderer comparison">
+ <div class="hero-media" style="aspect-ratio:80 / 27"><video src="assets/real_l10_p002_world_tight60.mp4" poster="assets/real_l10_p002_world_tight60.jpg" muted playsinline loop preload="metadata" aria-label="Real-World on the left; MoraWorld Renderer on the right"></video></div>
+ <div class="hero-controls"><button data-play aria-label="Play or pause comparison">Play</button><input data-progress type="range" min="0" max="1000" value="0" aria-label="Comparison timeline"><span>Separate runs · Render retimed</span><select class="playback-speed" data-speed aria-label="Comparison playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select><button data-fullscreen style="font-size:21px" aria-label="Expand comparison">⤢</button></div>
+</section>
+</div>
 <!-- HERO_END -->
+<p class="hero-insight"><span>Photorealistic rendering helps policies reproduce nearly identical motions in the real world.</span> Increasing layout diversity builds a growing library of reusable embodied data. We believe this can substantially narrow the sim-to-real gap and strengthen future embodied models.</p>
 <div class="intro"><div><div class="eyebrow">ONE DEMONSTRATION. MANY POSSIBILITIES.</div><h1>From one demonstration to the real world.</h1></div><span class="task-chip"><i></i>Fruit sorting</span></div>
 <nav class="steps" aria-label="Pipeline stages" id="steps"></nav>
+<div class="filmstrip" id="filmstrip" aria-label="Video chapter previews"></div>
 <div class="stage-head"><div class="stage-title" id="stageTitle"></div><div class="options" id="options"></div></div>
 <div class="theater" id="theater">
  <video id="primary" muted playsinline preload="metadata" aria-label="Current stage video"></video>
@@ -266,19 +308,18 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
  <button class="icon-button" id="fullscreen" aria-label="Fullscreen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
 </div>
 <div class="underbar"><div id="caption" class="caption"></div><button class="next" id="next"><span id="nextTitle"></span><span class="arrow">→</span></button></div>
-<div class="filmstrip" id="filmstrip" aria-label="Video chapter previews"></div>
 </main>
 <footer><span>DemoParty · Recorded interactions, not imagined physics.</span><div class="footer-links"><button class="source-button" id="source"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-prompt"/></svg>Sources</button><a href="assets/film.mp4?v=transparent-physics-v1-20261120" download="DemoParty_pipeline.mp4">Download film ↓</a><a href="https://robosimstudio.github.io/#demo=peel" target="_blank" rel="noopener">Inspired by RoboSimStudio ↗</a><a href="https://research.nvidia.com/labs/gear/gr00t-2/#agentic" target="_blank" rel="noopener">Agent / video wall · GR00T 2 ↗</a></div></footer>
 <dialog id="sources"><h2>Every frame has a source.</h2><ul>
 <li>Demonstration: clean-wall episode_000012. Alignment and the new PhysX whitebox use this same episode, its measured reset and three camera views.</li>
 <li>The Harness diagram illustrates the workflow using recorded artifacts. It is not a live agent session or tool log. Calibration and the rollout share episode_000012; phase timing is editorial, not execution latency.</li>
 <li>Alignment metrics cover 14 visible object–view pairs, not production acceptance. Planning is schematic; the physics video is the newly validated episode_000012 whitebox rollout.</li>
-<li>The rendering comparison uses p015: matching whitebox and published repaired MoraWorld Renderer footage. The physics inspector uses the matching episode_000012 whitebox. Both comparison videos use the same source timeline.</li>
+<li>The rendering comparison uses p017: matching whitebox and published repaired MoraWorld Renderer footage. The physics inspector uses the matching episode_000012 whitebox. Both comparison videos use the same source timeline.</li>
 <li>The animated wall reveals 50 distinct recorded layouts on one synchronized timeline. It shows diversity, not policy success rates.</li>
 <li>Top comparison: p015 rendered footage and the successful robot trial recorded on November 20, 2026. Selected task-stage excerpts from separate executions; not identical action replay.</li>
-<li>Deployment: one recorded Sim25 / π0.5 / 2,000-step success. It is a separate real-world episode, not synchronized simulation or an aggregate result.</li>
+<li>Deployment: supplied 4K real-world recording, with the idle wait removed and a tighter tracking close-up of the final apple placement. Actions play at original speed.</li>
 <li>Playback speed is adjustable. Original recordings are preserved.</li></ul>
-<p>　<a href="assets/physics_raw.mp4" target="_blank">Full whitebox ↗</a>　<a href="assets/deployment_original.mp4" target="_blank">Full robot recording ↗</a>　</p><button id="closeSources">Close</button></dialog>
+<p>　<a href="assets/physics_raw.mp4" target="_blank">Full whitebox ↗</a>　<a href="assets/deployment_full_1198_20261128.mp4" target="_blank">Full robot recording ↗</a>　</p><button id="closeSources">Close</button></dialog>
 
 <dialog class="physics-dialog" id="physicsDialog"><div class="physics-dialog-head"><div><small>PHYSX · RECORDED SIMULATION</small><h2>Inside the interaction.</h2></div><button id="closePhysics" aria-label="Close physics inspector">×</button></div>
 <div class="physics-dialog-toolbar"><div class="camera-tabs"><button data-camera="top">Top</button><button data-camera="left_wrist" class="active">Left wrist</button><button data-camera="right_wrist">Right wrist</button></div><div class="lens-modes"><button data-lens-mode="physics" class="active">Physics</button><button data-lens-mode="raw">Whitebox</button></div></div>
@@ -295,9 +336,9 @@ const chapters=[
  {id:'input',icon:'camera',title:'Demonstration',sub:'One real-world trajectory as a reference',file:'input',note:'Real demonstration · episode_000012 · Wrist-led view',duration:'24s'},
  */
  {id:'whitebox',icon:'cube',title:'Whitebox Generation',sub:'Align → Plan → Simulate → Export',file:'alignment',note:'Illustrated Harness workflow · Recorded calibration and rollout',duration:'48.5s'},
- {id:'layouts',icon:'layouts',title:'Layout Diversity',sub:'One task. Many layouts.',file:'layouts_scan',note:'One → Many → Photorealistic',duration:'26s'},
- {id:'render',icon:'mora',title:'Photorealistic Rendering',sub:'Same motion · A new appearance',file:'render_p015_threeview',note:'Drag any divider · Three linked views · One timeline',duration:'30s'},
- {id:'deployment',icon:'robot',title:'Real-world Deployment',sub:'Bringing learned motion into the real world',file:'deployment',note:'π0.5 · Sim25 · 2,000 steps · One recorded success',duration:'48s'}
+ {id:'layouts',icon:'layouts',title:'Layout Diversity',sub:'One task. Many layouts.',file:'layouts_mobact50_20261128',note:'One → Many → Photorealistic',duration:'26s'},
+ {id:'render',icon:'mora',title:'Photorealistic Rendering',sub:'Same motion · A new appearance',file:'render_p017_mobact_20261128',note:'Drag any divider · Three linked views · One timeline',duration:'30s'},
+ {id:'deployment',icon:'robot',title:'Real-world Deployment',sub:'Bringing learned motion into the real world',file:'deployment_mono_20261128',note:'Real-world rollout · Edited sequence',duration:'48s'}
 ];
 const $=s=>document.getElementById(s), p=$('primary'), s=$('secondary');let index=0, mode='compare', token=0, autoplay=true;
 const chapterId=()=>chapters[index]?.id||'film';
@@ -314,7 +355,7 @@ function options(){
  else if(['input','layouts','whitebox','deployment'].includes(chapterId()))$('options').replaceChildren();
  else $('options').innerHTML='<span class="tag">'+({film:'60-SECOND FILM'}[chapterId()]||'WRIST FIRST')+'</span>';
 }
-function setMode(m){const t=p.currentTime,playing=!p.paused;mode=m;p.pause();s.pause();comparison(m==='compare');src(p,m==='white'?'white_p015_threeview':'render_p015_threeview');if(m==='compare')src(s,'white_p015_threeview');p.addEventListener('loadedmetadata',()=>{p.currentTime=t;if(playing)start()},{once:true});options()}
+function setMode(m){const t=p.currentTime,playing=!p.paused;mode=m;p.pause();s.pause();comparison(m==='compare');src(p,m==='white'?'white_p017_mobact_20261128':'render_p017_mobact_20261128');if(m==='compare')src(s,'white_p017_mobact_20261128');p.addEventListener('loadedmetadata',()=>{p.currentTime=t;if(playing)start()},{once:true});options()}
 function load(){
  let h=location.hash.slice(1);if(h==='input'){h='whitebox';history.replaceState(null,'','#whitebox')}const legacy=h==='alignment'?0:h==='physics'?8:null;if(legacy!==null){h='whitebox';history.replaceState(null,'','#whitebox')}
  const found=chapters.findIndex(c=>c.id===h);index=h==='film'?-1:found<0?0:found;token++;p.pause();s.pause();comparison(chapterId()==='render'&&mode==='compare');showMessage('');
@@ -322,7 +363,7 @@ function load(){
  $('stageTitle').parentElement.classList.toggle('centered-heading',chapterId()!=='layouts');
  $('stageTitle').innerHTML=chapterId()==='layouts'?'':'<small>'+esc(c.sub).replace('One ','<span class="story-emphasis">One</span> ')+'</small>';
  document.querySelectorAll('[data-step]').forEach(b=>{const on=+b.dataset.step===index;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'step':'false')});
- src(p,chapterId()==='render'&&mode==='white'?'white_p015_threeview':c.file);if(chapterId()==='render'&&mode==='compare')src(s,'white_p015_threeview');options();
+ src(p,chapterId()==='render'&&mode==='white'?'white_p017_mobact_20261128':c.file);if(chapterId()==='render'&&mode==='compare')src(s,'white_p017_mobact_20261128');options();
  $('caption').innerHTML=chapterId()==='whitebox'?'<div class="whitebox-phases">'+['Alignment','Planning','Physics','Whitebox'].map((n,i)=>`<button class="whitebox-phase" data-wb-phase="${i}" data-time="${[0,8.1,12,32][i]}"><i>0${i+1}</i>${n}</button>`).join('')+'</div>':esc(c.note);
  $('caption').querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{p.currentTime=+b.dataset.time;start()});
  $('nextTitle').textContent=index<0?'Explore the steps':index===chapters.length-1?'Back to whitebox generation':'Next · '+chapters[index+1].title;
@@ -389,7 +430,7 @@ function updateAgentPanel(){
  $('planGraphic').style.display=k===1?'':'none';$('contactGraphic').style.display=k===2?'':'none';$('exportGraphic').style.display=k===3?'':'none';$('contactGraphic').removeAttribute('hidden');$('exportGraphic').removeAttribute('hidden');
  $('rolloutPrimary').textContent=['','Grasp → Transfer → Release','Contact → Release → Support','Three views. One timeline.'][k];$('rolloutSecondary').textContent=['','Geometry → Joint commands','Recorded contact pairs','Video · Actions · States'][k];$('rolloutNote').textContent=k===2?'Contact graph from saved PhysX events.':'Illustrated workflow · recorded artifacts';
  $('sceneState').textContent=k===0?['Reference','Before','After','White scene'][fit]:['','Plan','Physics','Whitebox'][k];$('fitParameters').textContent=fit>=2?'yaw −29.98° · xy (0.327, −0.162)':'x, y · yaw · scale';$('fitError').textContent=fit>=2?'4.55':'—';$('fitIou').textContent=fit>=2?'.773':'—';
- $('sceneSource').textContent=k===0?'Calibration · episode_000012':'Rollout · episode_000012';$('sceneFoot').textContent=k===0?'Recorded endpoints':(p.playbackRate===1?'Original speed':p.playbackRate+'× playback');$('contourLegend').hidden=k!==0;
+ $('sceneSource').textContent=k===0?'Calibration · episode_000012':'Rollout · episode_000012';$('sceneFoot').textContent=k===0?'Recorded endpoints':('autonomous, '+p.playbackRate+'x');$('contourLegend').hidden=k!==0;
  for(const id of ['sceneToolbar','physicsMini'])$(id).hidden=k===0;
  if(k===0){for(const id of ['mainCamera','contextCamera','otherCamera'])$(id).style.display='';$('mainCamera').textContent='LEFT WRIST';$('otherCamera').textContent='RIGHT WRIST';$('contextCamera').textContent='TOP';if(p.readyState>=2)for(const [id,cam,x,y,w,h] of [['agentWrist','left_wrist',640,16,320,240],['agentTop','top',0,16,640,480],['agentLeft','right_wrist',640,256,320,240]]){const c=$(id),ctx=c.getContext('2d');c.dataset.camera=cam;ctx.fillStyle='#dce6e1';ctx.fillRect(0,0,c.width,c.height);const scale=Math.min(c.width/w,c.height/h);ctx.drawImage(p,x,y,w,h,(c.width-w*scale)/2,(c.height-h*scale)/2,w*scale,h*scale)}}
  if(typeof ensureLens==='function'){ensureLens();if(k>0)drawPhysics()}
@@ -442,7 +483,7 @@ function drawImageTrail(ctx,cam,name,row){
  ctx.globalAlpha=1;
  const [ax,ay]=points[Math.max(0,points.length-4)],angle=Math.atan2(y-ay,x-ax);
  ctx.beginPath();ctx.moveTo(x-17*Math.cos(angle-.45),y-17*Math.sin(angle-.45));ctx.lineTo(x,y);ctx.lineTo(x-17*Math.cos(angle+.45),y-17*Math.sin(angle+.45));ctx.stroke();
- ctx.font='500 24px Helvetica';ctx.fillStyle='#fff';ctx.shadowColor='#241b37';ctx.shadowBlur=6;ctx.fillText('Image path',Math.max(25,Math.min(780,sx+15)),Math.max(85,Math.min(545,sy-15)));ctx.restore();
+ ctx.font='400 24px MoraVideoMono';ctx.fillStyle='#fff';ctx.shadowColor='#241b37';ctx.shadowBlur=6;ctx.fillText('Image path',Math.max(25,Math.min(780,sx+15)),Math.max(85,Math.min(545,sy-15)));ctx.restore();
 }
 function drawContactDiagram(ctx,o,x,y,color){
  // Connections indicate actor pairs. Node positions are schematic, not measured contact points.
@@ -454,30 +495,30 @@ function drawContactDiagram(ctx,o,x,y,color){
 function drawPhysicsCamera(c,cam,row,annotate=true){
  if(lensVideo.readyState<2)return;c.dataset.camera=cam;const ctx=c.getContext('2d'),W=c.width,H=c.height,[x,y,w,h]=cameraBoxes[cam];ctx.clearRect(0,0,W,H);ctx.drawImage(lensVideo,x,y,w,h,0,0,W,H);
  if(!annotate)return;ctx.save();ctx.scale(W/960,H/720);
- rounded(ctx,24,22,270,52,13,'#25213a66');ctx.fillStyle='#fff';ctx.font='500 29px Helvetica';ctx.fillText(cameraNames[cam],42,57);
+ rounded(ctx,24,22,270,52,13,'#25213a66');ctx.fillStyle='#fff';ctx.font='400 29px MoraVideoMono';ctx.fillText(cameraNames[cam],42,57);
  c.dataset.physics='';c.dataset.object='';c.dataset.contact='';
  if(lensMode==='physics'){
   const name=activeObject(row),o=row.objects[name],v=o.visible[cam],param=PHYSICS_DATA.params[name],status=physicsStatus(o);
   c.dataset.physics='contact-bodies,motion,speed,spin,lift,support';c.dataset.object=v?name:'';c.dataset.contact=status.label;
-  rounded(ctx,722,22,214,52,13,'#65518edb');ctx.fillStyle='#fff';ctx.font='500 28px Helvetica';ctx.fillText('Rigid bodies',742,57);
+  rounded(ctx,722,22,214,52,13,'#65518edb');ctx.fillStyle='#fff';ctx.font='400 28px MoraVideoMono';ctx.fillText('Rigid bodies',742,57,174);
   if(v){
    drawImageTrail(ctx,cam,name,row);
    const px=v[0]*960,py=v[1]*720,bx=px<480?594:24,bw=342,ex=px<480?bx:bx+bw;
    ctx.strokeStyle='#ffffffef';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(ex,156);ctx.stroke();
    const pulse=.5+.5*Math.sin(row.time_s*Math.PI*3),radius=o.fingers?20+8*pulse:17;
    ctx.beginPath();ctx.arc(px,py,radius,0,Math.PI*2);ctx.strokeStyle=status.color;ctx.lineWidth=4;ctx.stroke();ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
-   rounded(ctx,bx,100,bw,104,18,'#25213a66');ctx.fillStyle=status.color;ctx.font='600 33px Helvetica';ctx.fillText(nice(name)+' · '+status.label,bx+17,140);ctx.fillStyle='#e6e1ee';ctx.font='26px Helvetica';ctx.fillText(`${param.mass_g.toFixed(0)} g  ·  μ ${param.friction.toFixed(2)}`,bx+17,180);
+   rounded(ctx,bx,100,bw,104,18,'#25213a66');ctx.fillStyle=status.color;ctx.font='400 33px MoraVideoMono';ctx.fillText(nice(name)+' · '+status.label,bx+17,140,bw-34);ctx.fillStyle='#e6e1ee';ctx.font='400 26px MoraVideoMono';ctx.fillText(`${param.mass_g.toFixed(0)} g  ·  μ ${param.friction.toFixed(2)}`,bx+17,180);
    rounded(ctx,24,548,912,148,22,'#24203266');
    drawContactDiagram(ctx,o,113,592,status.color);
-   ctx.fillStyle='#ded8e9';ctx.font='22px Helvetica';ctx.textAlign='center';ctx.fillText('Contact pairs',113,678);
+   ctx.fillStyle='#ded8e9';ctx.font='400 22px MoraVideoMono';ctx.textAlign='center';ctx.fillText('Contact pairs',113,678);
    const metrics=[['Speed',o.speed_m_s.toFixed(2)+' m/s'],['Spin',Math.round(o.angular_speed_deg_s)+'°/s'],['Lift',Math.max(0,o.lift_cm).toFixed(1)+' cm']];
-   metrics.forEach(([label,value],i)=>{const mx=230+i*230;ctx.textAlign='left';ctx.fillStyle='#b8adc9';ctx.font='25px Helvetica';ctx.fillText(label,mx,582);ctx.fillStyle='#fff';ctx.font='500 34px Helvetica';ctx.fillText(value,mx,629)});
-   ctx.fillStyle=status.color;ctx.textAlign='left';ctx.font='25px Helvetica';
+   metrics.forEach(([label,value],i)=>{const mx=230+i*230;ctx.textAlign='left';ctx.fillStyle='#b8adc9';ctx.font='400 25px MoraVideoMono';ctx.fillText(label,mx,582);ctx.fillStyle='#fff';ctx.font='400 34px MoraVideoMono';ctx.fillText(value,mx,629)});
+   ctx.fillStyle=status.color;ctx.textAlign='left';ctx.font='400 25px MoraVideoMono';
    ctx.fillText(o.fingers?`${o.fingers} fingertip contacts`:o.support?`${o.support==='s0'?'Table':nice(o.support)} support`:'Released · no support',230,676);
    if(o.support&&!o.fingers){const settle=Math.min(1,o.rest_s/.5);rounded(ctx,692,661,210,9,4,'#655c72');if(settle>0)rounded(ctx,692,661,210*settle,9,4,status.color)}
   }else{
    // The active interaction can be outside this fixed camera; do not invent a marker.
-   rounded(ctx,24,644,912,52,16,'#24203255');ctx.fillStyle='#e5ddec';ctx.font='26px Helvetica';ctx.fillText(nice(name)+' · '+status.label,44,679);ctx.textAlign='right';ctx.fillStyle='#bcb0cd';ctx.fillText('Tracked in the other views',914,679);
+   rounded(ctx,24,644,912,52,16,'#24203255');ctx.fillStyle='#e5ddec';ctx.font='400 26px MoraVideoMono';ctx.fillText(nice(name)+' · '+status.label,44,679);ctx.textAlign='right';ctx.fillStyle='#bcb0cd';ctx.fillText('Tracked in the other views',914,679);
   }
  }
  ctx.restore();
@@ -552,6 +593,15 @@ function animateFlow(t,k){
 new ResizeObserver(()=>{wireLayout='';if(!agentBoard.hidden){layoutWires();animateFlow(p.currentTime,Number(agentBoard.dataset.phase))}}).observe($('agentFlow'));
 
 const heroVideo=$('heroVideo'),heroPlay=$('heroPlay'),heroProgress=$('heroProgress');let heroUserPaused=false;
+const overviewHero = new Map([
+  ['mobactworld-p015', 'real_155220_p015_moraworld'],
+  ['mobactworld-p017', 'real_p017_world_tight60']
+]).get(new URLSearchParams(location.search).get('hero'));
+if (overviewHero) {
+  heroVideo.parentElement.style.aspectRatio = '80 / 27';
+  heroVideo.poster = 'assets/' + overviewHero + '.jpg';
+  heroVideo.src = 'assets/' + overviewHero + '.mp4';
+}
 heroPlay.onclick=()=>{if(heroVideo.paused){heroUserPaused=false;heroVideo.play().catch(()=>{})}else{heroUserPaused=true;heroVideo.pause()}};
 heroVideo.addEventListener('play',()=>heroPlay.textContent='Pause');heroVideo.addEventListener('pause',()=>heroPlay.textContent='Play');
 heroVideo.addEventListener('timeupdate',()=>{if(Number.isFinite(heroVideo.duration))heroProgress.value=heroVideo.currentTime/heroVideo.duration*1000});
@@ -585,7 +635,7 @@ load();updateAgentPanel();
  originalLabel.remove();
  addControl('heroSpeed','Comparison playback speed',heroPlay.parentElement,$('heroFullscreen'));
  addControl('lensSpeed','Physics playback speed',$('lensPlay').parentElement,$('lensTime'));
- document.querySelector('.hero-controls>span').textContent='Excerpts · Separate runs';
+ document.querySelector('.hero-controls>span').textContent = overviewHero === 'real_p017_world_tight60' ? 'Separate runs · Render retimed' : 'Excerpts · Separate runs';
  videos.forEach(video=>video.addEventListener('loadedmetadata',()=>apply(video)));
  setRate(1);
 })();
@@ -742,6 +792,64 @@ load();updateAgentPanel();
    if(!event.data.visible)heroVideo.pause();
   }
  });
+})();
+</script>
+
+<script>/* Playback labels follow the same clock/rate as the displayed footage. */
+(()=>{
+ const add=(parent,id)=>{const label=document.createElement('span');label.id=id;label.className='video-rate-note';label.setAttribute('aria-label','Playback annotation');parent.append(label);return label};
+ const stage=add($('theater'),'stageRateNote');
+ const text=video=>'autonomous, '+Number(video.playbackRate.toFixed(2))+'x';
+ function update(){
+  stage.textContent=text(p);
+  const id=chapterId(),end=p.duration-4;
+  stage.hidden=id==='whitebox'||id==='layouts'||id==='render'||(id==='deployment'&&p.currentTime>=end);
+  stage.style.opacity=id==='deployment'&&Number.isFinite(end)?Math.min(1,Math.max(0,(end-p.currentTime)/.6)):1;
+ }
+ ['ratechange','loadedmetadata','timeupdate','seeked','emptied'].forEach(event=>p.addEventListener(event,update));
+ window.addEventListener('hashchange',update);update();
+ document.fonts.load('24px MoraVideoMono').then(()=>{if(typeof drawPhysics==='function')drawPhysics();update()});
+})();
+</script>
+<script>
+// Additional comparisons retain independent playback and the existing player style.
+document.querySelectorAll('[data-extra-comparison]').forEach(card=>{
+ const video=card.querySelector('video'),play=card.querySelector('[data-play]'),progress=card.querySelector('[data-progress]'),speed=card.querySelector('[data-speed]');
+ let userPaused=false;
+ play.onclick=()=>{if(video.paused){userPaused=false;video.play().catch(()=>{})}else{userPaused=true;video.pause()}};
+ video.addEventListener('play',()=>play.textContent='Pause');
+ video.addEventListener('pause',()=>play.textContent='Play');
+ video.addEventListener('timeupdate',()=>{if(Number.isFinite(video.duration))progress.value=video.currentTime/video.duration*1000});
+ progress.oninput=()=>{if(Number.isFinite(video.duration))video.currentTime=progress.value/1000*video.duration};
+ speed.onchange=()=>video.playbackRate=Number(speed.value);
+ card.querySelector('[data-fullscreen]').onclick=()=>card.querySelector('.hero-media').requestFullscreen().catch(()=>{});
+ new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting&&!userPaused&&!reducedMotion.matches&&!document.hidden)video.play().catch(()=>{});else video.pause()}},{threshold:.2}).observe(video);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause()});
+ window.addEventListener('message',event=>{if(event.source===parent&&event.data?.type==='moraworld-demo-visible'&&!event.data.visible)video.pause()});
+});
+</script>
+<script>
+(()=>{
+ const deck=document.getElementById('heroStack');
+ const cards=[...deck.querySelectorAll('.hero-comparison')];let active=0;
+ const size=()=>{const width=deck.clientWidth;deck.style.setProperty('--deck-step',width*.12+'px');deck.style.setProperty('--deck-inset',width*.02+'px');deck.style.height=(width*.24+Math.max(...cards.map(card=>card.offsetHeight))+32)+'px'};
+ const show=index=>{
+  active=index;
+  cards.forEach((card,i)=>{
+   const slot=(i-active+cards.length)%cards.length;card.dataset.stackSlot=String(slot);
+   const media=card.querySelector('.hero-media');media.setAttribute('aria-label',slot===0?'Show next comparison':'Bring comparison to front');
+   card.querySelectorAll('.hero-controls button,.hero-controls input,.hero-controls select').forEach(control=>control.tabIndex=slot===0?0:-1);
+   if(!document.hidden&&!reducedMotion.matches)card.querySelector('video').play().catch(()=>{});
+  });size();
+ };
+ cards.forEach((card,index)=>{
+  const media=card.querySelector('.hero-media');media.tabIndex=0;media.setAttribute('role','button');
+  const activate=()=>{if(!document.fullscreenElement)show(index===active?(active+1)%cards.length:index)};
+  media.addEventListener('click',activate);
+  media.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate()}});
+ });
+ new ResizeObserver(size).observe(deck);cards.forEach(card=>new ResizeObserver(size).observe(card));
+ document.fonts.ready.then(size);show(0);
 })();
 </script>
 </body></html>
