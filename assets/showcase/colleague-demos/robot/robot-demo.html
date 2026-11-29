@@ -572,6 +572,7 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
   .pipeline-notes p {padding-inline-start: 1.65em}
 }
 </style>
+<style>.board-bar b:before{display:none}.omp-mark{display:inline-block;width:1.6em;height:1.6em;margin-right:.35em;vertical-align:middle}</style>
 </head>
 <body>
 <!-- ICONS_START -->
@@ -627,7 +628,7 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 </section>
 <!-- RENDER_VIEWS_END -->
 <section class="agent-board" id="agentBoard" hidden aria-label="Whitebox generation workflow">
- <div class="board-bar"><span><b>OMP Harness</b><span class="board-slash">/</span>Whitebox Generation</span><span class="board-hint">Click any stage to jump</span><span class="recorded-pill"></span></div>
+ <div class="board-bar"><span><b><img class="omp-mark" src="../../moraworld-robot-mark-jade.png" width="128" height="128" alt="">OMP Harness</b><span class="board-slash">/</span>Whitebox Generation</span><span class="board-hint">Click any stage to jump</span><span class="recorded-pill"></span></div>
  <div class="agent-flow" id="agentFlow"><svg class="flow-wires" id="flowWires" aria-hidden="true"></svg>
   <article class="flow-card agent-card">
    <h3><span class="panel-title"><span class="flow-number">1</span>Agent</span><span class="card-symbol"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span></h3>
@@ -841,7 +842,7 @@ function load(){
  $('stageTitle').innerHTML=chapterId()==='layouts'?'':'<small>'+esc(c.sub).replace('One ','<span class="story-emphasis">One</span> ')+'</small>';
  document.querySelectorAll('[data-step]').forEach(b=>{const on=+b.dataset.step===index;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'step':'false')});
  src(p,chapterId()==='render'&&mode==='white'?'white_p017_mobact_20261128':c.file);if(chapterId()==='render'&&mode==='compare')src(s,'white_p017_mobact_20261128');options();
- $('caption').innerHTML=chapterId()==='whitebox'?'<div class="whitebox-phases">'+['Alignment','Planning','Physics','Whitebox'].map((n,i)=>`<button class="whitebox-phase" data-wb-phase="${i}" data-time="${[0,8.1,12,43.6][i]}"><i>0${i+1}</i>${n}</button>`).join('')+'</div>':['layouts','render'].includes(c.id)?'<strong>OMP Harness</strong><span class="caption-slash"> / </span>'+esc(c.title):esc(c.note);
+ $('caption').innerHTML=chapterId()==='whitebox'?'<div class="whitebox-phases">'+['Alignment','Planning','Physics','Whitebox'].map((n,i)=>`<button class="whitebox-phase" data-wb-phase="${i}" data-time="${[0,8.1,12,43.6][i]}"><i>0${i+1}</i>${n}</button>`).join('')+'</div>':['layouts','render'].includes(c.id)?'<strong><img class="omp-mark" src="../../moraworld-robot-mark-jade.png" width="128" height="128" alt="">OMP Harness</strong><span class="caption-slash"> / </span>'+esc(c.title):esc(c.note);
  $('caption').querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{p.currentTime=+b.dataset.time;start()});
  $('nextTitle').textContent=index===chapters.length-1?'Back to whitebox generation':'Next · '+chapters[index+1].title;
  $('progress').value=0;$('time').textContent='0:00 / 0:00';
