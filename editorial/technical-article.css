@@ -1,53 +1,87 @@
-/* Long-form technical reading alongside the existing interactive demos. */
-#moraworld-article [id^="method-"] { scroll-margin-top: 4.5rem; }
-
+/* Article typography and spacing around the interactive demos. */
 #moraworld-article {
-  --story-end-inset: clamp(.75rem, 4vw, 3.5rem);
+  --prose-face: Inter, system-ui, sans-serif;
+  --display-face: 'Space Grotesk', Inter, sans-serif;
+  --prose-size: clamp(1rem, .95rem + .22vw, 1.125rem);
+  --prose-leading: 1.75;
+  --prose-color: #c5cbd5;
+  --prose-measure: 86ch;
+  --prose-end-inset: clamp(.75rem, 4vw, 3.5rem);
+  --chapter-size: clamp(2.15rem, 4vw, 3.15rem);
+  --section-size: clamp(1.5rem, 1.25rem + 1.16vw, 2rem);
+  --figure-size: clamp(1.05rem, 1.7vw, 1.3rem);
 }
+
+#moraworld-article :is([id^="method-"], #practice-overview) { scroll-margin-top: 4.5rem; }
 
 #moraworld-article .mw-section-story {
-  margin: clamp(1.5rem, 3vw, 2.75rem) 0;
+  margin-block: clamp(2rem, 4vw, 3.5rem);
 }
 
-#moraworld-article .mw-section-story h3 {
+#moraworld-article .mw-section-story > h3 {
   margin: 0;
   color: #edf0f6;
 }
 
-#moraworld-article .mw-section-story p,
-#data .mw-training-wall .mw-desc {
-  color: #c2c9d3;
-  font: 400 1rem/1.68 Inter, system-ui, sans-serif;
+#moraworld-article :is(
+  .mw-section-story > p, .mw-intro-topics,
+  .mw-chapter-deck, .mw-overview-intro > p,
+  .mw-feature-lead, .mw-feature-detail,
+  .stay-feature-copy, .mg-heading .demo-deck,
+  .mw-next-card > p, .mc-head > div > p, .ev-exhibit-head p
+) {
+  color: var(--prose-color);
+  font: 400 var(--prose-size)/var(--prose-leading) var(--prose-face);
   text-wrap: pretty;
 }
 
-#moraworld-article .mw-section-story p {
-  margin: .8rem 0 0;
-  margin-inline-end: var(--story-end-inset);
+#moraworld-article :is(
+  .mw-section-story > p, .mw-intro-topics, .mw-chapter-deck,
+  .mw-feature-lead, .mw-feature-detail, .stay-feature-copy, .mg-heading .demo-deck
+) {
+  margin-inline: 0 var(--prose-end-inset);
+  max-inline-size: var(--prose-measure);
 }
 
-#moraworld-article .mw-section-note {
-  margin: .85rem 0 1.45rem;
+#moraworld-article :is(.mw-section-story > p, .mw-chapter-deck, .mw-feature-lead, .stay-feature-copy, :where(.mg-heading) .demo-deck) {
+  margin-block: 1em 0;
 }
+
+#moraworld-article .mw-section-story > p + p { margin-block-start: 1.12em; }
+#moraworld-article .mw-section-note { margin-block: 1rem 1.65rem; }
+
+#practice-overview {
+  border-top: 1px solid #2a3038;
+  padding-block-start: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+#moraworld-article .mw-intro-topics {
+  display: grid;
+  gap: 1.2em;
+  margin-block: 1.6em 0;
+}
+
+.mw-intro-topics dt {
+  font-weight: 600;
+  color: #e9e3f5;
+}
+
+.mw-intro-topics dt a {
+  color: inherit;
+  text-decoration-color: #a582ff;
+  text-underline-offset: .22em;
+}
+
+.mw-intro-topics dt a:hover { color: #d5c1ff; }
+.mw-intro-topics dd { margin: .28em 0 0; }
 
 @media (max-width: 660px) {
-  #moraworld-article { --story-end-inset: .75rem; }
+  #moraworld-article { --prose-end-inset: .75rem; }
 }
 
 /* Feature introductions pair the explanation with its own compact diagram. */
 #bring .mw-article-feature {
   display: block;
-}
-:is(#bring, #stay) .mw-feature-heading > h3 {
-  margin: 0;
-  font: 550 clamp(1.65rem, 3vw, 2.55rem)/1.13 'Space Grotesk', Inter, sans-serif;
-  letter-spacing: -.035em;
-}
-#bring .mw-article-feature .mw-feature-lead {
-  max-width: 66ch;
-  margin: .8rem 0 1.5rem;
-  color: #cbd0da;
-  font: 400 clamp(1rem, 1.3vw, 1.125rem)/1.62 Inter, sans-serif;
 }
 #bring .mw-article-feature :is(.mc-method, .ev-eef) {
   margin: 0;
@@ -68,7 +102,7 @@
   padding-left: 1rem;
   border-left: 2px solid #78708f;
   color: #bdc2ce;
-  font: 400 1rem/1.6 Inter, sans-serif;
+  font: 400 .9375rem/1.65 var(--prose-face);
 }
 .mw-figure-caption a { color: #cfc4f2; text-underline-offset: .2em; }
 #embodiment-showcase { scroll-margin-top: 5rem; }
@@ -76,8 +110,7 @@
 #bring .mw-feature-detail a { color: #cfc4f2; text-underline-offset: .2em; }
 #embodiment-showcase .ev-eef-group dt { flex-wrap: wrap; }
 #bring .mw-figure-title { margin-bottom: .85rem; }
-#bring .mw-article-feature .mw-feature-lead { margin: .85rem 0; }
-#bring .mw-feature-detail { margin: 0; max-width: 57ch; color: #aeb6c4; font: 400 1rem/1.65 Inter, sans-serif; }
+#bring .mw-feature-heading > .mw-feature-detail { margin-block-start: .8em; }
 #bring .mw-article-feature .mw-figure-caption { font-size: .875rem; line-height: 1.5; margin-top: .85rem; padding-left: .7rem; }
 @media (min-width: 840px) {
   #bring .mw-article-feature {
@@ -87,8 +120,7 @@
     align-items: start;
   }
   #visual-control.mw-article-feature { row-gap: 1rem; align-items: center; }
-  #bring #visual-control > .mw-feature-detail { grid-column: 1 / -1; max-width: none; }
-  #visual-control .mw-feature-lead { margin-bottom: 0; }
+  #bring #visual-control > .mw-feature-detail { grid-column: 1 / -1; }
   #bring .mc-method-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
   #bring .mc-method figcaption { padding: .35rem; }
   #bring .mc-method strong { font-size: .77rem; }
@@ -98,18 +130,12 @@
   #bring .mw-article-feature > :is(.mc-method, .ev-eef) { margin-top: 1rem; }
 }
 
-#moraworld-article {
-  --chapter-size: clamp(2.15rem, 4vw, 3.25rem);
-  --section-size: clamp(1.55rem, 2.65vw, 2.15rem);
-  --figure-size: clamp(1.05rem, 1.7vw, 1.3rem);
-  --display-face: 'Space Grotesk', Inter, sans-serif;
-}
 #moraworld-article :is(.mw-chapter-heading h2, .mw-overview-intro h2, #mw-data-title, #paper h2) {
-  font: 600 var(--chapter-size)/1.07 var(--display-face);
-  letter-spacing: -.045em; margin: 0; text-wrap: balance;
+  font: 600 var(--chapter-size)/1.12 var(--display-face);
+  letter-spacing: -.035em; margin: 0; text-wrap: balance;
 }
 #moraworld-article :is(.mw-feature-heading > h3, .mw-section-story h3, .mw-closeup-head h3, #pe-heading) {
-  font: 550 var(--section-size)/1.14 var(--display-face); letter-spacing: -.035em; text-wrap: balance;
+  font: 600 var(--section-size)/1.22 var(--display-face); letter-spacing: -.028em; text-wrap: balance;
 }
 #moraworld-article :is(.mw-figure-title, .mc-head h4, .ev-exhibit-head h4, .mw-training-wall .mw-title, .prs-task-title) {
   font: 600 var(--figure-size)/1.22 var(--display-face); letter-spacing: -.02em;
@@ -161,7 +187,12 @@
 
 #moraworld-article #pe-heading { margin: 0; }
 #moraworld-article #policy-real-sim { margin-top: 1rem; }
-#moraworld-article .mw-chapter-deck { max-width: 90ch; text-wrap: pretty; }
 @media (min-width: 840px) {
   #moraworld-article :is(.mg-transport, script, iframe) + .mw-figure-caption { max-width: 100%; }
+}
+
+#data .mw-training-wall .mw-desc {
+  color: var(--prose-color);
+  font: 400 .9375rem/1.65 var(--prose-face);
+  text-wrap: pretty;
 }
