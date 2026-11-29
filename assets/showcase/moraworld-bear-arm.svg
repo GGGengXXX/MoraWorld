@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="MoraWorld green bear with robotic arm"><title>MoraWorld green bear with robotic arm</title><g transform="translate(5 1) scale(1)">
+<g stroke="#20483C" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M25 110L61 28L121 65" fill="none" stroke-width="18"/>
+  <path d="M25 110L61 28L121 65" fill="none" stroke="#F7EDCF" stroke-width="11.5"/>
+  <circle cx="61" cy="28" r="12.5" fill="#F7EDCF" stroke-width="4"/>
+  <circle cx="61" cy="28" r="5.6" fill="#4F8A71" stroke="none"/>
+  <path d="M121 65L124 75" fill="none" stroke-width="11"/>
+  <circle cx="121" cy="65" r="5.5" fill="#75B598" stroke-width="3"/>
+</g>
+<g stroke="#20483C" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="15" y="101" width="25" height="24" rx="9" fill="#4D866C" stroke-width="3.8"/>
+  <circle cx="37" cy="73" r="12" fill="#8DBD94" stroke-width="3.8"/>
+  <circle cx="82" cy="73" r="12" fill="#8DBD94" stroke-width="3.8"/>
+  <circle cx="37" cy="73" r="5.3" fill="#CBDDA8" stroke="none"/>
+  <circle cx="82" cy="73" r="5.3" fill="#CBDDA8" stroke="none"/>
+  <path d="M59 69C78 69 92 79 96 94C100 109 88 122 59 122C30 122 18 109 22 94C26 79 40 69 59 69Z" fill="#8DBD94" stroke-width="4.3"/>
+  <ellipse cx="59" cy="103" rx="16" ry="11.2" fill="#E5EBC0" stroke="none"/>
+  <g fill="#20483C" stroke="none">
+    <circle cx="44" cy="95" r="3.7"/>
+    <circle cx="74" cy="95" r="3.7"/>
+    <path d="M54.1 101C54.1 98.8 63.9 98.8 63.9 101C63.9 102.6 60.6 105.4 59 105.4C57.4 105.4 54.1 102.6 54.1 101Z"/>
+  </g>
+  <path d="M59 105V108M55.5 108.3Q57 110.5 59 108Q61 110.5 62.5 108.3" fill="none" stroke-width="2.1"/>
+  <path d="M24 120H94C102 120 109 125 109 132C109 139 103 144 95 144H23C15 144 9 139 9 132C9 125 16 120 24 120Z" fill="#285646" stroke-width="4"/>
+  <circle cx="34" cy="137.5" r="9.4" fill="#A4CFA5" stroke-width="3.8"/>
+  <circle cx="84" cy="137.5" r="9.4" fill="#A4CFA5" stroke-width="3.8"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M123 75L111 84V95M125 75L138 83V93" stroke="#20483C" stroke-width="9"/>
+  <path d="M123 75L111 84V95M125 75L138 83V93" stroke="#F7EDCF" stroke-width="4"/>
+</g>
+<g stroke="#7B5335" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M111 94L125 86L140 94L125 102Z" fill="#FAD99E"/>
+  <path d="M111 94L125 102V119L111 111Z" fill="#F2AB6A"/>
+  <path d="M125 102L140 94V111L125 119Z" fill="#D58955"/>
+</g>
+</g></svg>
