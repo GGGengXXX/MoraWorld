@@ -558,8 +558,9 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </style>
 <link rel="stylesheet" href="editorial/overview-cards.css?v=12-iso">
 <link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
-<link rel="stylesheet" href="editorial/technical-article.css?v=29">
+<link rel="stylesheet" href="editorial/technical-article.css?v=prose-20261129">
 <script defer src="editorial/overview-cards.js?v=iso-4"></script>
+<link rel="stylesheet" href="editorial/prose.css?v=1">
 </head>
 <body>
   <div class="mw-cover__nav">
@@ -632,16 +633,16 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <section id="top" class="mw-overview" aria-labelledby="mw-overview-title">
   <div class="mw-overview-intro">
     <h2 id="mw-overview-title">Overview</h2>
-    <p><strong>MoraWorld</strong> turns agent-built 3D scenes into controllable, photorealistic robot rollouts. One world model takes inputs from action maps to full grey-box scenes, with long-horizon generation and live control across embodiments. Physics-grounded scene variations support iterative policy training and evaluation, from simulation to real robots.</p>
+    <p class="mw-prose"><strong>MoraWorld</strong> turns agent-built 3D scenes into controllable, photorealistic robot rollouts. One world model takes inputs from action maps to full grey-box scenes, with long-horizon generation and live control across embodiments. Physics-grounded scene variations support iterative policy training and evaluation, from simulation to real robots.</p>
   </div>
   <div id="take" class="mw-overview-player">
     <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v3.mp4?v=764f701b" poster="assets-v22/MoraWorld-overview-v3.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
   </div>
   <section class="mw-section-story" id="practice-overview" aria-labelledby="practice-overview-title">
     <h3 id="practice-overview-title">What if the basket moved?</h3>
-    <p class="mw-practice-lead">Imagine a robot carrying an apple to a basket. Move the basket, and the arm takes a different path, the wrist camera sees the basket from a new angle, and the apple has to land somewhere new.</p>
-    <p>A world model for robot practice generates what the cameras would see during that new attempt. It has to respond when a person or policy changes the next action and keep the scene coherent when the camera looks away and comes back.</p>
-    <p>MoraWorld builds on MiniMax H3’s 33B-parameter video backbone. With a 3D scene, <strong>we can change the task geometry without filming a new demonstration.</strong> H3 turns the modified scene and commanded motion into the views the robot would see. We can then test whether training on these rollouts helps policies on real hardware.</p>
+    <p class="mw-practice-lead mw-prose">Imagine a robot carrying an apple to a basket. Move the basket, and the arm takes a different path, the wrist camera sees the basket from a new angle, and the apple has to land somewhere new.</p>
+    <p class="mw-prose">A world model for robot practice generates what the cameras would see during that new attempt. It has to respond when a person or policy changes the next action and keep the scene coherent when the camera looks away and comes back.</p>
+    <p class="mw-prose">MoraWorld builds on MiniMax H3’s 33B-parameter video backbone. With a 3D scene, <strong>we can change the task geometry without filming a new demonstration.</strong> H3 turns the modified scene and commanded motion into the views the robot would see. We can then test whether training on these rollouts helps policies on real hardware.</p>
   </section>
   <div id="overview" class="mw-overview-cards">
     <article class="mw-overview-card">
@@ -783,9 +784,9 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 
       <div class="mw-section-story" id="method-training">
         <h3>How we designed the training mix</h3>
-        <p>MoraWorld’s training mix brings together first-person human video, real and simulated robot trajectories, layered 3D guides, recorded failures, and camera revisits. It spans everyday human manipulation and tasks performed by single-arm, dual-arm, and mobile robots, including sequences that combine navigation and object handling.</p>
-        <p>For visual control, the white-clay production catalog contains 29,114 episodes, including episodes awaiting review. In the bowl-stacking example, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
-        <p>Thousands of recorded failures show what happens when an action falls short, such as a stapler slipping after the gripper closes. We also draw on six collections of camera paths that leave and return to the same place. Those revisits show which scene details should persist after a landmark goes out of view.</p>
+        <p class="mw-prose">MoraWorld’s training mix brings together first-person human video, real and simulated robot trajectories, layered 3D guides, recorded failures, and camera revisits. It spans everyday human manipulation and tasks performed by single-arm, dual-arm, and mobile robots, including sequences that combine navigation and object handling.</p>
+        <p class="mw-prose">For visual control, the white-clay production catalog contains 29,114 episodes, including episodes awaiting review. In the bowl-stacking example, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
+        <p class="mw-prose">Thousands of recorded failures show what happens when an action falls short, such as a stapler slipping after the gripper closes. We also draw on six collections of camera paths that leave and return to the same place. Those revisits show which scene details should persist after a landmark goes out of view.</p>
       </div>
       <div class="mw-examples">
         <div class="mw-examples-toolbar">
@@ -881,15 +882,15 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <header class="mw-chapter-heading">
   <p class="mw-chapter-label">Control</p>
   <h2 id="mw-bring-title">Bring anything</h2>
-  <p class="mw-chapter-deck">A moving camera and a moving gripper can both make an object slide across the image. MoraWorld conditions on both motions. The same rollout can span navigation and manipulation, with control ranging from a projected gripper trace to a full grey-box scene.</p>
+  <p class="mw-chapter-deck mw-prose">A moving camera and a moving gripper can both make an object slide across the image. MoraWorld conditions on both motions. The same rollout can span navigation and manipulation, with control ranging from a projected gripper trace to a full grey-box scene.</p>
 </header>
 
 <div class="mw-feature-boundary">
 <div class="mw-feature mw-article-feature" id="visual-control">
 <div class="mw-feature-heading" style="min-width: 0">
 <h3>From a gripper trace to a full scene</h3>
-<p class="mw-feature-lead">A trace shows where the gripper moves. The grey-box layers add the arm, then the object it touches, and finally the surfaces that support them. The first RGB frame supplies the scene’s appearance.</p>
-<p class="mw-feature-detail" id="method-conditions">H3 aligns the guide with the generated video. That gives it a cue for where the gripper should meet the object and where the object should rest.</p>
+<p class="mw-feature-lead mw-prose">A trace shows where the gripper moves. The grey-box layers add the arm, then the object it touches, and finally the surfaces that support them. The first RGB frame supplies the scene’s appearance.</p>
+<p class="mw-feature-detail mw-prose" id="method-conditions">H3 aligns the guide with the generated video. That gives it a cue for where the gripper should meet the object and where the object should rest.</p>
 </div>
 <link rel="stylesheet" href="assets-control/control.css?v=2">
 <div class="mc-method" aria-labelledby="mc-method-title">
@@ -974,7 +975,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   <header class="mc-head">
     <div>
       <h4 id="mc-demo-title">Compare the same action</h4>
-      <p>The players share a timeline. Pause at contact and switch the reference level. The action map gives the projected path of the gripper. Adding robot geometry specifies its silhouette, and adding objects specifies their outlines during the interaction. Check whether the generated object begins moving at the same moment as its reference.</p>
+      <p class="mw-prose">The players share a timeline. Pause at contact and switch the reference level. The action map gives the projected path of the gripper. Adding robot geometry specifies its silhouette, and adding objects specifies their outlines during the interaction. Check whether the generated object begins moving at the same moment as its reference.</p>
     </div>
   </header>
 
@@ -1039,8 +1040,8 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <div class="mw-feature ev-feature mw-article-feature">
   <header class="ev-head mw-feature-heading">
     <h3 id="em-title">From robot arms to human hands</h3>
-    <p class="mw-feature-lead">A human hand and a robot gripper can both turn a handle. MoraWorld describes that motion in camera coordinates, giving the model a shared action representation across bodies.</p>
-    <p class="mw-feature-detail">The action adapter groups these 10-dimensional signals across frames. It uses adaptive layer normalization to condition H3’s transformer blocks on the resulting motion.</p>
+    <p class="mw-feature-lead mw-prose">A human hand and a robot gripper can both turn a handle. MoraWorld describes that motion in camera coordinates, giving the model a shared action representation across bodies.</p>
+    <p class="mw-feature-detail mw-prose">The action adapter groups these 10-dimensional signals across frames. It uses adaptive layer normalization to condition H3’s transformer blocks on the resulting motion.</p>
   </header>
   <figure class="ev-eef" aria-labelledby="ev-eef-heading">
     <h4 class="mw-figure-title" id="ev-eef-heading">A shared end-effector action</h4>
@@ -1087,7 +1088,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </div>
 <section class="ev-exhibit" aria-labelledby="ev-gallery-title">
   <header class="ev-exhibit-head">
-    <div><h4 id="ev-gallery-title">Explore different embodiments</h4><p>Choose a robot or a human hand and follow the wrist through approach, contact and release. The OOD filter shows robot configurations held out of robotics training.</p></div>
+    <div><h4 id="ev-gallery-title">Explore different embodiments</h4><p class="mw-prose">Choose a robot or a human hand and follow the wrist through approach, contact and release. The OOD filter shows robot configurations held out of robotics training.</p></div>
     <div class="ev-tools">
       <button type="button" class="ev-all" aria-pressed="true" aria-controls="ev-clips">All clips</button>
       <button type="button" class="ev-ood-only" aria-pressed="false" aria-controls="ev-clips" aria-describedby="ev-ood-definition">OOD only</button>
@@ -1409,11 +1410,11 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <section id="mobile-showcase" class="motion-gallery mw-feature-boundary" data-rollout-focus data-loop-previews data-translucent-tracks data-route-carousel aria-labelledby="motion-title">
   <header class="mg-heading mw-feature-heading">
     <h3 id="motion-title"><span>Manipulate</span> on the move</h3>
-    <p class="demo-deck">What can a robot do once it can leave its workstation? In this demo, it picks up a toy from the bed, drives across the room, and puts it in a basket. MoraWorld combines navigation and manipulation in one continuous rollout, so a single task can span multiple work areas.</p>
+    <p class="demo-deck mw-prose">What can a robot do once it can leave its workstation? In this demo, it picks up a toy from the bed, drives across the room, and puts it in a basket. MoraWorld combines navigation and manipulation in one continuous rollout, so a single task can span multiple work areas.</p>
   </header>
 
   <div class="mw-section-story mw-section-note" id="method-mobile">
-    <p>Moving the base changes what the robot can reach. Precise gripper motion determines where it makes contact. MoraWorld conditions on camera poses and gripper actions separately, so the same model can follow new paths through unseen scenes and handle different manipulation tasks from a fixed base.</p>
+    <p class="mw-prose">Moving the base changes what the robot can reach. Precise gripper motion determines where it makes contact. MoraWorld conditions on camera poses and gripper actions separately, so the same model can follow new paths through unseen scenes and handle different manipulation tasks from a fixed base.</p>
   </div>
 
   <div class="mg-gallery-nav">
@@ -1502,15 +1503,15 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <header class="mw-chapter-heading">
   <p class="mw-chapter-label">Continuity</p>
   <h2 id="mw-stay-title">Stay in it</h2>
-  <p class="mw-chapter-deck">A world model for robotics has to keep the scene coherent as the robot moves through it and acts. A grasp should carry across video chunks, and familiar details should still be there when the robot’s camera looks back. During live control, the video also has to show the effect of each command in time to guide the operator’s next move.</p>
+  <p class="mw-chapter-deck mw-prose">A world model for robotics has to keep the scene coherent as the robot moves through it and acts. A grasp should carry across video chunks, and familiar details should still be there when the robot’s camera looks back. During live control, the video also has to show the effect of each command in time to guide the operator’s next move.</p>
 </header>
 
 <section id="memory-demo" class="mx mw-feature-boundary" aria-labelledby="mem-title">
 <header class="stay-feature-heading stay-memory-heading">
   <div class="mw-feature-heading">
     <h3 id="mem-title"><span>Look away</span> and come back</h3>
-    <p class="stay-feature-copy">Watch what happens when the camera leaves a landmark and returns. Both runs use the same camera path and robot actions, with viewpoint memory enabled in one run.</p>
-    <p class="stay-feature-copy">Viewpoint memory stores visual features together with their camera poses and intrinsics. Before generating a new chunk, the model retrieves older views that overlap the target cameras’ coverage in 3D. The video transformer uses those views alongside recent frames and robot actions. As the camera looks back up, watch what reappears around the cabinet and countertop.</p>
+    <p class="stay-feature-copy mw-prose">Watch what happens when the camera leaves a landmark and returns. Both runs use the same camera path and robot actions, with viewpoint memory enabled in one run. Viewpoint memory stores visual features together with their camera poses and intrinsics.</p>
+    <p class="stay-feature-copy mw-prose">Before generating a new chunk, the model retrieves older views that overlap the target cameras’ coverage in 3D. The video transformer uses those views alongside recent frames and robot actions. As the camera looks back up, watch what reappears around the cabinet and countertop.</p>
   </div>
   <button type="button" class="stay-method-trigger" id="memory-method-trigger" aria-haspopup="dialog" aria-controls="memory-method-dialog">
     <img src="assets/showcase/memory-originals/thumbnails/galaxea_9636eca52052-on-f0.webp"
@@ -1998,12 +1999,12 @@ warmMemory.observe(q('#memory-gallery'));
 <section id="real-time" class="mw-feature-boundary" aria-labelledby="realtime-title">
   <header class="mw-feature-heading stay-feature-heading">
     <h3 id="realtime-title"><span>Real-time</span>: fast enough to drive</h3>
-    <p class="stay-feature-copy">In the VR demo, the operator steers the generated scene with a handheld controller. Each command has to show up soon enough to guide the next move.</p>
+    <p class="stay-feature-copy mw-prose">In the VR demo, the operator steers the generated scene with a handheld controller. Each command has to show up soon enough to guide the next move.</p>
   </header>
   <div class="mw-section-story" id="method-streaming">
     <h4>How MoraWorld streams interactive video</h4>
-    <p>MoraWorld builds on the 33B-parameter generative transformer in MiniMax H3. For live control, we adapt and distill the model to generate short video chunks in fewer denoising steps. Each chunk provides context for the next. Training on its own predictions prepares the distilled model to continue from generated history during a live session.</p>
-    <p>The server prepares the control inputs for a 17-frame chunk, denoises the video in latent space, then decodes the latents into RGB frames with the TAE decoder. Fewer denoising steps shorten the most expensive part of that sequence. For the operator, the relevant interval starts earlier, at the controller input, and ends when the motion becomes visible.</p>
+    <p class="mw-prose">MoraWorld builds on the 33B-parameter generative transformer in MiniMax H3. For live control, we adapt and distill the model to generate short video chunks in fewer denoising steps. Each chunk provides context for the next. Training on its own predictions prepares the distilled model to continue from generated history during a live session.</p>
+    <p class="mw-prose">The server prepares the control inputs for a 17-frame chunk, denoises the video in latent space, then decodes the latents into RGB frames with the TAE decoder. Fewer denoising steps shorten the most expensive part of that sequence. For the operator, the relevant interval starts earlier, at the controller input, and ends when the motion becomes visible.</p>
     <figure class="mw-stream-profile">
       <table>
         <caption>Timing a live session with controller actions sampled at 45 Hz</caption>
@@ -2045,7 +2046,7 @@ warmMemory.observe(q('#memory-gallery'));
 <section id="long-horizon" class="mw-feature-boundary" aria-labelledby="er-heading">
   <header class="mw-feature-heading stay-feature-heading">
     <h3 id="er-heading">Long-horizon generation</h3>
-    <p class="stay-feature-copy">Each rollout starts from a single image and follows robot actions and camera motion over an extended sequence. Once H3 finishes a chunk, it feeds those generated latents into the next one alongside the next actions. Scrub toward the end to see whether the scene layout and robot motion remain coherent after many chunk boundaries.</p>
+    <p class="stay-feature-copy mw-prose">Each rollout starts from a single image and follows robot actions and camera motion over an extended sequence. Once H3 finishes a chunk, it feeds those generated latents into the next one alongside the next actions. Scrub toward the end to see whether the scene layout and robot motion remain coherent after many chunk boundaries.</p>
   </header>
   <div id="extended-rollouts">
 <link rel="stylesheet" href="assets/showcase/long-horizon-lyx-20261125/extended.css?v=headings-grid-1">
@@ -2093,10 +2094,10 @@ warmMemory.observe(q('#memory-gallery'));
 <div id="real-world-deployment" style="margin-top: 48px; scroll-margin-top: 78px">
 <div class="mw-section-story" id="method-trajectories">
   <h3>How one demonstration produces new trajectories</h3>
-  <p>The Harness fits object position, orientation, and scale by projecting the reconstructed scene into the top and wrist cameras and comparing silhouettes. The demonstrated task becomes a program with approach, grasp, transfer, and release defined relative to the objects. When the basket moves, rerunning the program recomputes the transfer and release for the new location.</p>
-  <p>PhysX computes contacts and object motion for each new arrangement. The export keeps three grey-box camera views, robot states, and actions on a common timeline. The MoraWorld renderer uses the grey-box views for geometry and an RGB reference for appearance. At each instant, the rendered observation can then be paired with the corresponding action from the simulator to train a vision-based policy.</p>
+  <p class="mw-prose">The Harness fits object position, orientation, and scale by projecting the reconstructed scene into the top and wrist cameras and comparing silhouettes. The demonstrated task becomes a program with approach, grasp, transfer, and release defined relative to the objects. When the basket moves, rerunning the program recomputes the transfer and release for the new location.</p>
+  <p class="mw-prose">PhysX computes contacts and object motion for each new arrangement. The export keeps three grey-box camera views, robot states, and actions on a common timeline. The MoraWorld renderer uses the grey-box views for geometry and an RGB reference for appearance. At each instant, the rendered observation can then be paired with the corresponding action from the simulator to train a vision-based policy.</p>
 </div>
-<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html?v=single-p017-20261129#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html?v=prose-20261129#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 <script>
 (()=>{
@@ -2149,7 +2150,7 @@ warmMemory.observe(q('#memory-gallery'));
 
 <div id="real-world-results" style="margin-top:72px;padding-top:32px;border-top:1px solid #252932">
 <div id="method-hardware" style="scroll-margin-top:78px">
-<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html?v=omp-public-merge-20261129" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html?v=prose-20261129" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 </div>
 <script>
@@ -2167,9 +2168,9 @@ warmMemory.observe(q('#memory-gallery'));
 })();
 </script>
 
-<aside class="omp-outlook" aria-label="Looking ahead">
+<aside class="omp-outlook mw-prose-group" aria-label="Looking ahead">
  <p class="omp-blog-kicker" style="margin-bottom:4px">Looking ahead</p>
- <p><strong>Building a compounding embodied data flywheel.</strong> Each completed task leaves behind calibrated 3D scenes, executable task programs, physics-verified trajectories, and multi-view visual data. Looking ahead, feeding real-robot failure layouts directly back into <strong>OMP Harness</strong> closes an iterative loop—targeting weak spatial configurations on each cycle so a single demonstration compounds into a growing library of reusable embodied experience.</p>
+ <p class="mw-prose"><strong>Building a compounding embodied data flywheel.</strong> Each completed task leaves behind calibrated 3D scenes, executable task programs, physics-verified trajectories, and multi-view visual data. Looking ahead, feeding real-robot failure layouts directly back into <strong>OMP Harness</strong> closes an iterative loop—targeting weak spatial configurations on each cycle so a single demonstration compounds into a growing library of reusable embodied experience.</p>
 </aside>
 
 <section id="policy-curves" class="mw-feature-boundary" aria-labelledby="pe-heading">
@@ -2222,10 +2223,10 @@ warmMemory.observe(q('#memory-gallery'));
 #policy-real-sim .eval-blog strong{color:#EDF0F6;font-weight:600}
 @media(max-width:760px){#policy-real-sim .eval-blog{margin-bottom:24px}#policy-real-sim .eval-tldr{padding:12px 14px}}
 </style>
-<div class="eval-blog" aria-label="Policy evaluation takeaways">
+<div class="eval-blog mw-prose-group" aria-label="Policy evaluation takeaways">
   <div class="eval-tldr"><b>TL;DR</b> — MoraWorld rollouts track real-robot success trends across matched in-domain and out-of-domain tasks, enabling fast policy screening before hardware evaluation.</div>
-  <p><strong>Rank alignment across tasks.</strong> Across six matched evaluations spanning 30% to 100% real-world success, simulated rates follow the ideal agreement diagonal—matching the three out-of-domain checks (30%, 50%, 80%) and staying within 10 percentage points in-domain. That consistency helps filter weaker checkpoints in simulation and focus hardware trials on top candidates.</p>
-  <p><strong>Rollout-level diagnostics.</strong> Side-by-side rollouts on Bottle on tray, Apple in basket, and Close drawer expose how policies behave through approach, grasp, and release, while making subtle contact differences between simulation and hardware visible. Pairing trend checks with rollout inspection turns the world model into a practical pre-hardware filter, with physical testing as the final check.</p>
+  <p class="mw-prose"><strong>Rank alignment across tasks.</strong> Across six matched evaluations spanning 30% to 100% real-world success, simulated rates follow the ideal agreement diagonal—matching the three out-of-domain checks (30%, 50%, 80%) and staying within 10 percentage points in-domain. That consistency helps filter weaker checkpoints in simulation and focus hardware trials on top candidates.</p>
+  <p class="mw-prose"><strong>Rollout-level diagnostics.</strong> Side-by-side rollouts on Bottle on tray, Apple in basket, and Close drawer expose how policies behave through approach, grasp, and release, while making subtle contact differences between simulation and hardware visible. Pairing trend checks with rollout inspection turns the world model into a practical pre-hardware filter, with physical testing as the final check.</p>
 </div>
 <div class="prs-grid">
 <figure class="prs-chart">
@@ -2326,7 +2327,7 @@ warmMemory.observe(q('#memory-gallery'));
     <header class="h3-heading mw-chapter-heading">
       <p class="mw-chapter-label">Architecture</p>
       <h2 id="h3-method-title">How it works</h2>
-      <p class="mw-chapter-deck">Follow a short chunk from the toy-cart recording to see how MoraWorld uses robot motion and camera inputs to generate the next views. Switch the visual reference and scrub forward as the cart comes into view. The head and wrist panels show recorded frames. The flow-sampling panels illustrate how the model would generate them.</p>
+      <p class="mw-chapter-deck mw-prose">Follow a short chunk from the toy-cart recording to see how MoraWorld uses robot motion and camera inputs to generate the next views. Switch the visual reference and scrub forward as the cart comes into view. The head and wrist panels show recorded frames. The flow-sampling panels illustrate how the model would generate them.</p>
     </header>
     <figure class="h3-figure" data-h3-method data-level="1">
       <div class="h3-main">
@@ -2397,11 +2398,11 @@ warmMemory.observe(q('#memory-gallery'));
     </figure>
     <div class="mw-section-story" id="method-next-chunk">
       <h3>From noise to video</h3>
-      <p>MoraWorld starts each video chunk from noise. The video model works in latent space, a compressed representation of video. During training, it learns a velocity field from mixtures of clean video latents and noise. At generation time, the sampler follows that field from noise toward clean latents, which the video decoder turns into RGB frames.</p>
+      <p class="mw-prose">MoraWorld starts each video chunk from noise. The video model works in latent space, a compressed representation of video. During training, it learns a velocity field from mixtures of clean video latents and noise. At generation time, the sampler follows that field from noise toward clean latents, which the video decoder turns into RGB frames.</p>
       <h3>Control motion and viewpoint</h3>
-      <p>The first RGB frame establishes what the scene looks like. A projected gripper trace shows the intended path, and a grey-box render can also show objects and support surfaces. Robot commands steer the transformer through adaptive layer normalization. Camera poses and intrinsics guide attention across the head and wrist views.</p>
+      <p class="mw-prose">The first RGB frame establishes what the scene looks like. A projected gripper trace shows the intended path, and a grey-box render can also show objects and support surfaces. Robot commands steer the transformer through adaptive layer normalization. Camera poses and intrinsics guide attention across the head and wrist views.</p>
       <h3>Maintain continuity across chunks</h3>
-      <p>To carry a grasp across chunk boundaries, the model uses causal attention to read recently generated latents. When a landmark has been out of view beyond that recent window, viewpoint memory favors earlier views that overlap the target camera’s field of view in 3D. Visual features from those views help guide the next chunk.</p>
+      <p class="mw-prose">To carry a grasp across chunk boundaries, the model uses causal attention to read recently generated latents. When a landmark has been out of view beyond that recent window, viewpoint memory favors earlier views that overlap the target camera’s field of view in 3D. Visual features from those views help guide the next chunk.</p>
     </div>
   </div>
 </section>
@@ -2411,22 +2412,22 @@ warmMemory.observe(q('#memory-gallery'));
 <header class="mw-chapter-heading">
   <p class="mw-chapter-label">What’s next</p>
   <h2 id="mw-next-title">Beyond generating worlds.</h2>
-  <p class="mw-chapter-deck">A robot should be able to practice a task in a new room, make a mistake, and try again. With MoraWorld, we want to give robots that range of experience and measure which kinds of practice make them more capable on real hardware.</p>
+  <p class="mw-chapter-deck mw-prose">A robot should be able to practice a task in a new room, make a mistake, and try again. With MoraWorld, we want to give robots that range of experience and measure which kinds of practice make them more capable on real hardware.</p>
 </header>
 <ol class="mw-next-cards" role="list">
   <li class="mw-next-card">
     <h3>Create worlds.</h3>
-    <p>Start with a real demonstration and build variations in the layout, objects, and robot setup. The challenge is to keep the actions physically plausible as the scene changes. If we rotate a basket or move it farther away, the robot needs a new approach and a release point that still lands the fruit inside.</p>
+    <p class="mw-prose">Start with a real demonstration and build variations in the layout, objects, and robot setup. The challenge is to keep the actions physically plausible as the scene changes. If we rotate a basket or move it farther away, the robot needs a new approach and a release point that still lands the fruit inside.</p>
     <a href="#omp-introduction">See scene variations <span aria-hidden="true">→</span></a>
   </li>
   <li class="mw-next-card">
     <h3>Experience worlds.</h3>
-    <p>We want robots to interact in real time over tasks that last several minutes. When they leave and return, the world should still reflect what they changed. Setting an object down and approaching it again tests whether the head and wrist views recover its new pose. Can the robot reach back to that spot and pick it up again?</p>
+    <p class="mw-prose">We want robots to interact in real time over tasks that last several minutes. When they leave and return, the world should still reflect what they changed. Setting an object down and approaching it again tests whether the head and wrist views recover its new pose. Can the robot reach back to that spot and pick it up again?</p>
     <a href="#stay">See long-horizon demos <span aria-hidden="true">→</span></a>
   </li>
   <li class="mw-next-card">
     <h3>Learn from worlds.</h3>
-    <p>A missed grasp on hardware can tell us what a policy needs to practice. We want to replay that failure in closed-loop rollouts, vary the starting layout, and train on the recoveries. The next test is to give the real robot an unfamiliar object or arrangement and measure whether it succeeds more often.</p>
+    <p class="mw-prose">A missed grasp on hardware can tell us what a policy needs to practice. We want to replay that failure in closed-loop rollouts, vary the starting layout, and train on the recoveries. The next test is to give the real robot an unfamiliar object or arrangement and measure whether it succeeds more often.</p>
     <a href="#real-world-deployment">See real-world deployment <span aria-hidden="true">→</span></a>
   </li>
 </ol>

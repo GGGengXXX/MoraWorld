@@ -581,6 +581,7 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 }
 </style>
 <style>.board-bar b:before{display:none}.omp-mark{display:inline-block;width:1.6em;height:1.6em;margin-right:.35em;vertical-align:middle}</style>
+<link rel="stylesheet" href="../../../../editorial/prose.css?v=1">
 </head>
 <body>
 <!-- ICONS_START -->
@@ -607,22 +608,22 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 
 </div>
 <!-- HERO_END -->
-<div class="hero-blog" aria-label="Chapter overview">
+<div class="hero-blog mw-prose-group" aria-label="Chapter overview">
  <div class="hero-tldr"><b>TL;DR</b> — One real demonstration becomes an aligned 3D task, diverse physics-verified layouts, and photorealistic multi-view data that transfers back to real hardware.</div>
- <p>Above, a real dual-arm robot (left) and <strong>MoraWorld Renderer</strong> (right) execute nearly identical motions in the fruit-sorting task. A single demonstration shows what to do and how to make contact, yet stays tied to one arrangement of objects.</p>
- <p><strong>OMP (One → Many → Photorealistic)</strong> turns that single demonstration into a reusable data engine. <strong>OMP Harness</strong> rebuilds the scene into an executable, physics-verified task across diverse layouts, and <strong>MoraWorld Renderer</strong> renders matching visual rollouts ready for real-robot policy learning.</p>
+ <p class="mw-prose">Above, a real dual-arm robot (left) and <strong>MoraWorld Renderer</strong> (right) execute nearly identical motions in the fruit-sorting task. A single demonstration shows what to do and how to make contact, yet stays tied to one arrangement of objects.</p>
+ <p class="mw-prose"><strong>OMP (One → Many → Photorealistic)</strong> turns that single demonstration into a reusable data engine. <strong>OMP Harness</strong> rebuilds the scene into an executable, physics-verified task across diverse layouts, and <strong>MoraWorld Renderer</strong> renders matching visual rollouts ready for real-robot policy learning.</p>
 </div>
 <div class="intro"><div><div class="eyebrow">ONE DEMONSTRATION. MANY POSSIBILITIES.</div><h1>From one demonstration to the real world.</h1></div><span class="task-chip"><i></i>Fruit sorting</span></div>
 <section class="pipeline-notes" aria-labelledby="pipeline-notes-title">
   <h2 id="pipeline-notes-title">From demonstration to deployment</h2>
   <ol role="list">
-    <li><h3>Align and verify</h3><p>For the fruit-sorting task, <strong>OMP Harness</strong> fits 3D object templates to demonstration silhouettes from calibrated top and dual-wrist views—cutting contour error from <strong>7.97 px to 4.55 px</strong> and lifting mask IoU from <strong>0.626 to 0.773</strong>. A coding agent compiles the interaction into a geometric task program executed in <strong>PhysX</strong> (4 ms), using contact and collision feedback for targeted repair and confirming every pass with an independent fresh reset. <a class="pipeline-jump" href="#whitebox" data-omp-stage="whitebox" aria-label="View Whitebox Generation">View <span aria-hidden="true">↓</span></a></p>
+    <li><h3>Align and verify</h3><p class="mw-prose">For the fruit-sorting task, <strong>OMP Harness</strong> fits 3D object templates to demonstration silhouettes from calibrated top and dual-wrist views—cutting contour error from <strong>7.97 px to 4.55 px</strong> and lifting mask IoU from <strong>0.626 to 0.773</strong>. A coding agent compiles the interaction into a geometric task program executed in <strong>PhysX</strong> (4 ms), using contact and collision feedback for targeted repair and confirming every pass with an independent fresh reset. <a class="pipeline-jump" href="#whitebox" data-omp-stage="whitebox" aria-label="View Whitebox Generation">View <span aria-hidden="true">↓</span></a></p>
     </li>
-    <li><h3>Designable layout diversity</h3><p>Expanding the task across <strong>diverse layouts</strong> varies object and container positions alongside asymmetric orientations like the banana and woven basket. Each arrangement changes reach distance, wrist angle, and clearance, turning spatial diversity into a controllable lever where every new layout teaches a distinct observation-to-action mapping. <a class="pipeline-jump" href="#layouts" data-omp-stage="layouts" aria-label="View Layout Diversity">View <span aria-hidden="true">↓</span></a></p>
+    <li><h3>Designable layout diversity</h3><p class="mw-prose">Expanding the task across <strong>diverse layouts</strong> varies object and container positions alongside asymmetric orientations like the banana and woven basket. Each arrangement changes reach distance, wrist angle, and clearance, turning spatial diversity into a controllable lever where every new layout teaches a distinct observation-to-action mapping. <a class="pipeline-jump" href="#layouts" data-omp-stage="layouts" aria-label="View Layout Diversity">View <span aria-hidden="true">↓</span></a></p>
     </li>
-    <li><h3>Decoupled photorealistic rendering</h3><p><strong>MoraWorld Renderer</strong> translates whitebox trajectories into synchronized top and dual-wrist RGB streams aligned frame-for-frame with recorded robot states and actions. Because physics and visual appearance are generated separately, verified trajectories stay reusable whenever the visual renderer improves. <a class="pipeline-jump" href="#render" data-omp-stage="render" aria-label="View Photorealistic Rendering">View <span aria-hidden="true">↓</span></a></p>
+    <li><h3>Decoupled photorealistic rendering</h3><p class="mw-prose"><strong>MoraWorld Renderer</strong> translates whitebox trajectories into synchronized top and dual-wrist RGB streams aligned frame-for-frame with recorded robot states and actions. Because physics and visual appearance are generated separately, verified trajectories stay reusable whenever the visual renderer improves. <a class="pipeline-jump" href="#render" data-omp-stage="render" aria-label="View Photorealistic Rendering">View <span aria-hidden="true">↓</span></a></p>
     </li>
-    <li><h3>Back to hardware</h3><p>Trained on these trajectories, the vision-based policy controls the real dual-arm robot directly from live camera views and joint states—reproducing the full sorting sequence with real grippers, objects, and contact. <a class="pipeline-jump" href="#deployment" data-omp-stage="deployment" aria-label="View Real-world Deployment">View <span aria-hidden="true">↓</span></a></p>
+    <li><h3>Back to hardware</h3><p class="mw-prose">Trained on these trajectories, the vision-based policy controls the real dual-arm robot directly from live camera views and joint states—reproducing the full sorting sequence with real grippers, objects, and contact. <a class="pipeline-jump" href="#deployment" data-omp-stage="deployment" aria-label="View Real-world Deployment">View <span aria-hidden="true">↓</span></a></p>
     </li>
   </ol>
 </section>

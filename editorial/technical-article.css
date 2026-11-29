@@ -5,13 +5,7 @@
   --feature-gap: clamp(32px, 4vw, 52px);
   --feature-inset: clamp(22px, 3vw, 32px);
   --section-ink: #edf0f6;
-  --prose-face: Inter, system-ui, sans-serif;
   --display-face: 'Space Grotesk', Inter, sans-serif;
-  --prose-size: clamp(1rem, .95rem + .22vw, 1.125rem);
-  --prose-leading: 1.75;
-  --prose-color: #c5cbd5;
-  --prose-measure: 86ch;
-  --prose-end-inset: clamp(.75rem, 4vw, 3.5rem);
   --chapter-size: clamp(2.15rem, 4vw, 3.15rem);
   --section-size: clamp(1.5rem, 1.25rem + 1.16vw, 2rem);
   --subsection-size: clamp(1.125rem, 1.02rem + .6vw, 1.5rem);
@@ -56,38 +50,12 @@
   text-wrap: pretty;
 }
 
-#moraworld-article :is(
-  .mw-section-story > p, .mw-chapter-deck,
-  .mw-feature-lead, .mw-feature-detail, .stay-feature-copy, .mg-heading .demo-deck
-) {
-  margin-inline: 0 var(--prose-end-inset);
-  max-inline-size: var(--prose-measure);
-}
-
-#moraworld-article :is(.mw-section-story > p, .mw-chapter-deck, .mw-feature-lead, .stay-feature-copy, :where(.mg-heading) .demo-deck) {
-  margin-block: 1em 0;
-}
-
-#moraworld-article .mw-section-story > p + p { margin-block-start: 1.12em; }
 #moraworld-article .mw-section-note { margin-block: 1rem 1.65rem; }
 
-/* Keep long-form explanations on one shared, gently inset reading line. */
-#moraworld-article .mw-section-story {
-  --story-start: clamp(.5rem, 4vw, 3.5rem);
-  --story-end: clamp(.5rem, 2vw, 1.5rem);
-}
-
-#moraworld-article .mw-section-story > :is(p, dl, .mw-stream-profile) {
-  margin-inline: var(--story-start) var(--story-end);
-  max-inline-size: none;
-}
-
-#moraworld-article :is(
-  #method-training, #method-mobile, #method-trajectories, #method-hardware, #method-streaming,
-  #method-next-chunk, #policy-real-sim > .mw-section-story
-) > p,
+/* Tables and supporting copy share the prose's left edge. */
+#moraworld-article .mw-section-story > :is(dl, .mw-stream-profile),
 #moraworld-article #method-hardware > .mw-hardware-details {
-  margin-inline-start: 0;
+  margin-inline: 0;
   max-inline-size: var(--prose-measure);
 }
 
@@ -101,7 +69,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.4rem clamp(1.5rem, 4vw, 3rem);
   margin-block-start: clamp(1.3rem, 3vw, 2rem);
-  margin-inline-end: var(--story-end);
+  margin-inline-end: 0;
   padding-block-start: clamp(1rem, 2vw, 1.4rem);
   border-block-start: 1px solid #303541;
 }
@@ -124,7 +92,6 @@
   font-size: var(--subsection-size);
 }
 
-#moraworld-article #method-next-chunk > h3 + p { margin-block-start: .35em; }
 #moraworld-article #method-next-chunk > p + h3 { margin-block-start: 1.25rem; }
 
 .mw-stream-profile {
@@ -149,7 +116,6 @@
 }
 
 @media (max-width: 660px) {
-  #moraworld-article .mw-section-story { --story-start: .5rem; --story-end: .25rem; }
   .mw-stream-profile { --stream-table-size: .9375rem; }
 }
 
@@ -161,17 +127,6 @@
 
 #moraworld-article #practice-overview-title {
   font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.55rem);
-}
-
-#moraworld-article #practice-overview > p {
-  margin-inline: 0;
-  max-inline-size: none;
-}
-
-#moraworld-article #practice-overview > .mw-practice-lead {
-  color: #dde1ea;
-  font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem);
-  line-height: 1.55;
 }
 
 #practice-overview p strong {
@@ -217,10 +172,6 @@
   }
 }
 
-@media (max-width: 660px) {
-  #moraworld-article { --prose-end-inset: .75rem; }
-}
-
 /* Feature introductions pair the explanation with its own compact diagram. */
 #bring .mw-article-feature {
   display: block;
@@ -251,7 +202,6 @@
 #bring .mw-article-feature :is(.mc-method, .ev-eef) { padding: clamp(.9rem, 1.5vw, 1.25rem); }
 #bring .mw-feature-detail a { color: #cfc4f2; text-underline-offset: .2em; }
 #bring .mw-figure-title { margin-bottom: .85rem; }
-#bring .mw-feature-heading > .mw-feature-detail { margin-block-start: .8em; }
 #bring .mw-article-feature .mw-figure-caption { font-size: .875rem; line-height: 1.5; margin-top: .85rem; padding-left: .7rem; }
 @media (min-width: 840px) {
   #bring .mw-article-feature {
@@ -275,7 +225,7 @@
 }
 @media (min-width: 1024px) {
   #bring .ev-feature.mw-article-feature {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   #bring .ev-feature .ev-head > :is(.mw-feature-lead, .mw-feature-detail) {
     margin-inline-end: 0;
