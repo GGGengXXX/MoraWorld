@@ -151,6 +151,10 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 .hero-stack [data-stack-slot="2"]{z-index:1;transform:translate3d(calc(var(--deck-inset) + var(--deck-step) * 2),calc(var(--deck-step) * 2 + 10px),-90px) rotateX(3deg) rotateY(-4deg);filter:brightness(.94)}
 .hero-stack [data-stack-slot="0"] .hero-controls{transform:translateY(calc(var(--deck-step) * 2))}
 .hero-stack [data-stack-slot]:not([data-stack-slot="0"]) .hero-controls{visibility:hidden;pointer-events:none}
+/* A single active comparison uses the full width without deck transforms. */
+.hero-stack:has(> .hero-comparison:only-child){perspective:none}
+.hero-stack > .hero-comparison:only-child{position:relative;width:100%;transform:none;transition:none;will-change:auto}
+.hero-stack > .hero-comparison:only-child .hero-media{cursor:default}
 .hero-stack .hero-media:fullscreen{cursor:default;box-shadow:none;outline:none}
 .hero-stack .hero-media:fullscreen video{pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.hero-stack .hero-comparison{transition:none}}
@@ -585,11 +589,12 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 <header><a class="brand" href="#whitebox"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>DemoParty</a></header>
 <main>
 <!-- HERO_START -->
-<div class="hero-stack" id="heroStack" aria-label="Video comparisons">
+<div class="hero-stack" id="heroStack" aria-label="Real-world and rendered comparison">
 <section class="hero-comparison" id="heroComparison" aria-label="Real-World and MoraWorld Renderer comparison">
  <div class="hero-media" style="aspect-ratio:80 / 27"><video id="heroVideo" src="assets/real_p017_world_tight60.mp4" poster="assets/real_p017_world_tight60.jpg" muted playsinline loop preload="metadata" aria-label="Real-World on the left; MoraWorld Renderer on the right"></video></div>
  <div class="hero-controls"><button id="heroPlay" aria-label="Play or pause comparison">Play</button><input id="heroProgress" type="range" min="0" max="1000" value="0" aria-label="Comparison timeline"><span>Separate runs · Render retimed</span><button id="heroFullscreen" aria-label="Expand comparison">⤢</button></div>
 </section>
+<!-- Additional comparisons kept for later: p010 and p024.
 <section class="hero-comparison" id="heroComparisonL12" data-extra-comparison aria-label="Real-World and MoraWorld Renderer comparison">
  <div class="hero-media" style="aspect-ratio:80 / 27"><video src="assets/real_l12_p010_world_tight60_20261129.mp4" poster="assets/real_l12_p010_world_tight60_20261129.jpg" muted playsinline loop preload="metadata" aria-label="Real-World on the left; MoraWorld Renderer on the right"></video></div>
  <div class="hero-controls"><button data-play aria-label="Play or pause comparison">Play</button><input data-progress type="range" min="0" max="1000" value="0" aria-label="Comparison timeline"><span>Separate runs · Render retimed</span><select class="playback-speed" data-speed aria-label="Comparison playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select><button data-fullscreen style="font-size:21px" aria-label="Expand comparison">⤢</button></div>
@@ -598,11 +603,13 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
  <div class="hero-media" style="aspect-ratio:80 / 27"><video src="assets/real_l9_p024_world_tight60.mp4" poster="assets/real_l9_p024_world_tight60.jpg" muted playsinline loop preload="metadata" aria-label="Real-World on the left; MoraWorld Renderer on the right"></video></div>
  <div class="hero-controls"><button data-play aria-label="Play or pause comparison">Play</button><input data-progress type="range" min="0" max="1000" value="0" aria-label="Comparison timeline"><span>Separate runs · Render retimed</span><select class="playback-speed" data-speed aria-label="Comparison playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select><button data-fullscreen style="font-size:21px" aria-label="Expand comparison">⤢</button></div>
 </section>
+-->
+
 </div>
 <!-- HERO_END -->
 <div class="hero-blog" aria-label="Chapter overview">
  <div class="hero-tldr"><b>TL;DR</b> — One real demonstration becomes an aligned 3D task, diverse physics-verified layouts, and photorealistic multi-view data that transfers back to real hardware.</div>
- <p>Above, a real dual-arm robot (left) and <strong>MoraWorld Renderer</strong> (right) execute nearly identical fruit-sorting motions across three tabletop layouts. A single demonstration shows what to do and how to make contact, yet stays tied to one arrangement of objects.</p>
+ <p>Above, a real dual-arm robot (left) and <strong>MoraWorld Renderer</strong> (right) execute nearly identical motions in the fruit-sorting task. A single demonstration shows what to do and how to make contact, yet stays tied to one arrangement of objects.</p>
  <p><strong>OMP (One → Many → Photorealistic)</strong> turns that single demonstration into a reusable data engine. <strong>OMP Harness</strong> rebuilds the scene into an executable, physics-verified task across diverse layouts, and <strong>MoraWorld Renderer</strong> renders matching visual rollouts ready for real-robot policy learning.</p>
 </div>
 <div class="intro"><div><div class="eyebrow">ONE DEMONSTRATION. MANY POSSIBILITIES.</div><h1>From one demonstration to the real world.</h1></div><span class="task-chip"><i></i>Fruit sorting</span></div>
@@ -1453,7 +1460,9 @@ document.querySelectorAll('[data-extra-comparison]').forEach(card=>{
 <script>
 (()=>{
  const deck=document.getElementById('heroStack');
- const cards=[...deck.querySelectorAll('.hero-comparison')];let active=0;
+ const cards=[...deck.querySelectorAll('.hero-comparison')];
+ if(cards.length<2)return;
+ let active=0;
  const size=()=>{
   const width=deck.clientWidth;
   const height=Math.ceil(width*.24+Math.max(...cards.map(card=>card.offsetHeight))+32)+'px';
