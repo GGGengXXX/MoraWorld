@@ -601,7 +601,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <h3 id="practice-overview-title">A world robots can practice in</h3>
     <p class="mw-practice-lead">Imagine a robot carrying an apple to a basket. Move the basket, and the arm takes a different path, the wrist camera sees the basket from a new angle, and the apple has to land somewhere new.</p>
     <p>A world model for robot practice generates what the cameras would see during that new attempt. It has to respond when a person or policy changes the next action and keep the scene coherent when the camera looks away and comes back.</p>
-    <p><strong>MoraWorld is built on H3, our controllable video world model.</strong> When a 3D scene is available, it specifies the task geometry and camera views. H3 turns that geometry and the commanded motion into camera observations, so we can vary tasks in simulation and test whether the resulting rollouts help policies on real hardware.</p>
+    <p>MoraWorld builds on MiniMax H3’s 33B-parameter video backbone. With a 3D scene, <strong>we can change the task geometry without filming a new demonstration.</strong> H3 turns the modified scene and commanded motion into the views the robot would see. We can then test whether training on these rollouts helps policies on real hardware.</p>
   </section>
   <div id="overview" class="mw-overview-cards">
     <article class="mw-overview-card">
