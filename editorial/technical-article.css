@@ -1,40 +1,37 @@
 /* Long-form technical reading alongside the existing interactive demos. */
 #moraworld-article [id^="method-"] { scroll-margin-top: 4.5rem; }
 
+#moraworld-article {
+  --story-indent: clamp(.75rem, 5vw, 4.5rem);
+}
+
 #moraworld-article .mw-section-story {
-  max-width: 72ch;
-  margin: clamp(2rem, 4vw, 3rem) 0;
+  margin: clamp(1.5rem, 3vw, 2.75rem) 0;
 }
 
 #moraworld-article .mw-section-story h3 {
-  margin: 0 0 .75rem;
+  margin: 0;
   color: #edf0f6;
-  font: 600 clamp(1.35rem, 2.3vw, 1.85rem)/1.2 'Space Grotesk', Inter, sans-serif;
-  letter-spacing: -.025em;
 }
 
 #moraworld-article .mw-section-story p,
 #data .mw-training-wall .mw-desc {
   color: #c2c9d3;
-  font: 400 1rem/1.65 Inter, system-ui, sans-serif;
+  font: 400 1rem/1.68 Inter, system-ui, sans-serif;
   text-wrap: pretty;
 }
 
-#moraworld-article .mw-section-story p { margin: .7rem 0 0; }
+#moraworld-article .mw-section-story p {
+  margin: .8rem 0 0 var(--story-indent);
+}
 
-#moraworld-article #method-training .mw-training-example {
-  max-width: 62ch;
-  margin: 1rem 0 0 clamp(.75rem, 2vw, 1.75rem);
-  line-height: 1.7;
+#moraworld-article .mw-section-note {
+  margin: .85rem 0 1.45rem;
 }
-.mw-overview-guide {
-  max-width: 68ch;
-  margin: 1rem 0 0;
-  color: #b7bfcc;
-  font: 400 1rem/1.65 Inter, system-ui, sans-serif;
-  text-wrap: pretty;
+
+@media (max-width: 660px) {
+  #moraworld-article { --story-indent: .75rem; }
 }
-.mw-overview-guide a { color: #d1bef1; text-underline-offset: .2em; }
 
 /* Feature introductions pair the explanation with its own compact diagram. */
 #bring .mw-article-feature {
@@ -91,14 +88,6 @@
   #visual-control.mw-article-feature { row-gap: 1rem; align-items: center; }
   #bring #visual-control > .mw-feature-detail { grid-column: 1 / -1; max-width: none; }
   #visual-control .mw-feature-lead { margin-bottom: 0; }
-  #moraworld-article .mw-section-story:has(> p + p) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 3vw, 3rem);
-    max-width: none;
-  }
-  #moraworld-article .mw-section-story:has(> p + p) > h3 { grid-column: 1 / -1; }
-  #moraworld-article .mw-section-story:has(> p + p) > p { margin: 0; }
   #bring .mc-method-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
   #bring .mc-method figcaption { padding: .35rem; }
   #bring .mc-method strong { font-size: .77rem; }
@@ -171,27 +160,7 @@
 
 #moraworld-article #pe-heading { margin: 0; }
 #moraworld-article #policy-real-sim { margin-top: 1rem; }
-#policy-real-sim .prs-grid {
-  grid-template-areas: "chart-guide video-guide" "chart player";
-  row-gap: .85rem;
-}
-#policy-real-sim .prs-chart-guide { grid-area: chart-guide; }
-#policy-real-sim .prs-video-guide { grid-area: video-guide; }
-#policy-real-sim .prs-chart { grid-area: chart; }
-#policy-real-sim .prs-pager { grid-area: player; }
-#policy-real-sim :is(.prs-chart-guide, .prs-video-guide) {
-  margin: 0;
-  color: #c2c9d3;
-  font: 400 1rem/1.6 Inter, system-ui, sans-serif;
-  text-wrap: pretty;
-}
 #moraworld-article .mw-chapter-deck { max-width: 90ch; text-wrap: pretty; }
-#moraworld-article .mw-overview-intro p { text-wrap: pretty; }
 @media (min-width: 840px) {
   #moraworld-article :is(.mg-transport, script, iframe) + .mw-figure-caption { max-width: 100%; }
-  #moraworld-article .mw-section-story:has(> p:only-of-type) { max-width: none; }
-}
-@media (max-width: 760px) {
-  #policy-real-sim .prs-grid { grid-template-areas: "chart-guide" "chart" "video-guide" "player"; }
-  #policy-real-sim .prs-video-guide { margin-top: .65rem; }
 }
