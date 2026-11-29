@@ -22,26 +22,19 @@
 
 #moraworld-article .mw-section-story p { margin: .7rem 0 0; }
 
-#moraworld-article #method-training { max-width: none; }
-.mw-training-example {
-  display: grid;
-  gap: 1.25rem clamp(2rem, 5vw, 5rem);
-  margin: 1.35rem 0 0;
+#moraworld-article #method-training .mw-training-example {
+  max-width: 62ch;
+  margin: 1rem 0 0 clamp(.75rem, 2vw, 1.75rem);
+  line-height: 1.7;
 }
-.mw-training-example dt {
-  color: #eceef1;
-  font: 600 1rem/1.4 Inter, system-ui, sans-serif;
-}
-.mw-training-example dd {
-  max-width: 50ch;
-  margin: .4rem 0 0;
+.mw-overview-guide {
+  max-width: 68ch;
+  margin: 1rem 0 0;
   color: #b7bfcc;
   font: 400 1rem/1.65 Inter, system-ui, sans-serif;
   text-wrap: pretty;
 }
-@media (min-width: 840px) {
-  .mw-training-example { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+.mw-overview-guide a { color: #d1bef1; text-underline-offset: .2em; }
 
 /* Feature introductions pair the explanation with its own compact diagram. */
 #bring .mw-article-feature {

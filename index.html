@@ -533,7 +533,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </style>
 <link rel="stylesheet" href="editorial/overview-cards.css?v=10">
 <link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
-<link rel="stylesheet" href="editorial/technical-article.css?v=11">
+<link rel="stylesheet" href="editorial/technical-article.css?v=12">
 <script defer src="editorial/overview-cards.js?v=loop-app-flow-2"></script>
 </head>
 <body>
@@ -605,6 +605,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <h2 id="mw-overview-title">Overview</h2>
     <p><strong>MoraWorld</strong> turns agent-built 3D scenes into controllable, photorealistic robot rollouts. One world model takes inputs from action maps to full grey-box scenes, with long-horizon generation and live control across embodiments. Physics-grounded scene variations support iterative policy training and evaluation, from simulation to real robots.</p>
   </div>
+  <p class="mw-overview-guide">The demos follow three questions. How do you <a href="#bring">guide a robot’s movement</a>? What does it <a href="#stay">remember when it returns</a>? And how does practice in a generated scene <a href="#back">carry over to a real robot</a>?</p>
   <div id="take" class="mw-overview-player">
     <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v3.mp4?v=20261129-intro-stream" poster="assets-v22/MoraWorld-overview-v3.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
   </div>
@@ -733,16 +734,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 
       <div class="mw-section-story" id="method-training">
         <h3>What goes into one training example?</h3>
-        <dl class="mw-training-example">
-          <div>
-            <dt>One training window</dt>
-            <dd>One H3 recipe uses 73 frames at 832 × 480. The same cached video latents can be paired with a gripper trace or a grey-box render.</dd>
-          </div>
-          <div id="method-views">
-            <dt>Three synchronized views</dt>
-            <dd>H3 reads the head and both wrist cameras together. Each view has its own first frame and camera poses, aligned to the same grasp.</dd>
-          </div>
-        </dl>
+        <p class="mw-training-example">One H3 recipe pairs 73 frames at 832 × 480 with a gripper trace or a grey-box render. <span id="method-views">For a three-camera grasp, H3 reads the head and both wrists over the same interval, with a first frame and camera poses for each view.</span></p>
       </div>
       <div class="mw-closeup-head"><h3>Up close</h3><p>Examples from four parts of the training mix.</p></div>
       <nav class="mw-study-nav" aria-label="Training data examples">
@@ -754,7 +746,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
       <div class="mw-training-wall">
         <figure id="data-white-clay" tabindex="-1" aria-labelledby="data-white-clay-title" class="mw-cell mw-clay" data-camera="head" style="--c:#e7d0a4">
           <div class="mw-cell-body">
-          <header class="mw-cap"><span class="mw-chip"><i></i>White clay</span><h4 class="mw-title" id="data-white-clay-title">Stacking bowls</h4><p class="mw-desc">The RGB and clay views use the same camera and timestamps. Add the bowls to see where the grippers can make contact, then add the table to see what supports them. The RGB target stays the same at every level.</p></header>
+          <header class="mw-cap"><span class="mw-chip"><i></i>White clay</span><h4 class="mw-title" id="data-white-clay-title">Stacking bowls</h4><p class="mw-desc">Add the bowls and table to the clay render to see contact and support. The RGB target stays fixed as each layer changes.</p></header>
           <div class="mw-pair">
             <div class="mw-window mw-reference">
               <video class="mw-clay-film" data-file="bowls-head.mp4?v=bowls-640" poster="assets-v22/training-data/bowls-head.webp?v=bowls-640" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video>
@@ -782,7 +774,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 
         <figure id="data-failure" tabindex="-1" aria-labelledby="data-failure-title" class="mw-cell mw-fail" style="--c:#f7a692">
           <div class="mw-cell-body">
-          <header class="mw-cap"><span class="mw-chip"><i></i>Failure</span><h4 class="mw-title" id="data-failure-title">The grasp that didn't hold</h4><p class="mw-desc">At 2.9 seconds the gripper closes on the stapler. At 4.2 the stapler slips, but the arm follows its commanded path and reaches the pad empty at 6.6. The training sequence includes what happens after the grasp fails.</p></header>
+          <header class="mw-cap"><span class="mw-chip"><i></i>Failure</span><h4 class="mw-title" id="data-failure-title">The grasp that didn't hold</h4><p class="mw-desc">The gripper closes at 2.9 seconds. The stapler slips at 4.2, and the arm reaches the pad empty at 6.6.</p></header>
           <div class="mw-fail-study">
             <div class="mw-window mw-attempt"><video data-file="stapler-fail.mp4" class="mw-failure-film" poster="assets-v22/training-data/stapler-fail.webp" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="mw-tag mw-tag-low">Task · move the stapler onto the pad</span><span class="mw-speed">0.75×</span></div>
             <ol class="mw-steps" aria-label="What happened, step by step">
@@ -796,7 +788,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 
         <figure id="data-embodiments" tabindex="-1" aria-labelledby="data-embodiments-title" class="mw-cell mw-bodies" style="--c:#96c8fb">
           <div class="mw-cell-body">
-          <header class="mw-cap"><span class="mw-chip"><i style="background:#cfabff"></i>Human <i></i>Robot</span><h4 class="mw-title" id="data-embodiments-title">Training across embodiments</h4><p class="mw-desc">The training mix includes human hands, four real robot platforms and three simulated ones. A reach looks different on each body. Recording the motion at the hand or gripper gives H3 a shared action signal while the video preserves each body’s appearance.</p></header>
+          <header class="mw-cap"><span class="mw-chip"><i style="background:#cfabff"></i>Human <i></i>Robot</span><h4 class="mw-title" id="data-embodiments-title">Training across embodiments</h4><p class="mw-desc">Human hands, four real robots and three simulated robots share a hand or gripper motion signal. Each video preserves the body’s own appearance.</p></header>
           <div class="mw-body-grid" role="img" aria-label="Human hands and seven robot embodiments, each doing manipulation at the same time">
             <div class="mw-body mw-body-human"><video data-file="body-human.mp4" poster="assets-v22/training-data/body-human.webp" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="mw-body-name">Human hands</span></div>
             <div class="mw-body"><video data-file="body-aloha.mp4" poster="assets-v22/training-data/body-aloha.webp" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="mw-body-name">ALOHA</span></div>
@@ -812,7 +804,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 
         <figure id="data-memory" tabindex="-1" aria-labelledby="data-memory-title" class="mw-cell mw-memory" style="--c:#8bdbcd">
           <div class="mw-cell-body">
-          <header class="mw-cap"><span class="mw-chip"><i></i>Memory</span><h4 class="mw-title" id="data-memory-title">Look away, come back</h4><p class="mw-desc">The sofa leaves the frame as the camera turns. When it comes back into view, compare its position and the furniture around it with the earlier view in the inset.</p></header>
+          <header class="mw-cap"><span class="mw-chip"><i></i>Memory</span><h4 class="mw-title" id="data-memory-title">Look away, come back</h4><p class="mw-desc">The sofa disappears as the camera turns. Compare its position on the return with the earlier view in the inset.</p></header>
           <div class="mw-window mw-memory-film"><video class="mw-revisit-film" data-file="memory.mp4" poster="assets-v22/training-data/memory.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="mw-tag">Revisit</span><figure class="mw-revisit-inset mw-revisit-back"><img src="assets-v22/training-data/memory-first.webp" alt="The first view of the sofa, for comparison"><figcaption>First look</figcaption></figure></div>
           <div class="mw-revisit">
             <div class="mw-revisit-track" style="--p:0"><i></i>
@@ -1307,7 +1299,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <section id="mobile-showcase" class="motion-gallery" data-rollout-focus data-loop-previews data-translucent-tracks data-route-carousel aria-labelledby="motion-title">
   <header class="mg-heading mw-feature-heading">
     <h3 id="motion-title"><span>Manipulate</span> on the move</h3>
-    <p class="demo-deck">MoraWorld unifies <strong>manipulation</strong>, <strong>navigation</strong>, and <strong>mobile manipulation</strong> in a single world model. It follows gripper actions and camera trajectories, combining them in continuous rollouts where a robot can move through a scene and interact with objects along the way.</p>
+    <p class="demo-deck">MoraWorld uses the same model for <strong>manipulation</strong>, <strong>navigation</strong>, and <strong>mobile manipulation</strong>. In one rollout, a robot picks up a toy, carries it from the bed to a basket, and returns to the bed. The camera track shows its route while the gripper tracks show how it handles the toy.</p>
   </header>
 
   <div class="mg-gallery-nav">
