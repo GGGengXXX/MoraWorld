@@ -1363,11 +1363,11 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <section id="mobile-showcase" class="motion-gallery" data-rollout-focus data-loop-previews data-translucent-tracks data-route-carousel aria-labelledby="motion-title">
   <header class="mg-heading mw-feature-heading">
     <h3 id="motion-title"><span>Manipulate</span> on the move</h3>
-    <p class="demo-deck">A robot picks up a toy, carries it from the bed to a basket, and returns to the bed. The same rollout has to keep track of where the camera is going and what each gripper is doing.</p>
+    <p class="demo-deck">As the robot carries a toy to a basket, the bed sweeps across the camera’s view. In the room, the bed stays put and the toy changes places. Can a world model keep the changing viewpoint and the changing scene coherent from the first reach all the way back to the bed?</p>
   </header>
 
   <div class="mw-section-story mw-section-note" id="method-mobile">
-    <p>When the robot moves its base, even a stationary bed can move across the image. H3 gets the camera poses and the end-effector actions as separate inputs. Camera-aware attention uses the camera geometry to relate image patches across viewpoints, while the action input describes how the grippers move. Switch between Navigation, Manipulation, and Mobile manipulation to see what each signal controls. In the toy example, the camera track follows the route through the room and the gripper tracks show the reach and carry.</p>
+    <p>H3 receives camera poses and end-effector actions as separate inputs. Camera-aware attention uses the camera geometry to relate image patches across viewpoints. The action input describes the grippers’ motion. Compare the Navigation, Manipulation, and Mobile manipulation tabs to see how those signals shape the generated video.</p>
   </div>
 
   <div class="mg-gallery-nav">
@@ -1422,7 +1422,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <p class="mg-status" id="mg-error" role="status" hidden></p>
   </div>
 
-<p class="mw-figure-caption">Watch the background slide as the camera approaches, then follow the gripper relative to the work surface. During the carry, the two tracks show how the viewpoint and the grasp change together.</p>
+<p class="mw-figure-caption">In the mobile rollout, follow the camera track to see the route through the room. Use the gripper tracks to pick out the reach and carry.</p>
   <dialog class="mg-dialog" id="mg-detail" aria-labelledby="mg-detail-title">
     <header><div><span id="mg-detail-label" class="mg-label"></span><h4 id="mg-detail-title"></h4></div>
       <button type="button" class="mg-icon-button" id="mg-close" aria-label="Close detail"><span class="mg-symbol" data-icon="close"></span></button>
