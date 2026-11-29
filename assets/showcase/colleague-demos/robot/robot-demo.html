@@ -567,6 +567,10 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 }
 .pipeline-notes h3::before {content: counter(pipeline-stage) "."; color: #C4A7ED}
 .pipeline-notes p {margin: 0; max-inline-size: 88ch; text-wrap: pretty}
+.pipeline-jump {display:inline-flex;gap:.35em;margin-left:.6em;color:#C4A7ED;font:500 .75em/1.5 'JetBrains Mono',monospace;white-space:nowrap;text-decoration:none}
+.pipeline-jump:hover {color:#E3D5FC;text-decoration:underline;text-underline-offset:.25em}
+.pipeline-jump:focus-visible {outline:2px solid #C4A7ED;outline-offset:4px;border-radius:2px}
+#steps {scroll-margin-top:86px}
 @media (max-width: 819px) {
   .pipeline-notes li {grid-template-columns: minmax(0, 1fr); gap: .25em}
   .pipeline-notes p {padding-inline-start: 1.65em}
@@ -605,10 +609,14 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 <section class="pipeline-notes" aria-labelledby="pipeline-notes-title">
   <h2 id="pipeline-notes-title">From demonstration to deployment</h2>
   <ol role="list">
-    <li><h3>Align and verify</h3><p>For the fruit-sorting task, <strong>OMP Harness</strong> fits 3D object templates to demonstration silhouettes from calibrated top and dual-wrist views—cutting contour error from <strong>7.97 px to 4.55 px</strong> and lifting mask IoU from <strong>0.626 to 0.773</strong>. A coding agent compiles the interaction into a geometric task program executed in <strong>PhysX</strong> (4 ms), using contact and collision feedback for targeted repair and confirming every pass with an independent fresh reset.</p></li>
-    <li><h3>Designable layout diversity</h3><p>Expanding the task across <strong>diverse layouts</strong> varies object and container positions alongside asymmetric orientations like the banana and woven basket. Each arrangement changes reach distance, wrist angle, and clearance, turning spatial diversity into a controllable lever where every new layout teaches a distinct observation-to-action mapping.</p></li>
-    <li><h3>Decoupled photorealistic rendering</h3><p><strong>MoraWorld Renderer</strong> translates whitebox trajectories into synchronized top and dual-wrist RGB streams aligned frame-for-frame with recorded robot states and actions. Because physics and visual appearance are generated separately, verified trajectories stay reusable whenever the visual renderer improves.</p></li>
-    <li><h3>Back to hardware</h3><p>Trained on these trajectories, the vision-based policy controls the real dual-arm robot directly from live camera views and joint states—reproducing the full sorting sequence with real grippers, objects, and contact.</p></li>
+    <li><h3>Align and verify</h3><p>For the fruit-sorting task, <strong>OMP Harness</strong> fits 3D object templates to demonstration silhouettes from calibrated top and dual-wrist views—cutting contour error from <strong>7.97 px to 4.55 px</strong> and lifting mask IoU from <strong>0.626 to 0.773</strong>. A coding agent compiles the interaction into a geometric task program executed in <strong>PhysX</strong> (4 ms), using contact and collision feedback for targeted repair and confirming every pass with an independent fresh reset. <a class="pipeline-jump" href="#whitebox" data-omp-stage="whitebox" aria-label="View Whitebox Generation">View <span aria-hidden="true">↓</span></a></p>
+    </li>
+    <li><h3>Designable layout diversity</h3><p>Expanding the task across <strong>diverse layouts</strong> varies object and container positions alongside asymmetric orientations like the banana and woven basket. Each arrangement changes reach distance, wrist angle, and clearance, turning spatial diversity into a controllable lever where every new layout teaches a distinct observation-to-action mapping. <a class="pipeline-jump" href="#layouts" data-omp-stage="layouts" aria-label="View Layout Diversity">View <span aria-hidden="true">↓</span></a></p>
+    </li>
+    <li><h3>Decoupled photorealistic rendering</h3><p><strong>MoraWorld Renderer</strong> translates whitebox trajectories into synchronized top and dual-wrist RGB streams aligned frame-for-frame with recorded robot states and actions. Because physics and visual appearance are generated separately, verified trajectories stay reusable whenever the visual renderer improves. <a class="pipeline-jump" href="#render" data-omp-stage="render" aria-label="View Photorealistic Rendering">View <span aria-hidden="true">↓</span></a></p>
+    </li>
+    <li><h3>Back to hardware</h3><p>Trained on these trajectories, the vision-based policy controls the real dual-arm robot directly from live camera views and joint states—reproducing the full sorting sequence with real grippers, objects, and contact. <a class="pipeline-jump" href="#deployment" data-omp-stage="deployment" aria-label="View Real-world Deployment">View <span aria-hidden="true">↓</span></a></p>
+    </li>
   </ol>
 </section>
 <nav class="steps" aria-label="Pipeline stages" id="steps"></nav>
@@ -828,6 +836,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 $('steps').innerHTML=chapters.map((c,i)=>`<button class="step" data-step="${i}"><span class="num">${i+1}</span>${c.title}</button>`).join('');
 $('filmstrip').innerHTML=chapters.map((c,i)=>`<button class="preview" data-step="${i}"><div class="thumb"><img src="assets/${c.file}.jpg?v=${VERSION}" alt="${c.title} preview" loading="lazy"></div><p><span>${uiIcon(c.icon)}${c.title}</span><small>${c.duration}</small></p></button>`).join('');
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>location.hash=chapters[+b.dataset.step].id);
+
 function showMessage(text){$('message').textContent=text;$('message').hidden=!text}
 function comparison(on){$('layer').hidden=!on;if(!on){s.pause();s.removeAttribute('src');s.load();}if(typeof updateRenderView==='function')updateRenderView()}
 function src(v,name){v.poster=`assets/${name}.jpg?v=${VERSION}`;v.src=`assets/${name}.mp4?v=${VERSION}`;v.load()}
@@ -1239,7 +1248,7 @@ load();updateAgentPanel();
 
 /* Published-stage tour. Media events advance it; intentional controls hand it to the viewer. */
 (()=>{
- let enabled=true,epoch=0,expectedHash=null,hostVisible=true,stageVisible=false;
+ let enabled=true,epoch=0,expectedHash=null,requestedStage=null,pendingJump=false,hostVisible=true,stageVisible=false;
  const button=document.createElement('button');
  button.id='autoPlay';button.className='tour-toggle';button.type='button';
  $('playbackSpeed').before(button);
@@ -1257,9 +1266,24 @@ load();updateAgentPanel();
   enabled=false;expectedHash=null;cancelTransition();paint();
   if(pause){p.pause();s.pause()}
  }
+ function revealLinkedStage(){
+  requestAnimationFrame(()=>{
+   const steps=$('steps');
+   if(parent!==window)parent.postMessage({type:'moraworld-demo-scroll',top:scrollY+steps.getBoundingClientRect().top},'*');
+   else steps.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
+  });
+ }
+ document.querySelectorAll('[data-omp-stage]').forEach(link=>link.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  requestedStage=link.dataset.ompStage;
+  const hash='#'+requestedStage;
+  if(location.hash===hash){syncVisibility();revealLinkedStage()}
+  else{pendingJump=true;location.hash=hash}
+ }));
  function syncVisibility(){
   if(!canPlay()){p.pause();s.pause()}
-  else if(enabled){if(p.ended)advance();else start()}
+  else if(enabled||requestedStage===chapterId()){requestedStage=null;if(p.ended&&enabled)advance();else start()}
  }
  async function waitReady(id,next){
   const deadline=performance.now()+15000;
@@ -1296,7 +1320,7 @@ load();updateAgentPanel();
   else if(p.ended)advance();
   else start();
  });
- const manualControl='[data-step],#play,#restart,#progress,#next,#source,[data-mode],[data-time],.camera-wipe,.expand-lens';
+ const manualControl='[data-step],[data-omp-stage],#play,#restart,#progress,#next,#source,[data-mode],[data-time],.camera-wipe,.expand-lens';
  function takeControl(event){
   const control=event.target.closest?.(manualControl);
   if(!control)return;
@@ -1317,6 +1341,7 @@ load();updateAgentPanel();
   else stop();
   if(!canPlay()){p.pause();s.pause()}
   revealActiveStep();
+  if(pendingJump){pendingJump=false;revealLinkedStage()}
  });
  function revealActiveStep(){
   const steps=$('steps'),active=steps.querySelector('.active');
