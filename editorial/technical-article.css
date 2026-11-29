@@ -118,14 +118,14 @@
     gap: clamp(1.5rem, 3vw, 3rem);
     align-items: start;
   }
-  #visual-control.mw-article-feature { row-gap: 1rem; align-items: center; }
-  #bring #visual-control > .mw-feature-detail { grid-column: 1 / -1; }
   #bring .mc-method-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
   #bring .mc-method figcaption { padding: .35rem; }
   #bring .mc-method strong { font-size: .77rem; }
 }
+@media (840px <= width < 1200px) {
+  #visual-control.mw-article-feature { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
 @media (max-width: 839px) {
-  #bring #visual-control > .mw-feature-detail { margin-top: 1rem; }
   #bring .mw-article-feature > :is(.mc-method, .ev-eef) { margin-top: 1rem; }
 }
 

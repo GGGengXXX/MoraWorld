@@ -518,7 +518,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </style>
 <link rel="stylesheet" href="editorial/overview-cards.css?v=11">
 <link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
-<link rel="stylesheet" href="editorial/technical-article.css?v=16">
+<link rel="stylesheet" href="editorial/technical-article.css?v=17">
 <script defer src="editorial/overview-cards.js?v=loop-app-flow-2"></script>
 </head>
 <body>
@@ -843,31 +843,32 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <div class="mw-feature-heading" style="min-width: 0">
 <h3>From a gripper trace to a full scene</h3>
 <p class="mw-feature-lead">A trace shows where the gripper moves. The grey-box layers add the arm, then the object it touches, and finally the surfaces that support them. The first RGB frame supplies the scene’s appearance.</p>
+<p class="mw-feature-detail" id="method-conditions">H3 aligns the guide with the generated video. That gives it a cue for where the gripper should meet the object and where the object should rest.</p>
 </div>
 <link rel="stylesheet" href="assets-control/control.css?v=2">
 <div class="mc-method" aria-labelledby="mc-method-title">
   <h4 id="mc-method-title" class="mw-figure-title">Four levels of visual control</h4>
+  <p class="mc-method-copy">We fine-tune H3 with single-view action maps and three-view grey-box renders. H3 can generate RGB video for the main camera alone or for the main and both wrist cameras in sync.</p>
 
   <div class="mc-method-grid">
     <figure>
       <img src="assets-control/approach-action.webp" width="480" height="276" alt="Colored gripper traces on a dark field" loading="lazy">
-      <figcaption><strong>Action Map</strong></figcaption>
+      <figcaption><strong>Action Map</strong><span>Gripper motion</span></figcaption>
     </figure>
     <figure>
       <img src="assets-control/approach-arms.webp" width="480" height="276" alt="Grey-box render of the robot arms" loading="lazy">
-      <figcaption><strong>Arms</strong></figcaption>
+      <figcaption><strong>Arms</strong><span>Robot geometry</span></figcaption>
     </figure>
     <figure>
       <img src="assets-control/approach-objects.webp" width="480" height="276" alt="Grey-box render of robot arms and objects" loading="lazy">
-      <figcaption><strong>Arms + objects</strong></figcaption>
+      <figcaption><strong>Arms + objects</strong><span>Object geometry</span></figcaption>
     </figure>
     <figure>
       <img src="assets-control/approach-scene.webp" width="480" height="276" alt="Grey-box render including the surrounding scene" loading="lazy">
-      <figcaption><strong>Full scene</strong></figcaption>
+      <figcaption><strong>Full scene</strong><span>Scene geometry</span></figcaption>
     </figure>
   </div>
 </div>
-<p class="mw-feature-detail" id="method-conditions">A frozen video encoder compresses the visual guide to latents. H3 aligns the reference and target patches by time and image position, giving the model a spatial cue where each arm or object is visible. A trace gives that cue at the end effector. Adding geometry extends it to the arm, the object in contact, and the surrounding surfaces.</p>
 </div>
 
 <figure id="method-reference-video" class="mc-reference-flow" aria-labelledby="mc-reference-title">
