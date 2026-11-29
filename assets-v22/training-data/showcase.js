@@ -1,4 +1,4 @@
-import { initializeFilms } from './studies.js?v=data-grid';
+import { initializeFilms } from './studies.js?v=bowls-640';
 
 const presentation = document.querySelector('#data .mw-training');
 const featured = presentation.querySelector('.mw-training-wall');

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <link rel="preload" as="image" href="editorial/interactive-cover/poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=data-grid-2" media="print" onload="this.onload=null;this.media='all'"><noscript><link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=data-grid-2"></noscript>
-<script type="module" src="assets-v22/training-data/showcase.js?v=data-grid"></script>
+<link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=data-caption-3" media="print" onload="this.onload=null;this.media='all'"><noscript><link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=data-caption-3"></noscript>
+<script type="module" src="assets-v22/training-data/showcase.js?v=bowls-640"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MoraWorld · A world robots can practice in</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" media="print" onload="this.onload=null;this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap"></noscript>
@@ -473,7 +473,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 }
 :is(#top, #overview, #take, #bring, #stay, #back, #how, #memory-demo, #real-time,
     #embodiment-showcase, #control-demo, #mobile-showcase, #long-horizon,
-    #omp-introduction, #real-world-results) {
+    #omp-introduction, #real-world-results, #paper) {
   scroll-margin-top: 78px;
 }
 #cover:focus { outline: none; }
@@ -536,9 +536,9 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 }
 </style>
 <link rel="stylesheet" href="editorial/overview-cards.css?v=10">
-<link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=3">
-<link rel="stylesheet" href="editorial/technical-article.css?v=5">
-<script defer src="editorial/overview-cards.js?v=10"></script>
+<link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
+<link rel="stylesheet" href="editorial/technical-article.css?v=6">
+<script defer src="editorial/overview-cards.js?v=loop-app-flow-2"></script>
 </head>
 <body>
   <div class="mw-cover__nav" data-on-cover>
@@ -607,7 +607,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     </div>
   </div>
   <div id="take" class="mw-overview-player">
-    <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v2.mp4" poster="assets-v22/MoraWorld-overview-v2.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
+    <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v3.mp4?v=20261129-intro-stream" poster="assets-v22/MoraWorld-overview-v3.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
   </div>
   <div id="overview" class="mw-overview-cards">
     <article class="mw-overview-card">
@@ -660,14 +660,14 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <article class="mw-overview-card">
       <div class="mw-overview-visual">
         <div class="mw-overview-card-media" data-overview-diagram="robots">
-          <canvas width="360" height="202" role="img" aria-label="An illustrative coding agent builds a grey-box scene, MoraWorld renders the robot camera, and the result supports data generation, policy evaluation in simulation and real-robot trials."></canvas>
+          <canvas width="360" height="202" role="img" aria-label="A coding agent builds a grey-box scene. MoraWorld renders visual rollouts from scene and action inputs. Robot policy actions feed back into the next rollout. Applications include data synthesis, policy evaluation, and real-robot trials."></canvas>
         </div>
         <div class="mw-overview-story-tools" hidden>
           <div class="mw-overview-story-stages" role="group" aria-label="Code to robot workflow">
             <button type="button" data-story-stage aria-label="Coding agent" aria-pressed="false">Code</button>
             <button type="button" data-story-stage aria-label="Grey-box scene" aria-pressed="false">Scene</button>
             <button type="button" data-story-stage aria-label="First-person render" aria-pressed="false">Render</button>
-            <button type="button" data-story-stage aria-label="Applications" aria-pressed="true">Uses</button>
+            <button type="button" data-story-stage aria-label="World model loop" aria-pressed="true">Loop</button>
           </div>
           <button type="button" data-story-replay aria-label="Replay code-to-robot animation" title="Replay code-to-robot animation">↻</button>
         </div>
@@ -677,7 +677,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
         <dl class="mw-overview-features">
           <div><dt><a href="#omp-introduction">Agentic data synthesis</a></dt><dd>Vary scene layouts and appearances while keeping the demonstrated actions.</dd></div>
           <div><dt><a href="#policy-real-sim">Policy evaluation</a></dt><dd>Compare policy behavior on matched tasks in simulation.</dd></div>
-          <div><dt><a href="#real-world-results">Real-robot trials</a></dt><dd>Compare policies trained on real, generated, or mixed demonstrations.</dd></div>
+          <div><dt><a href="#real-world-deployment">Real-robot trials</a></dt><dd>Compare policies trained on real, generated, or mixed demonstrations.</dd></div>
         </dl>
       </div>
     </article>
@@ -691,7 +691,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
       <div class="mw-hero" aria-live="off">
         <header class="mw-intro"><h2 id="mw-data-title">What it learned from</h2></header>
         <p class="mw-hero-figure"><strong data-count="5175">5,175</strong><span>hours</span></p>
-        <p class="mw-hero-caption">of human and robot manipulation in pretraining<br><span>8.1M training windows · 8 sources · real and simulated</span></p>
+        <p class="mw-hero-caption">of human and robot manipulation for pretraining<br><span>8.1M training windows · 8 sources · real and simulated · including mobile manipulation</span></p>
       </div>
       <button type="button" class="mw-play" aria-label="Pause all motion" title="Pause all motion"><i aria-hidden="true"></i></button>
     </div>
@@ -721,7 +721,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
           <span class="mw-kind"><i></i>Memory revisits</span>
           <strong><span data-count="583.8" data-decimals="1">583.8</span><small>h</small></strong>
           <span class="mw-bar" style="--v:0.1321" aria-hidden="true"><i></i></span>
-          <span class="mw-note">Six revisit collections</span>
+          <span class="mw-note">Six collections of camera paths that leave and return</span>
         </button>
         <button type="button" data-kind="f" style="--c:#f7a692" aria-pressed="false">
           <span class="mw-kind"><i></i>Failures</span>
@@ -730,12 +730,12 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
           <span class="mw-note">20.4 h of recorded task failures</span>
         </button>
       </div>
-      <p class="mw-footnote">Human and robot hours are distinct footage in the H3 pretraining folds 00–08. White clay, revisits and failures are counted separately and can reuse the same trajectories.</p>
+      <p class="mw-footnote">Total hours count unique human and robot footage. White-clay renders, revisits, and failures are reported separately and may share source recordings.</p>
 
       <div class="mw-section-story"><h3>What goes into one training example?</h3><p>A single grasp can span several overlapping windows. Each window has a start frame, an RGB target and the controls for that interval. In the three-camera pipeline, the loader uses the same start and end for the head and both wrists, slices their cached video latents, and samples each camera’s pose track on the model’s time grid. A wrist closing around a bowl must line up with the lift seen from above.</p><p>This also explains why the page reports both hours and windows. Hours describe the underlying footage. Windows count the intervals available to the trainer. Rendering a white-clay version adds another way to condition a prediction on a recorded trajectory.</p></div>
       <div class="mw-closeup-head"><h3>Up close</h3><p>Examples from four parts of the training mix.</p></div>
       <nav class="mw-study-nav" aria-label="Training data examples">
-        <a class="mw-study-link" href="#data-white-clay" style="--c:#e7d0a4"><span class="mw-study-art" style="background-image:url('assets-v22/training-data/bowls-head.webp')" aria-hidden="true"></span><i aria-hidden="true"></i>White clay</a>
+        <a class="mw-study-link" href="#data-white-clay" style="--c:#e7d0a4"><span class="mw-study-art" style="background-image:url('assets-v22/training-data/bowls-head.webp?v=bowls-640')" aria-hidden="true"></span><i aria-hidden="true"></i>White clay</a>
         <a class="mw-study-link" href="#data-failure" style="--c:#f7a692"><span class="mw-study-art" style="background-image:url('assets-v22/training-data/stapler-fail.webp')" aria-hidden="true"></span><i aria-hidden="true"></i>Failure</a>
         <a class="mw-study-link" href="#data-embodiments" style="--c:#96c8fb"><span class="mw-study-art" style="background-image:url('assets-v22/training-data/body-a2d.webp')" aria-hidden="true"></span><i aria-hidden="true"></i>Human + robot</a>
         <a class="mw-study-link" href="#data-memory" style="--c:#8bdbcd"><span class="mw-study-art" style="background-image:url('assets-v22/training-data/memory.jpg')" aria-hidden="true"></span><i aria-hidden="true"></i>Memory</a>
@@ -746,7 +746,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
           <header class="mw-cap"><span class="mw-chip"><i></i>White clay</span><h4 class="mw-title" id="data-white-clay-title">Stacking bowls</h4><p class="mw-desc">The RGB and clay views share a camera and a clock. Start with the robot alone, then add the bowls to reveal where contact can occur. Adding the table supplies the support surface. The RGB target stays fixed as each layer changes the geometry given to the model.</p></header>
           <div class="mw-pair">
             <div class="mw-window mw-reference">
-              <video class="mw-clay-film" data-file="bowls-head.mp4" poster="assets-v22/training-data/bowls-head.webp" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video>
+              <video class="mw-clay-film" data-file="bowls-head.mp4?v=bowls-640" poster="assets-v22/training-data/bowls-head.webp?v=bowls-640" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video>
               <span class="mw-tag">RGB</span>
             </div>
             <div class="mw-window mw-proxy"><canvas width="288" height="216" aria-label="White-clay rendering synchronized with the adjacent recording"></canvas><span class="mw-tag">White clay</span></div>
@@ -829,8 +829,8 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <div class="mw-feature mw-article-feature" id="visual-control">
 <div class="mw-feature-heading" style="min-width: 0">
 <h3>From a gripper trace to a full scene</h3>
-<p class="mw-feature-lead">A gripper trace specifies a path. A grey-box render can also place the arm, the objects it touches and the surfaces beneath them. Each layer tells MoraWorld more about the interaction it needs to render.</p>
-<p class="mw-feature-detail">H3 encodes the visual reference into patches. Each reference patch shares time and image coordinates with its counterpart in the target, so the model can read the two at the same location.</p>
+<p class="mw-feature-lead">A gripper trace specifies a path. A grey-box render can also place the arm, the objects it touches and the surfaces beneath them. The first RGB frame anchors appearance as each layer adds geometry.</p>
+<p class="mw-feature-detail">H3 reads each reference patch at the same time and image coordinates as its target patch. <a href="#method-conditions">Control signals in H3</a>.</p>
 </div>
 <link rel="stylesheet" href="assets-control/control.css">
 <div class="mc-method" aria-labelledby="mc-method-title">
@@ -839,22 +839,21 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   <div class="mc-method-grid">
     <figure>
       <img src="assets-control/approach-action.webp" width="480" height="276" alt="Colored gripper traces on a dark field" loading="lazy">
-      <figcaption><strong>Action Map</strong><span>Gripper motion</span></figcaption>
+      <figcaption><strong>Action Map</strong></figcaption>
     </figure>
     <figure>
       <img src="assets-control/approach-arms.webp" width="480" height="276" alt="Grey-box render of the robot arms" loading="lazy">
-      <figcaption><strong>Arms</strong><span>Robot geometry</span></figcaption>
+      <figcaption><strong>Arms</strong></figcaption>
     </figure>
     <figure>
       <img src="assets-control/approach-objects.webp" width="480" height="276" alt="Grey-box render of robot arms and objects" loading="lazy">
-      <figcaption><strong>Arms + objects</strong><span>Manipulated objects</span></figcaption>
+      <figcaption><strong>Arms + objects</strong></figcaption>
     </figure>
     <figure>
       <img src="assets-control/approach-scene.webp" width="480" height="276" alt="Grey-box render including the surrounding scene" loading="lazy">
-      <figcaption><strong>Full scene</strong><span>Scene geometry</span></figcaption>
+      <figcaption><strong>Full scene</strong></figcaption>
     </figure>
   </div>
-<p class="mw-figure-caption">The first RGB frame anchors appearance as the reference adds geometry. <a href="#method-conditions">Control signals in H3</a>.</p>
 </div>
 </div>
 
@@ -936,9 +935,15 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
       <div>
         <p class="ev-eef-sources-label" id="ev-eef-sources-title">Example embodiments</p>
         <ul class="ev-eef-sources" aria-labelledby="ev-eef-sources-title">
-          <li><img src="assets-v22/training-data/body-aloha.webp" width="128" height="96" alt="" loading="lazy"><span>Robot arms</span></li>
-          <li><img src="assets-v22/training-data/body-r1lite.webp" width="128" height="96" alt="" loading="lazy"><span>Mobile robot</span></li>
-          <li><img src="assets-v22/training-data/body-human.webp" width="128" height="96" alt="" loading="lazy"><span>Human hands</span></li>
+          <li>
+            <span class="ev-eef-arm-pair">
+              <img src="assets/embodiments/embodiments/platforms/franka-panda.webp" width="25" height="24" alt="">
+              <img src="assets/movement/embodiments/platforms/agibot-a2d.webp" width="25" height="24" alt="">
+            </span>
+            Single &amp; dual arms
+          </li>
+          <li><img src="assets/embodiments/embodiments/platforms/galaxea-r1-lite.webp" width="32" height="25" alt="">Mobile manipulator</li>
+          <li><img src="assets/movement/embodiments/platforms/human-hands-photo.webp?v=soft-light-20261129" width="32" height="25" alt="">Human hands</li>
         </ul>
       </div>
       <span class="ev-eef-arrow" aria-hidden="true">→</span>
@@ -993,10 +998,6 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   <span class="ev-portrait"><img src="assets/embodiments/embodiments/platforms/aloha.webp" width="80" height="70" loading="lazy" alt=""></span>
   <span class="ev-model-copy"><span class="ev-name">ALOHA</span></span>
 </button>
-<button type="button" class="ev-model" style="--swatch:#94c7ef" data-model="Franka Panda" aria-pressed="false" aria-controls="ev-clips" aria-describedby="ev-ood-definition" data-image-source="https://robotwin-platform.github.io/assets/images/cross-embodiment.png">
-  <span class="ev-portrait"><img src="assets/embodiments/embodiments/platforms/franka-panda.webp" width="80" height="70" loading="lazy" alt=""></span>
-  <span class="ev-model-copy"><span class="ev-name">Franka Panda</span><span class="ev-ood-label" aria-hidden="true">OOD</span></span>
-</button>
 <button type="button" class="ev-model" style="--swatch:#c9b3e7" data-model="Galaxea R1 Pro" aria-pressed="false" aria-controls="ev-clips" data-image-source="https://docs.galaxea-dynamics.com/home/en/">
   <span class="ev-portrait"><img src="assets/embodiments/embodiments/platforms/galaxea-r1-pro.webp" width="80" height="70" loading="lazy" alt=""></span>
   <span class="ev-model-copy"><span class="ev-name">Galaxea R1 Pro</span></span>
@@ -1010,7 +1011,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   <span class="ev-model-copy"><span class="ev-name">Genie-1</span></span>
 </button>
 <button type="button" class="ev-model" style="--swatch:#91d9ba" data-model="Human hands" aria-pressed="false" aria-controls="ev-clips" data-image-source="https://www.pexels.com/photo/person-holding-a-paper-5185147/">
-  <span class="ev-portrait"><img src="assets/movement/embodiments/platforms/human-hands-photo.webp" width="80" height="70" loading="lazy" alt=""></span>
+  <span class="ev-portrait"><img src="assets/movement/embodiments/platforms/human-hands-photo.webp?v=soft-light-20261129" width="80" height="70" loading="lazy" alt=""></span>
   <span class="ev-model-copy"><span class="ev-name">Human hands</span></span>
 </button>
 <button type="button" class="ev-model" style="--swatch:#a9d49c" data-model="ARX5" aria-pressed="false" aria-controls="ev-clips" aria-describedby="ev-ood-definition" data-image-source="https://robotwin-platform.github.io/assets/images/cross-embodiment.png">
@@ -1024,6 +1025,10 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <button type="button" class="ev-model" style="--swatch:#d6d998" data-model="Quanta X1" aria-pressed="false" aria-controls="ev-clips" aria-describedby="ev-ood-definition" data-image-source="https://arxiv.org/pdf/2603.28545#page=5">
   <span class="ev-portrait"><img src="assets/movement/embodiments/platforms/quanta-x1.webp" width="80" height="70" loading="lazy" alt=""></span>
   <span class="ev-model-copy"><span class="ev-name">Quanta X1</span><span class="ev-ood-label" aria-hidden="true">OOD</span></span>
+</button>
+<button type="button" class="ev-model" style="--swatch:#94c7ef" data-model="Franka Panda" aria-pressed="false" aria-controls="ev-clips" aria-describedby="ev-ood-definition" data-image-source="https://robotwin-platform.github.io/assets/images/cross-embodiment.png">
+  <span class="ev-portrait"><img src="assets/embodiments/embodiments/platforms/franka-panda.webp" width="80" height="70" loading="lazy" alt=""></span>
+  <span class="ev-model-copy"><span class="ev-name">Franka Panda</span><span class="ev-ood-label" aria-hidden="true">OOD</span></span>
 </button></div>
   <p class="ev-legend" id="ev-ood-definition"><strong>OOD</strong> (out of distribution) marks robot configurations unseen during robotics training.</p>
   <p class="ev-status" role="status"></p>
@@ -1893,9 +1898,9 @@ warmMemory.observe(q('#memory-gallery'));
 <h3 style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.25em;margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:500;line-height:1.35;letter-spacing:-0.025em"><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#DED6EB">One</span><span style="color:#C4A7ED;opacity:0.6">→</span><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#C4A7ED">Many</span><span style="color:#A779EF;opacity:0.75">→</span><span style="font-family:Georgia,serif;font-weight:700;font-style:italic;font-size:1.13em;color:#A779EF">Photorealistic</span></h3>
 <p class="omp-description"><span class="omp-harness"><svg class="omp-harness-icon" viewBox="0 0 16 24" aria-hidden="true"><g transform="rotate(15 8 12)"><rect x="3" y="2" width="10" height="20" rx="5" fill="#E58161"/><path d="M3 12V7a5 5 0 0 1 10 0v5Z" fill="#937CBD"/></g></svg><span class="omp-brand-name">MoraWorld</span> <span class="omp-harness-name">Harness</span></span> turns one demonstration into diverse photorealistic trajectories for <span class="omp-spectrum">Customizable Real2Sim2Real</span>.</p>
 </div>
-<div style="margin-top: 48px">
+<div id="real-world-deployment" style="margin-top: 48px; scroll-margin-top: 78px">
 <div class="mw-section-story"><h3>How one demonstration produces new trajectories</h3><p>The Harness fits object position, orientation and scale by projecting the scene into the top and wrist cameras and comparing silhouettes. A task program then describes the approach, grasp, transfer and release relative to the objects. Moving the basket changes the transfer path and release point when the program runs again.</p><p>PhysX computes contacts and object motion for each new arrangement. The export contains three whitebox views, actions and robot states on a common timeline. MoraWorld Renderer combines the geometry with an appearance reference. The resulting RGB frames can be paired with the simulator’s action at the same instant to train a camera-based policy.</p></div>
-<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html?v=current-media-20261129#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 <script>
 (()=>{
@@ -1910,12 +1915,37 @@ warmMemory.observe(q('#memory-gallery'));
   if(Number.isFinite(height)&&height>=300&&height<=6000){frame.style.height=Math.ceil(height)+'px';schedule()}
  });
  new IntersectionObserver(entries=>{for(const entry of entries)frame.contentWindow?.postMessage({type:'moraworld-demo-visible',visible:entry.isIntersecting},'*')}).observe(frame);
+
+ const deploymentAnchor = frame.parentElement;
+ const deploymentHash = '#' + deploymentAnchor.id;
+ function showDeployment() {
+  if (location.hash !== deploymentHash) return;
+  const steps = frame.contentDocument?.getElementById('steps');
+  if (!steps?.firstElementChild) return;
+  const demo = frame.contentWindow;
+  if (demo.location.hash !== '#deployment') {
+   const chapterUrl = new URL(demo.location.href);
+   chapterUrl.hash = 'deployment';
+   demo.location.replace(chapterUrl.href);
+  }
+  const margin = parseFloat(getComputedStyle(deploymentAnchor).scrollMarginTop);
+  const stepTop = frame.getBoundingClientRect().top + steps.getBoundingClientRect().top;
+  window.scrollBy({top: stepTop - margin, behavior: 'instant'});
+ }
+ frame.addEventListener('load', showDeployment);
+ window.addEventListener('hashchange', showDeployment);
+ document.querySelector('a[href="' + deploymentHash + '"]').addEventListener('click', event => {
+  if (location.hash !== deploymentHash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  showDeployment();
+ });
+ showDeployment();
 })();
 </script>
 
 <div id="real-world-results" style="margin-top:72px;padding-top:32px;border-top:1px solid #252932">
-<div class="mw-section-story"><h3>Testing the training data on hardware</h3><p>The three policies use the same architecture. Their training sets contain 25 collected demonstrations, 25 generated trajectories, or both sets together. Each policy gets two attempts on each of five layouts per task. A chart increment of ten percentage points corresponds to one physical trial. Select a trial to see where the grasp, transfer or release succeeded or failed.</p></div>
-<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/real-results.html?player=2" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+<div class="mw-section-story"><h3>Testing the training data on hardware</h3><p>The three policies use the same architecture. Their training sets contain 25 collected demonstrations, 25 generated trajectories, or both sets together. Each task has five layouts and two planned attempts per policy on each layout. The success rate counts completed trials. Select a trial to see where the grasp, transfer or release succeeded or failed.</p></div>
+<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 <script>
 (()=>{
@@ -1932,11 +1962,13 @@ warmMemory.observe(q('#memory-gallery'));
 })();
 </script>
 
+<section id="policy-curves" aria-labelledby="pe-heading" style="margin:64px 0 0;scroll-margin-top:88px;color:#eceef1">
+<h3 id="pe-heading" style="margin:0;font:500 clamp(1.65rem,3vw,2.25rem)/1.2 Space Grotesk,Inter,sans-serif;letter-spacing:-.025em">Policy evaluation</h3>
 <!-- Policy evaluation: real/sim comparison, 2026-11-25 -->
 <section id="policy-real-sim" aria-labelledby="prs-heading">
 <style>
 #policy-real-sim{margin-top:40px;scroll-margin-top:88px;color:#eceef1}
-#policy-real-sim #prs-heading{margin:0 0 22px;font:500 clamp(1.65rem,3vw,2.25rem)/1.2 'Space Grotesk',Inter,sans-serif;letter-spacing:-.025em;color:#eceef1}
+#policy-real-sim #prs-heading{margin:0;padding:18px 20px 8px;font:600 18px/1.35 'Space Grotesk',Inter,sans-serif;letter-spacing:-.025em;color:#eceef1}
 #policy-real-sim .prs-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:stretch}
 #policy-real-sim figure{min-width:0;margin:0;border:1px solid #2a2e37;border-radius:14px;overflow:hidden;background:#0b0d10}
 #policy-real-sim .prs-chart img{display:block;width:100%;height:auto}
@@ -1956,11 +1988,6 @@ warmMemory.observe(q('#memory-gallery'));
 #policy-real-sim .prs-tabs button[aria-selected=true]{background:#30273f;color:#d9c7ff}
 #policy-real-sim .prs-arrow{width:34px;height:34px;flex:none;border:1px solid #2a2e37;border-radius:8px;background:#111418;color:#eceef1;font:20px/1 Inter,sans-serif;cursor:pointer}
 #policy-real-sim .prs-arrow:hover{background:#23212b}
-@media (max-width:420px) {
-  #policy-real-sim .prs-navigation { gap:6px; }
-  #policy-real-sim .prs-tabs { min-width:0; }
-  #policy-real-sim .prs-tabs button { min-width:0; padding-inline:5px; }
-}
 #policy-real-sim .prs-navigation button:focus-visible{outline:2px solid #b497ff;outline-offset:3px}
 #policy-real-sim [role=tabpanel][hidden]{display:none}
 
@@ -1975,10 +2002,10 @@ warmMemory.observe(q('#memory-gallery'));
 #policy-real-sim .prs-demo video{height:0;min-height:0;flex:1;object-fit:contain}
 @media(max-width:760px){#policy-real-sim .prs-pager-inner{position:static}#policy-real-sim .prs-demos{grid-template-rows:auto auto auto}#policy-real-sim .prs-demo video{height:auto;flex:none}}
 </style>
-<h3 id="prs-heading">Real-world vs. simulation success</h3>
 <p class="mw-editorial-note">For each task, the chart pairs policy success measured on the physical robot with success measured in simulation. Points near the diagonal agree in absolute success rate. Distance from the diagonal shows the size of the discrepancy. Compare the in-domain and out-of-domain points separately, then inspect the success and failure recordings for each task. A bottle held through transport and a bottle that stays on the tray after release are distinct stages of the same trial.</p>
 <div class="prs-grid">
 <figure class="prs-chart">
+<h4 id="prs-heading">Real-world vs. simulation success</h4>
 <img src="assets-v22/policy-evaluation-20261125/success-rate-id-ood-two-colors.png" loading="lazy" alt="Real-world versus simulation success rates for Apple, Bottle and Banana tasks, with OOD and in-domain points, a linear fit and ideal agreement line.">
 </figure>
 <div class="prs-pager"><div class="prs-pager-inner">
@@ -1987,41 +2014,43 @@ warmMemory.observe(q('#memory-gallery'));
 <div class="prs-tabs" role="tablist" aria-label="Evaluation task">
 <button type="button" id="prs-tab-bottle" role="tab" aria-selected="true" aria-controls="prs-page-bottle" tabindex="0">Bottle</button>
 <button type="button" id="prs-tab-apple" role="tab" aria-selected="false" aria-controls="prs-page-apple" tabindex="-1">Apple</button>
-<button type="button" id="prs-tab-banana" role="tab" aria-selected="false" aria-controls="prs-page-banana" tabindex="-1">Banana</button>
+<button type="button" id="prs-tab-dp8" role="tab" aria-selected="false" aria-controls="prs-page-dp8" tabindex="-1">drawer</button>
 </div>
 <button type="button" class="prs-arrow" data-prs-next aria-label="Next task">›</button>
 </div>
 <div id="prs-page-bottle" class="prs-demos" role="tabpanel" aria-labelledby="prs-tab-bottle">
 <h4 class="prs-task-title">Bottle on tray</h4>
 <figure class="prs-demo">
-<span class="prs-outcome prs-success">Success</span>
-<video src="assets-v22/policy-evaluation-20261125/bottle_success_aligned_clean.mp4" poster="assets-v22/policy-evaluation-20261125/bottle_success_aligned_clean.jpg" controls muted playsinline loop preload="metadata" aria-label="Bottle success: real-world and simulation comparison"></video>
+<span class="prs-outcome prs-success">Real-world success</span>
+<video src="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_success_moraworld_aligned.mp4" poster="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_success_poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Bottle success: real-world and simulation comparison"></video>
+
+<figcaption>Generated view shows placement; the physical rollout did not pass.</figcaption>
 </figure>
 <figure class="prs-demo">
 <span class="prs-outcome prs-failure">Failure</span>
-<video src="assets-v22/policy-evaluation-20261125/bottle_failure_aligned_clean.mp4" poster="assets-v22/policy-evaluation-20261125/bottle_failure_aligned_clean.jpg" controls muted playsinline loop preload="metadata" aria-label="Bottle failure: real-world and simulation comparison"></video>
+<video src="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_failed_moraworld_aligned.mp4" poster="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_failed_poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Bottle failure: real-world and simulation comparison"></video>
 </figure>
 </div>
 <div id="prs-page-apple" class="prs-demos" role="tabpanel" aria-labelledby="prs-tab-apple" hidden>
 <h4 class="prs-task-title">Apple in basket</h4>
 <figure class="prs-demo">
 <span class="prs-outcome prs-success">Success</span>
-<video src="assets-v22/policy-evaluation-20261125/apple_success_aligned_clean.mp4" poster="assets-v22/policy-evaluation-20261125/apple_success_aligned_clean.jpg" controls muted playsinline loop preload="none" aria-label="Apple success: real-world and simulation comparison"></video>
+<video src="assets-v22/policy-evaluation-apple160034-black-elbow-20261129/apple_success_160034_black_elbow_moraworld_aligned.mp4" poster="assets-v22/policy-evaluation-apple160034-black-elbow-20261129/poster.jpg" controls muted playsinline loop preload="none" aria-label="Apple success: real-world and simulation comparison"></video>
 </figure>
 <figure class="prs-demo">
 <span class="prs-outcome prs-failure">Failure</span>
-<video src="assets-v22/policy-evaluation-20261125/apple_failed_initial_realtime_side_by_side.mp4" poster="assets-v22/policy-evaluation-20261125/apple_failed_initial_realtime_side_by_side.jpg" controls muted playsinline loop preload="none" aria-label="Apple failure: real-world and simulation comparison"></video>
+<video src="assets-v22/policy-evaluation-apple-bottle-20261128/apple_failed_moraworld_aligned.mp4" poster="assets-v22/policy-evaluation-apple-bottle-20261128/apple_failed_poster.jpg" controls muted playsinline loop preload="none" aria-label="Apple failure: real-world and simulation comparison"></video>
 </figure>
 </div>
-<div id="prs-page-banana" class="prs-demos" role="tabpanel" aria-labelledby="prs-tab-banana" hidden>
-<h4 class="prs-task-title">Banana on plate</h4>
+<div id="prs-page-dp8" class="prs-demos" role="tabpanel" aria-labelledby="prs-tab-dp8" hidden>
+<h4 class="prs-task-title">Close drawer</h4>
 <figure class="prs-demo">
 <span class="prs-outcome prs-success">Success</span>
-<video src="assets-v22/policy-evaluation-20261125/banana_success_aligned_side_by_side.mp4" poster="assets-v22/policy-evaluation-20261125/banana_success_aligned_side_by_side.jpg" controls muted playsinline loop preload="none" aria-label="Banana success: real-world and simulation comparison"></video>
+<video src="assets-v22/policy-evaluation-dp8-20261127/dp8_success_moraworld.mp4" poster="assets-v22/policy-evaluation-dp8-20261127/success_moraworld_poster.jpg" controls muted playsinline loop preload="none" aria-label="DP8 drawer success: Real World and MoraWorld comparison"></video>
 </figure>
 <figure class="prs-demo">
 <span class="prs-outcome prs-failure">Failure</span>
-<video src="assets-v22/policy-evaluation-20261125/banana_failed_aligned_side_by_side.mp4" poster="assets-v22/policy-evaluation-20261125/banana_failed_aligned_side_by_side.jpg" controls muted playsinline loop preload="none" aria-label="Banana failure: real-world and simulation comparison"></video>
+<video src="assets-v22/policy-evaluation-dp8-20261127/dp8_failed_moraworld.mp4" poster="assets-v22/policy-evaluation-dp8-20261127/failed_moraworld_poster.jpg" controls muted playsinline loop preload="none" aria-label="DP8 drawer failure: Real World and MoraWorld comparison"></video>
 </figure>
 </div>
 </div>
@@ -2062,6 +2091,7 @@ warmMemory.observe(q('#memory-gallery'));
 </script>
 </section>
 <!-- End policy real/sim comparison -->
+</section>
 
 
 </div>
@@ -2190,29 +2220,51 @@ warmMemory.observe(q('#memory-gallery'));
   </div>
 </section>
 
-<section id="paper" style="border-top: 1px solid #1F242B">
-<div style="max-width: 1120px; margin: 0 auto; padding: 120px 24px 96px">
-<h2>What's next</h2>
-<p style="margin: 20px 0 0; max-width: 680px; font-size: 18px; line-height: 1.7; color: #D5D9DF">One next test is to have a robot set an object down, leave, and approach it again. The return view must recover the new object pose across the head and wrist cameras. Another is to replay failed grasps from varied starting layouts and measure whether policies trained on those recovery trajectories complete more physical trials.</p>
+<section id="paper" class="mw-chapter" aria-labelledby="mw-next-title">
+<div class="mw-chapter-content">
+<header class="mw-chapter-heading">
+  <p class="mw-chapter-label">What’s next</p>
+  <h2 id="mw-next-title">Beyond generating worlds.</h2>
+  <p class="mw-chapter-deck">A robot should be able to practice a task in a new room, make a mistake, and try again. With MoraWorld, we want to give robots that range of experience and measure which kinds of practice make them more capable on real hardware.</p>
+</header>
+<ol class="mw-next-cards" role="list">
+  <li class="mw-next-card">
+    <h3>Create worlds.</h3>
+    <p>Start with a real demonstration and build variations in the layout, objects, and robot setup. The challenge is to keep the actions physically plausible as the scene changes.</p>
+    <a href="#omp-introduction">See scene variations <span aria-hidden="true">→</span></a>
+  </li>
+  <li class="mw-next-card">
+    <h3>Experience worlds.</h3>
+    <p>We want robots to interact in real time over tasks that last several minutes. When they leave and return, the world should still reflect what they changed. Setting an object down and approaching it again tests whether the head and wrist views recover its new pose.</p>
+    <a href="#stay">See long-horizon demos <span aria-hidden="true">→</span></a>
+  </li>
+  <li class="mw-next-card">
+    <h3>Learn from worlds.</h3>
+    <p>Use closed-loop rollouts to train policies to recover from failures, then measure how well that skill transfers to real robots facing unfamiliar objects and layouts. By replaying failed grasps from new starting layouts, we can test whether the resulting recovery trajectories improve grasp success on hardware. Over time, we want each round of real-world testing to guide what the robot practices next.</p>
+    <a href="#policy-real-sim">See policy evaluation <span aria-hidden="true">→</span></a>
+  </li>
+</ol>
 <div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 280px; min-width: 0">
 <p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; color: #7E8794">TEAM</p>
-<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; color: #D5D9DF">[Names]</p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; color: #D5D9DF">MoraWorld Team</p>
 <p style="margin: 28px 0 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; color: #7E8794">JOIN US</p>
-<a href="#paper" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 16px">We're hiring: [open roles]</a>
+<a href="https://job.morphi.com/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 16px">View open roles →</a>
 </div>
 <div style="flex: 2 1 420px; min-width: 0">
 <p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; color: #7E8794">CITE</p>
-<pre style="margin: 10px 0 0; padding: 20px; background: #14171C; border: 1px solid #2A3038; border-radius: 10px; overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.6; color: #D5D9DF">@article{moraworld,
-  title  = {MoraWorld: [Title]},
-  author = {[Authors]},
-  year   = {[Year]}
+<pre style="margin: 10px 0 0; padding: 20px; background: #14171C; border: 1px solid #2A3038; border-radius: 10px; overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.6; color: #D5D9DF">@misc{moraworld2026,
+  title        = {{MoraWorld}: A World Robots Can Practice In},
+  author       = {{MoraWorld Team}},
+  year         = {2026},
+  howpublished = {Project website},
+  url          = {https://morphi-ai.github.io/world-engine/}
 }</pre>
 </div>
 </div>
 </div>
 <footer style="border-top: 1px solid #1F242B">
-<div style="max-width: 1120px; margin: 0 auto; padding: 24px; font-size: 13px; color: #7E8794">MoraWorld · [Company] · [Year]</div>
+<div style="max-width: 1120px; margin: 0 auto; padding: 24px; font-size: 13px; color: #7E8794">MoraWorld · MORPHI · 2026</div>
 </footer>
 </section>
 </div>

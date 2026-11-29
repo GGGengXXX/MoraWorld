@@ -20,14 +20,14 @@ export function initializeFilms(wall, sync) {
   function paint() {
     if (video.readyState < 2 || video.seeking) return;
     const width = video.videoWidth / (MAX + 2);
-    const base = Math.floor(level);
-    function lane(index, opacity) {
-      context.globalAlpha = opacity;
-    // Draw at the clip's own resolution; the canvas is scaled to fit by CSS.
+    // Match the source lane before drawing. Resizing clears the canvas state.
     if (proxy.width !== Math.round(width) || proxy.height !== video.videoHeight) {
       proxy.width = Math.round(width);
       proxy.height = video.videoHeight;
     }
+    const base = Math.floor(level);
+    function lane(index, opacity) {
+      context.globalAlpha = opacity;
       context.drawImage(video, (index + 1) * width, 0, width, video.videoHeight,
         0, 0, proxy.width, proxy.height);
     }
@@ -117,8 +117,8 @@ export function initializeFilms(wall, sync) {
     clay.dataset.camera = view;
     cameraButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     const basename = 'bowls-' + view;
-    video.poster = new URL(basename + '.webp', import.meta.url).href;
-    video.src = new URL(basename + '.mp4', import.meta.url).href;
+    video.poster = new URL(basename + '.webp?v=bowls-640', import.meta.url).href;
+    video.src = new URL(basename + '.mp4?v=bowls-640', import.meta.url).href;
     sync();
   }));
   video.addEventListener('loadedmetadata', () => { if (cue > 0) video.currentTime = Math.min(cue, video.duration - .05); });
