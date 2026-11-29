@@ -516,7 +516,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   .mw-overview-player { border-radius: 12px; }
 }
 </style>
-<link rel="stylesheet" href="editorial/overview-cards.css?v=10">
+<link rel="stylesheet" href="editorial/overview-cards.css?v=11">
 <link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
 <link rel="stylesheet" href="editorial/technical-article.css?v=16">
 <script defer src="editorial/overview-cards.js?v=loop-app-flow-2"></script>
@@ -593,26 +593,6 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   <div id="take" class="mw-overview-player">
     <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v3.mp4?v=20261129-w-placement-intro" poster="assets-v22/MoraWorld-overview-v3.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
   </div>
-  <section class="mw-section-story" id="practice-overview" aria-labelledby="practice-overview-title">
-    <h3 id="practice-overview-title">A world robots can practice in</h3>
-    <p>Imagine teaching a robot to place an apple in a basket. A recording captures one attempt from a particular set of cameras, with the basket in one place. Move the basket to the other side of the table and the next attempt changes once the robot lifts the fruit. The arm follows a different path, the wrist camera sees the basket from a new angle, and the apple has to land at a new location.</p>
-    <p>A world model for robot practice needs to generate what the cameras would see during that new attempt. It also needs to respond when a person or a policy changes the action halfway through. If the robot looks away during the carry, the view it sees on returning should still agree with the scene it left.</p>
-    <p>MoraWorld separates the task’s geometry and motion from what the cameras see. When a 3D scene is available, it specifies the objects and camera views that the rollout should follow. H3, the video model, turns that geometry and the commanded motion into camera observations. This lets us change a task in simulation, generate observations for the resulting actions, and test whether the new experience helps a policy on real hardware.</p>
-    <dl class="mw-intro-topics">
-      <div>
-        <dt><a href="#bring">Control the next movement</a></dt>
-        <dd>Guide the model with a projected gripper trace or supply a grey-box scene that also specifies the robot, objects, and support surfaces. Camera poses and end-effector actions give H3 separate cues when the robot moves and manipulates at the same time.</dd>
-      </div>
-      <div>
-        <dt><a href="#stay">Keep the scene coherent over time</a></dt>
-        <dd>H3 generates video in chunks. It carries recent motion across chunk boundaries and retrieves older views when a landmark comes back into frame. A faster student model makes the same kind of generation responsive enough for the VR teleoperation demos.</dd>
-      </div>
-      <div>
-        <dt><a href="#back">Test what transfers to a real robot</a></dt>
-        <dd>Rebuild a demonstrated task, vary the object layout, and run the task again under physics. The resulting actions and generated camera views form synchronized training pairs. On hardware, we compare policies trained on real demonstrations, generated trajectories, or a mix of both.</dd>
-      </div>
-    </dl>
-  </section>
   <div id="overview" class="mw-overview-cards">
     <article class="mw-overview-card">
       <div class="mw-overview-visual">
@@ -686,6 +666,26 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
       </div>
     </article>
   </div>
+  <section class="mw-section-story" id="practice-overview" aria-labelledby="practice-overview-title">
+    <h3 id="practice-overview-title">A world robots can practice in</h3>
+    <p>Imagine teaching a robot to place an apple in a basket. A recording captures one attempt from a particular set of cameras, with the basket in one place. Move the basket to the other side of the table and the next attempt changes once the robot lifts the fruit. The arm follows a different path, the wrist camera sees the basket from a new angle, and the apple has to land at a new location.</p>
+    <p>A world model for robot practice needs to generate what the cameras would see during that new attempt. It also needs to respond when a person or a policy changes the action halfway through. If the robot looks away during the carry, the view it sees on returning should still agree with the scene it left.</p>
+    <p>MoraWorld separates the task’s geometry and motion from what the cameras see. When a 3D scene is available, it specifies the objects and camera views that the rollout should follow. H3, the video model, turns that geometry and the commanded motion into camera observations. This lets us change a task in simulation, generate observations for the resulting actions, and test whether the new experience helps a policy on real hardware.</p>
+    <dl class="mw-intro-topics">
+      <div>
+        <dt><a href="#bring">Control the next movement</a></dt>
+        <dd>Guide the model with a projected gripper trace or supply a grey-box scene that also specifies the robot, objects, and support surfaces. Camera poses and end-effector actions give H3 separate cues when the robot moves and manipulates at the same time.</dd>
+      </div>
+      <div>
+        <dt><a href="#stay">Keep the scene coherent over time</a></dt>
+        <dd>H3 generates video in chunks. It carries recent motion across chunk boundaries and retrieves older views when a landmark comes back into frame. A faster student model makes the same kind of generation responsive enough for the VR teleoperation demos.</dd>
+      </div>
+      <div>
+        <dt><a href="#back">Test what transfers to a real robot</a></dt>
+        <dd>Rebuild a demonstrated task, vary the object layout, and run the task again under physics. The resulting actions and generated camera views form synchronized training pairs. On hardware, we compare policies trained on real demonstrations, generated trajectories, or a mix of both.</dd>
+      </div>
+    </dl>
+  </section>
 </section>
 
 <section id="data" aria-labelledby="mw-data-title">
