@@ -61,7 +61,10 @@
   max-inline-size: none;
 }
 
-#moraworld-article :is(#method-hardware, #method-streaming, #policy-real-sim > .mw-section-story) > p {
+#moraworld-article :is(
+  #method-trajectories, #method-hardware, #method-streaming,
+  #policy-real-sim > .mw-section-story
+) > p {
   margin-inline-start: 0;
   max-inline-size: var(--prose-measure);
 }
