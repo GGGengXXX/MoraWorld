@@ -2173,7 +2173,8 @@ warmMemory.observe(q('#memory-gallery'));
 </aside>
 
 <section id="policy-curves" class="mw-feature-boundary" aria-labelledby="pe-heading">
-<h3 id="pe-heading">How closely simulation matches real-world results</h3>
+<p class="omp-blog-kicker" style="margin-bottom:8px">Policy evaluation</p>
+<h3 id="pe-heading">Evaluating policies inside MoraWorld</h3>
 <!-- Policy evaluation: real/sim comparison, 2026-11-25 -->
 <section id="policy-real-sim" aria-labelledby="prs-heading">
 <style>
@@ -2211,9 +2212,19 @@ warmMemory.observe(q('#memory-gallery'));
 #policy-real-sim .prs-outcome{align-self:flex-start;display:block;margin-bottom:10px;padding:0;color:#eceef1;font:600 15px/1.4 'Space Grotesk',Inter,sans-serif;letter-spacing:.01em}
 #policy-real-sim .prs-demo video{height:0;min-height:0;flex:1;object-fit:contain}
 @media(max-width:760px){#policy-real-sim .prs-pager-inner{position:static}#policy-real-sim .prs-demos{grid-template-rows:auto auto auto}#policy-real-sim .prs-demo video{height:auto;flex:none}}
+#policy-real-sim{margin-top:24px}
+#policy-real-sim .eval-blog{max-width:820px;margin:0 0 30px;color:#C9CED6;font:400 15.5px/1.72 Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+#policy-real-sim .eval-tldr{margin:0 0 18px;padding:12px 16px;border-left:2px solid #A582FF;border-radius:0 10px 10px 0;background:#111419;color:#DCE0E8;font:500 12.5px/1.6 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+#policy-real-sim .eval-tldr b{color:#C9B8FF;font-weight:600;letter-spacing:.04em}
+#policy-real-sim .eval-blog p{margin:0 0 13px;text-wrap:pretty}
+#policy-real-sim .eval-blog p:last-child{margin-bottom:0}
+#policy-real-sim .eval-blog strong{color:#ECEEF1;font-weight:600}
+@media(max-width:760px){#policy-real-sim .eval-blog{margin-bottom:24px;font-size:14.5px;line-height:1.68}#policy-real-sim .eval-tldr{font-size:11.5px;padding:10px 13px}}
 </style>
-<div class="mw-section-story mw-section-note">
-  <p>Training on generated data and evaluating a policy in the world model are two separate tests. Here each point pairs a policy’s simulated and hardware success rates for a matched task. Distance from the diagonal shows how far the two rates differ. The colors separate in-domain and held-out cases. Select Bottle and compare what happens after the gripper opens.</p>
+<div class="eval-blog" aria-label="Policy evaluation takeaways">
+  <div class="eval-tldr"><b>TL;DR</b> — MoraWorld rollouts track real-robot success trends across matched in-domain and out-of-domain tasks, enabling fast policy screening before hardware evaluation.</div>
+  <p><strong>Rank alignment across tasks.</strong> Across six matched evaluations spanning 30% to 100% real-world success, simulated rates follow the ideal agreement diagonal—matching the three out-of-domain checks (30%, 50%, 80%) and staying within 10 percentage points in-domain. That consistency helps filter weaker checkpoints in simulation and focus hardware trials on top candidates.</p>
+  <p><strong>Rollout-level diagnostics.</strong> Side-by-side rollouts on Bottle on tray, Apple in basket, and Close drawer expose how policies behave through approach, grasp, and release, while making subtle contact differences between simulation and hardware visible. Pairing trend checks with rollout inspection turns the world model into a practical pre-hardware filter, with physical testing as the final check.</p>
 </div>
 <div class="prs-grid">
 <figure class="prs-chart">
