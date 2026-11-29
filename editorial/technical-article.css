@@ -62,9 +62,10 @@
 }
 
 #moraworld-article :is(
-  #method-mobile, #method-trajectories, #method-hardware, #method-streaming,
+  #method-training, #method-mobile, #method-trajectories, #method-hardware, #method-streaming,
   #method-next-chunk, #policy-real-sim > .mw-section-story
-) > p {
+) > p,
+#moraworld-article #method-streaming > .mw-stream-profile {
   margin-inline-start: 0;
   max-inline-size: var(--prose-measure);
 }
@@ -76,28 +77,24 @@
 #moraworld-article #method-next-chunk > h3 + p { margin-block-start: .35em; }
 #moraworld-article #method-next-chunk > p + h3 { margin-block-start: 1.25rem; }
 
-#moraworld-article #method-streaming > .mw-stream-profile {
-  max-inline-size: 50rem;
-  margin-inline: auto;
-}
-
 .mw-stream-profile {
+  --stream-table-size: 1rem;
   margin-block: 1.4rem 0;
   color: var(--prose-color);
-  font: 400 1rem/1.5 var(--prose-face);
+  font: 400 var(--prose-size)/1.5 var(--prose-face);
 }
 
-.mw-stream-profile table { width: 100%; border-collapse: collapse; }
+.mw-stream-profile table { width: 100%; border-collapse: collapse; font-size: var(--stream-table-size); }
 .mw-stream-profile caption { text-align: start; padding-bottom: .75rem; font-weight: 600; color: #eceff5; }
 .mw-stream-profile :is(th, td) { padding: .55rem .45rem; border-bottom: 1px solid #363741; }
 .mw-stream-profile th { font-weight: 500; }
 .mw-stream-profile :is(th, td):first-child { text-align: start; padding-inline-start: 0; }
 .mw-stream-profile :is(th, td):nth-child(n+2) { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .mw-stream-profile small, .mw-stream-profile figcaption { color: #b5bdca; font-size: .9em; }
-.mw-stream-profile figcaption { margin-top: .75rem; }
+.mw-stream-profile figcaption { margin-top: .75rem; font-size: calc(var(--stream-table-size) * .9); }
 @media (max-width: 660px) {
   #moraworld-article .mw-section-story { --story-start: .5rem; --story-end: .25rem; }
-  .mw-stream-profile { font-size: .9375rem; }
+  .mw-stream-profile { --stream-table-size: .9375rem; }
 }
 
 #moraworld-article #practice-overview {
