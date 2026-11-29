@@ -36,7 +36,7 @@
 }
 
 #moraworld-article :is(
-  .mw-section-story > p, .mw-intro-topics, .mw-chapter-deck,
+  .mw-section-story > p, .mw-chapter-deck,
   .mw-feature-lead, .mw-feature-detail, .stay-feature-copy, .mg-heading .demo-deck
 ) {
   margin-inline: 0 var(--prose-end-inset);
@@ -50,30 +50,69 @@
 #moraworld-article .mw-section-story > p + p { margin-block-start: 1.12em; }
 #moraworld-article .mw-section-note { margin-block: 1rem 1.65rem; }
 
-#practice-overview {
+#moraworld-article #practice-overview {
+  margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
   border-top: 1px solid #2a3038;
   padding-block-start: clamp(1.75rem, 4vw, 3.25rem);
 }
 
-#moraworld-article .mw-intro-topics {
-  display: grid;
-  gap: 1.2em;
-  margin-block: 1.6em 0;
+#moraworld-article #practice-overview-title {
+  font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.55rem);
 }
 
+#moraworld-article #practice-overview > p {
+  margin-inline: 0;
+  max-inline-size: none;
+}
+
+#moraworld-article #practice-overview > .mw-practice-lead {
+  color: #dde1ea;
+  font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem);
+  line-height: 1.55;
+}
+
+#practice-overview p strong {
+  color: #e3d6fa;
+  font-weight: 650;
+}
+
+#moraworld-article .mw-intro-topics {
+  margin: clamp(1.75rem, 4vw, 3.25rem) 0 0;
+  border-bottom: 1px solid #2a3038;
+}
+
+.mw-intro-topics > div {
+  --topic-accent: #c8b0ef;
+  display: grid;
+  gap: .3rem;
+  padding-block: clamp(1rem, 2vw, 1.45rem);
+  border-top: 1px solid #2a3038;
+}
+
+.mw-intro-topics > div:has(a[href="#stay"]) { --topic-accent: #a8d9d3; }
+.mw-intro-topics > div:has(a[href="#back"]) { --topic-accent: #e2b9cc; }
+
 .mw-intro-topics dt {
-  font-weight: 600;
-  color: #e9e3f5;
+  font: 600 clamp(1.2rem, 1.05rem + .45vw, 1.45rem)/1.25 var(--display-face);
+  letter-spacing: -.02em;
 }
 
 .mw-intro-topics dt a {
-  color: inherit;
-  text-decoration-color: #a582ff;
-  text-underline-offset: .22em;
+  color: var(--topic-accent);
+  text-decoration-color: color-mix(in srgb, var(--topic-accent) 48%, transparent);
+  text-underline-offset: .2em;
 }
 
-.mw-intro-topics dt a:hover { color: #d5c1ff; }
-.mw-intro-topics dd { margin: .28em 0 0; }
+.mw-intro-topics dt a:is(:hover, :focus-visible) { color: #edf0f6; }
+.mw-intro-topics dd { margin: 0; }
+
+@media (min-width: 840px) {
+  .mw-intro-topics > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr);
+    gap: clamp(1.25rem, 3vw, 3rem);
+    align-items: baseline;
+  }
+}
 
 @media (max-width: 660px) {
   #moraworld-article { --prose-end-inset: .75rem; }

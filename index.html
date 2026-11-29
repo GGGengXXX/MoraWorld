@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="preload" as="image" href="editorial/interactive-cover/poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=data-windows">
+<link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=data-hours">
 <script type="module" src="assets-v22/training-data/showcase.js?v=bowls-640"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MoraWorld · A world robots can practice in</title>
@@ -518,7 +518,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 </style>
 <link rel="stylesheet" href="editorial/overview-cards.css?v=11">
 <link rel="stylesheet" href="editorial/chapter-backgrounds.css?v=4">
-<link rel="stylesheet" href="editorial/technical-article.css?v=17">
+<link rel="stylesheet" href="editorial/technical-article.css?v=18">
 <script defer src="editorial/overview-cards.js?v=loop-app-flow-2"></script>
 </head>
 <body>
@@ -599,23 +599,9 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   </div>
   <section class="mw-section-story" id="practice-overview" aria-labelledby="practice-overview-title">
     <h3 id="practice-overview-title">A world robots can practice in</h3>
-    <p>Imagine teaching a robot to place an apple in a basket. A recording captures one attempt from a particular set of cameras, with the basket in one place. Move the basket to the other side of the table and the next attempt changes once the robot lifts the fruit. The arm follows a different path, the wrist camera sees the basket from a new angle, and the apple has to land at a new location.</p>
-    <p>A world model for robot practice needs to generate what the cameras would see during that new attempt. It also needs to respond when a person or a policy changes the action halfway through. If the robot looks away during the carry, the view it sees on returning should still agree with the scene it left.</p>
-    <p>MoraWorld separates the task’s geometry and motion from what the cameras see. When a 3D scene is available, it specifies the objects and camera views that the rollout should follow. H3, the video model, turns that geometry and the commanded motion into camera observations. This lets us change a task in simulation, generate observations for the resulting actions, and test whether the new experience helps a policy on real hardware.</p>
-    <dl class="mw-intro-topics">
-      <div>
-        <dt><a href="#bring">Control the next movement</a></dt>
-        <dd>Guide the model with a projected gripper trace or supply a grey-box scene that also specifies the robot, objects, and support surfaces. Camera poses and end-effector actions give H3 separate cues when the robot moves and manipulates at the same time.</dd>
-      </div>
-      <div>
-        <dt><a href="#stay">Keep the scene coherent over time</a></dt>
-        <dd>H3 generates video in chunks. It carries recent motion across chunk boundaries and retrieves older views when a landmark comes back into frame. A faster student model makes the same kind of generation responsive enough for the VR teleoperation demos.</dd>
-      </div>
-      <div>
-        <dt><a href="#back">Test what transfers to a real robot</a></dt>
-        <dd>Rebuild a demonstrated task, vary the object layout, and run the task again under physics. The resulting actions and generated camera views form synchronized training pairs. On hardware, we compare policies trained on real demonstrations, generated trajectories, or a mix of both.</dd>
-      </div>
-    </dl>
+    <p class="mw-practice-lead">Imagine a robot carrying an apple to a basket. Move the basket, and the arm takes a different path, the wrist camera sees the basket from a new angle, and the apple has to land somewhere new.</p>
+    <p>A world model for robot practice generates what the cameras would see during that new attempt. It has to respond when a person or policy changes the next action and keep the scene coherent when the camera looks away and comes back.</p>
+    <p><strong>MoraWorld is built on H3, our controllable video world model.</strong> When a 3D scene is available, it specifies the task geometry and camera views. H3 turns that geometry and the commanded motion into camera observations, so we can vary tasks in simulation and test whether the resulting rollouts help policies on real hardware.</p>
   </section>
   <div id="overview" class="mw-overview-cards">
     <article class="mw-overview-card">
@@ -690,6 +676,21 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
       </div>
     </article>
   </div>
+
+  <dl class="mw-intro-topics">
+    <div>
+      <dt><a href="#bring">Control the next movement</a></dt>
+      <dd>Guide the model with a projected gripper trace or supply a grey-box scene that also specifies the robot, objects, and support surfaces. Camera poses and end-effector actions give H3 separate cues when the robot moves and manipulates at the same time.</dd>
+    </div>
+    <div>
+      <dt><a href="#stay">Keep the scene coherent over time</a></dt>
+      <dd>H3 generates video in chunks. It carries recent motion across chunk boundaries and retrieves older views when a landmark comes back into frame. A faster student model makes the same kind of generation responsive enough for the VR teleoperation demos.</dd>
+    </div>
+    <div>
+      <dt><a href="#back">Test what transfers to a real robot</a></dt>
+      <dd>Rebuild a demonstrated task, vary the object layout, and run the task again under physics. The resulting actions and generated camera views form synchronized training pairs. On hardware, we compare policies trained on real demonstrations, generated trajectories, or a mix of both.</dd>
+    </div>
+  </dl>
 </section>
 
 <section id="data" aria-labelledby="mw-data-title">
@@ -698,8 +699,8 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
       <div class="mw-wall-mask"><canvas class="mw-wall" tabindex="0" aria-label="183 training clips across five categories. Hover a tile to highlight its category."></canvas></div>
       <div class="mw-hero" aria-live="off">
         <header class="mw-intro"><h2 id="mw-data-title">What it learned from</h2></header>
-        <p class="mw-hero-figure"><strong><span data-count="8.1" data-decimals="1">8.1</span>M</strong></p>
-        <p class="mw-hero-caption">training windows across eight sources<br><span>5,175 hours of human and robot footage</span></p>
+        <p class="mw-hero-figure"><strong data-count="5175">5,175</strong><span>hours</span></p>
+        <p class="mw-hero-caption">of human and robot manipulation for pretraining<br><span>8.1M training windows · 8 sources · real and simulated · including mobile manipulation</span></p>
       </div>
       <button type="button" class="mw-play" aria-label="Pause all motion" title="Pause all motion"><i aria-hidden="true"></i></button>
     </div>
@@ -1463,7 +1464,8 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <header class="stay-feature-heading stay-memory-heading">
   <div class="mw-feature-heading">
     <h3 id="mem-title"><span>Look away</span> and come back</h3>
-    <p class="stay-feature-copy">Watch the shoe cabinet leave the camera’s view and come back. Compare the same trajectory with memory on and off to see which details carry over.</p>
+    <p class="stay-feature-copy">Watch what happens when the camera leaves a landmark and returns. Both runs use the same camera path and robot actions, with viewpoint memory enabled in one run.</p>
+    <p class="stay-feature-copy">H3 stores visual features with their camera poses. To generate the next video chunk, H3 retrieves earlier views based on how much of the same 3D space they cover as the target camera views. It uses the retrieved features alongside recent frames and robot actions. In the shoe-cabinet example, watch the cabinet and countertop as the camera looks back up.</p>
   </div>
   <button type="button" class="stay-method-trigger" id="memory-method-trigger" aria-haspopup="dialog" aria-controls="memory-method-dialog">
     <img src="assets/showcase/memory-originals/thumbnails/galaxea_9636eca52052-on-f0.webp" alt="" width="72" height="44" loading="lazy">
