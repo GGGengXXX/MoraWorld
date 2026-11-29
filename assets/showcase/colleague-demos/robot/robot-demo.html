@@ -160,13 +160,13 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 <!-- ICONS_START -->
 <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="icon-prompt" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 12l3 3-3 3M13 18h3"/></symbol><symbol id="icon-playbook" viewBox="0 0 24 24"><path d="M12 5C9 3 5 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1v15M6 8h3M6 11h3M16 4v6l2-1 2 1V4"/></symbol><symbol id="icon-task" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 3h8v4H8zM8 14l3 3 5-6"/></symbol><symbol id="icon-agent" viewBox="0 0 24 24"><path d="m7 7 5 5-5 5M15 17h5"/></symbol><symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></symbol><symbol id="icon-harness" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h7a2 2 0 0 1 2 2v7M6 9v7a2 2 0 0 0 2 2h7"/></symbol><symbol id="icon-execution" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7zM4 5v14"/></symbol><symbol id="icon-cube" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"/></symbol><symbol id="icon-align" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M8 8h8v8H8zM12 1v4M12 19v4M1 12h4M19 12h4"/></symbol><symbol id="icon-plan" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M5 16V8a2 2 0 0 1 2-2h4v12h6a2 2 0 0 0 2-2v-4"/></symbol><symbol id="icon-physics" viewBox="0 0 24 24"><path d="M4 20h16M8 18V7h8v11M10 3h4M12 3v4M5 11l3 3M19 11l-3 3"/></symbol><symbol id="icon-export" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol><symbol id="icon-camera" viewBox="0 0 24 24"><path d="M8 5l2-2h4l2 2h3a2 2 0 0 1 2 2v12H3V7a2 2 0 0 1 2-2z"/><circle cx="12" cy="12" r="4"/></symbol><symbol id="icon-layouts" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol><symbol id="icon-mora" viewBox="0 0 24 24"><path d="M3 19V5l9 10 9-10v14M3 5l9 5 9-5"/></symbol><symbol id="icon-robot" viewBox="0 0 24 24"><path d="M4 21h16M8 21v-4l7-6-4-6M15 11l4 2M18 9l3 3-2 4M8 3l5 1-1 5-5-1z"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="icon-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16M6 12h3M15 12h3"/></symbol><symbol id="icon-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4M11 9l3 3-3 3z"/></symbol></defs></svg>
 <!-- ICONS_END -->
-<header><a class="brand" href="#input"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>DemoParty</a><div class="header-links"><button class="reel-link" id="filmLink"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-film"/></svg>60-second film</button></div></header>
+<header><a class="brand" href="#whitebox"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>DemoParty</a></header>
 <main>
 <!-- HERO_START -->
 <div class="hero-stack" id="heroStack" aria-label="Video comparisons">
 <section class="hero-comparison" id="heroComparison" aria-label="Real-World and MoraWorld Renderer comparison">
- <div class="hero-media"><video id="heroVideo" src="assets/real_renderer_hero.mp4?v=hero-neutral-v1-20261120" poster="assets/real_renderer_hero.jpg?v=hero-neutral-v1-20261120" muted playsinline loop preload="metadata" aria-label="Real-World on the left; MoraWorld Renderer on the right"></video></div>
- <div class="hero-controls"><button id="heroPlay" aria-label="Play or pause comparison">Play</button><input id="heroProgress" type="range" min="0" max="1000" value="0" aria-label="Comparison timeline"><span>Original-speed excerpts · Separate runs</span><button id="heroFullscreen" aria-label="Expand comparison">⤢</button></div>
+ <div class="hero-media" style="aspect-ratio:80 / 27"><video id="heroVideo" src="assets/real_p017_world_tight60.mp4" poster="assets/real_p017_world_tight60.jpg" muted playsinline loop preload="metadata" aria-label="Real-World on the left; MoraWorld Renderer on the right"></video></div>
+ <div class="hero-controls"><button id="heroPlay" aria-label="Play or pause comparison">Play</button><input id="heroProgress" type="range" min="0" max="1000" value="0" aria-label="Comparison timeline"><span>Separate runs · Render retimed</span><button id="heroFullscreen" aria-label="Expand comparison">⤢</button></div>
 </section>
 <section class="hero-comparison" id="heroComparisonL9" data-extra-comparison aria-label="Real-World and MoraWorld Renderer comparison">
  <div class="hero-media" style="aspect-ratio:80 / 27"><video src="assets/real_l9_p024_world_tight60.mp4" poster="assets/real_l9_p024_world_tight60.jpg" muted playsinline loop preload="metadata" aria-label="Real-World on the left; MoraWorld Renderer on the right"></video></div>
@@ -309,14 +309,14 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 </div>
 <div class="underbar"><div id="caption" class="caption"></div><button class="next" id="next"><span id="nextTitle"></span><span class="arrow">→</span></button></div>
 </main>
-<footer><span>DemoParty · Recorded interactions, not imagined physics.</span><div class="footer-links"><button class="source-button" id="source"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-prompt"/></svg>Sources</button><a href="assets/film.mp4?v=transparent-physics-v1-20261120" download="DemoParty_pipeline.mp4">Download film ↓</a><a href="https://robosimstudio.github.io/#demo=peel" target="_blank" rel="noopener">Inspired by RoboSimStudio ↗</a><a href="https://research.nvidia.com/labs/gear/gr00t-2/#agentic" target="_blank" rel="noopener">Agent / video wall · GR00T 2 ↗</a></div></footer>
+<footer><span>DemoParty · Recorded interactions, not imagined physics.</span><div class="footer-links"><button class="source-button" id="source"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-prompt"/></svg>Sources</button><a href="https://robosimstudio.github.io/#demo=peel" target="_blank" rel="noopener">Inspired by RoboSimStudio ↗</a><a href="https://research.nvidia.com/labs/gear/gr00t-2/#agentic" target="_blank" rel="noopener">Agent / video wall · GR00T 2 ↗</a></div></footer>
 <dialog id="sources"><h2>Every frame has a source.</h2><ul>
 <li>Demonstration: clean-wall episode_000012. Alignment and the new PhysX whitebox use this same episode, its measured reset and three camera views.</li>
 <li>The Harness diagram illustrates the workflow using recorded artifacts. It is not a live agent session or tool log. Calibration and the rollout share episode_000012; phase timing is editorial, not execution latency.</li>
 <li>Alignment metrics cover 14 visible object–view pairs, not production acceptance. Planning is schematic; the physics video is the newly validated episode_000012 whitebox rollout.</li>
 <li>The rendering comparison uses p017: matching whitebox and published repaired MoraWorld Renderer footage. The physics inspector uses the matching episode_000012 whitebox. Both comparison videos use the same source timeline.</li>
 <li>The animated wall reveals 50 distinct recorded layouts on one synchronized timeline. It shows diversity, not policy success rates.</li>
-<li>Top comparison: p015 rendered footage and the successful robot trial recorded on November 20, 2026. Selected task-stage excerpts from separate executions; not identical action replay.</li>
+<li>Top comparisons: p017, p024 and p002 MoraWorld Renderer layouts paired with their matching successful real-world trials. Render timing follows the three fruit interactions.</li>
 <li>Deployment: supplied 4K real-world recording, with the idle wait removed and a tighter tracking close-up of the final apple placement. Actions play at original speed.</li>
 <li>Playback speed is adjustable. Original recordings are preserved.</li></ul>
 <p>　<a href="assets/physics_raw.mp4" target="_blank">Full whitebox ↗</a>　<a href="assets/deployment_full_1198_20261128.mp4" target="_blank">Full robot recording ↗</a>　</p><button id="closeSources">Close</button></dialog>
@@ -330,18 +330,15 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 // Small, unbranded interface marks; all geometry is in the inline symbol sheet.
 const uiIcon=name=>`<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-${name}"/></svg>`;
 
-const VERSION='layout-scan-4ec7c695faec-ep12-f9debac913';
+const VERSION='current-media-20261129';
 const chapters=[
- /* Demonstration hidden from the published tour; retained for restoration.
- {id:'input',icon:'camera',title:'Demonstration',sub:'One real-world trajectory as a reference',file:'input',note:'Real demonstration · episode_000012 · Wrist-led view',duration:'24s'},
- */
  {id:'whitebox',icon:'cube',title:'Whitebox Generation',sub:'Align → Plan → Simulate → Export',file:'alignment',note:'Illustrated Harness workflow · Recorded calibration and rollout',duration:'48.5s'},
  {id:'layouts',icon:'layouts',title:'Layout Diversity',sub:'One task. Many layouts.',file:'layouts_mobact50_20261128',note:'One → Many → Photorealistic',duration:'26s'},
  {id:'render',icon:'mora',title:'Photorealistic Rendering',sub:'Same motion · A new appearance',file:'render_p017_mobact_20261128',note:'Drag any divider · Three linked views · One timeline',duration:'30s'},
  {id:'deployment',icon:'robot',title:'Real-world Deployment',sub:'Bringing learned motion into the real world',file:'deployment_mono_20261128',note:'Real-world rollout · Edited sequence',duration:'48s'}
 ];
 const $=s=>document.getElementById(s), p=$('primary'), s=$('secondary');let index=0, mode='compare', token=0, autoplay=true;
-const chapterId=()=>chapters[index]?.id||'film';
+const chapterId=()=>chapters[index].id;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('steps').innerHTML=chapters.map((c,i)=>`<button class="step" data-step="${i}"><span class="num">${i+1}</span>${c.title}</button>`).join('');
 $('filmstrip').innerHTML=chapters.map((c,i)=>`<button class="preview" data-step="${i}"><div class="thumb"><img src="assets/${c.file}.jpg?v=${VERSION}" alt="${c.title} preview" loading="lazy"></div><p><span>${uiIcon(c.icon)}${c.title}</span><small>${c.duration}</small></p></button>`).join('');
@@ -350,28 +347,24 @@ function showMessage(text){$('message').textContent=text;$('message').hidden=!te
 function comparison(on){$('layer').hidden=!on;if(!on){s.pause();s.removeAttribute('src');s.load();}if(typeof updateRenderView==='function')updateRenderView()}
 function src(v,name){v.poster=`assets/${name}.jpg?v=${VERSION}`;v.src=`assets/${name}.mp4?v=${VERSION}`;v.load()}
 async function start(){try{await p.play();if(!$('layer').hidden){s.currentTime=p.currentTime;await s.play();}}catch(e){if(e.name==='NotAllowedError')showMessage('Click to play');}}
-function options(){
- if(chapterId()==='render')$('options').replaceChildren();
- else if(['input','layouts','whitebox','deployment'].includes(chapterId()))$('options').replaceChildren();
- else $('options').innerHTML='<span class="tag">'+({film:'60-SECOND FILM'}[chapterId()]||'WRIST FIRST')+'</span>';
-}
+function options(){$('options').replaceChildren()}
 function setMode(m){const t=p.currentTime,playing=!p.paused;mode=m;p.pause();s.pause();comparison(m==='compare');src(p,m==='white'?'white_p017_mobact_20261128':'render_p017_mobact_20261128');if(m==='compare')src(s,'white_p017_mobact_20261128');p.addEventListener('loadedmetadata',()=>{p.currentTime=t;if(playing)start()},{once:true});options()}
 function load(){
  let h=location.hash.slice(1);if(h==='input'){h='whitebox';history.replaceState(null,'','#whitebox')}const legacy=h==='alignment'?0:h==='physics'?8:null;if(legacy!==null){h='whitebox';history.replaceState(null,'','#whitebox')}
- const found=chapters.findIndex(c=>c.id===h);index=h==='film'?-1:found<0?0:found;token++;p.pause();s.pause();comparison(chapterId()==='render'&&mode==='compare');showMessage('');
- const c=index<0?{title:'DemoParty',sub:'The pipeline in one minute.',file:'film',note:'Four stages · Recorded excerpts · Full sources available'}:chapters[index];
+ const found=chapters.findIndex(c=>c.id===h);index=found<0?0:found;token++;p.pause();s.pause();comparison(chapterId()==='render'&&mode==='compare');showMessage('');
+ const c=chapters[index];
  $('stageTitle').parentElement.classList.toggle('centered-heading',chapterId()!=='layouts');
  $('stageTitle').innerHTML=chapterId()==='layouts'?'':'<small>'+esc(c.sub).replace('One ','<span class="story-emphasis">One</span> ')+'</small>';
  document.querySelectorAll('[data-step]').forEach(b=>{const on=+b.dataset.step===index;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'step':'false')});
  src(p,chapterId()==='render'&&mode==='white'?'white_p017_mobact_20261128':c.file);if(chapterId()==='render'&&mode==='compare')src(s,'white_p017_mobact_20261128');options();
  $('caption').innerHTML=chapterId()==='whitebox'?'<div class="whitebox-phases">'+['Alignment','Planning','Physics','Whitebox'].map((n,i)=>`<button class="whitebox-phase" data-wb-phase="${i}" data-time="${[0,8.1,12,32][i]}"><i>0${i+1}</i>${n}</button>`).join('')+'</div>':esc(c.note);
  $('caption').querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{p.currentTime=+b.dataset.time;start()});
- $('nextTitle').textContent=index<0?'Explore the steps':index===chapters.length-1?'Back to whitebox generation':'Next · '+chapters[index+1].title;
+ $('nextTitle').textContent=index===chapters.length-1?'Back to whitebox generation':'Next · '+chapters[index+1].title;
  $('progress').value=0;$('time').textContent='0:00 / 0:00';
  if(legacy!==null)p.addEventListener('loadedmetadata',()=>{p.currentTime=legacy},{once:true});
  if(autoplay)start();
 }
-$('filmLink').onclick=()=>location.hash='film';$('next').onclick=()=>location.hash=chapters[index<0||index===chapters.length-1?0:index+1].id;
+$('next').onclick=()=>location.hash=chapters[(index+1)%chapters.length].id;
 $('play').onclick=()=>{if(p.paused)start();else{p.pause();s.pause()}};$('restart').onclick=()=>{p.currentTime=0;if(s.readyState>=1)s.currentTime=0;start()};
 $('progress').oninput=e=>{if(Number.isFinite(p.duration)){const t=p.duration*e.target.value/1000;p.currentTime=t;if(!$('layer').hidden&&Number.isFinite(s.duration))s.currentTime=t}};
 $('fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('theater').requestFullscreen().catch(()=>showMessage('Fullscreen is unavailable in this browser'));
@@ -593,15 +586,6 @@ function animateFlow(t,k){
 new ResizeObserver(()=>{wireLayout='';if(!agentBoard.hidden){layoutWires();animateFlow(p.currentTime,Number(agentBoard.dataset.phase))}}).observe($('agentFlow'));
 
 const heroVideo=$('heroVideo'),heroPlay=$('heroPlay'),heroProgress=$('heroProgress');let heroUserPaused=false;
-const overviewHero = new Map([
-  ['mobactworld-p015', 'real_155220_p015_moraworld'],
-  ['mobactworld-p017', 'real_p017_world_tight60']
-]).get(new URLSearchParams(location.search).get('hero'));
-if (overviewHero) {
-  heroVideo.parentElement.style.aspectRatio = '80 / 27';
-  heroVideo.poster = 'assets/' + overviewHero + '.jpg';
-  heroVideo.src = 'assets/' + overviewHero + '.mp4';
-}
 heroPlay.onclick=()=>{if(heroVideo.paused){heroUserPaused=false;heroVideo.play().catch(()=>{})}else{heroUserPaused=true;heroVideo.pause()}};
 heroVideo.addEventListener('play',()=>heroPlay.textContent='Pause');heroVideo.addEventListener('pause',()=>heroPlay.textContent='Play');
 heroVideo.addEventListener('timeupdate',()=>{if(Number.isFinite(heroVideo.duration))heroProgress.value=heroVideo.currentTime/heroVideo.duration*1000});
@@ -635,7 +619,7 @@ load();updateAgentPanel();
  originalLabel.remove();
  addControl('heroSpeed','Comparison playback speed',heroPlay.parentElement,$('heroFullscreen'));
  addControl('lensSpeed','Physics playback speed',$('lensPlay').parentElement,$('lensTime'));
- document.querySelector('.hero-controls>span').textContent = overviewHero === 'real_p017_world_tight60' ? 'Separate runs · Render retimed' : 'Excerpts · Separate runs';
+ document.querySelector('.hero-controls>span').textContent = 'Separate runs · Render retimed';
  videos.forEach(video=>video.addEventListener('loadedmetadata',()=>apply(video)));
  setRate(1);
 })();
@@ -699,7 +683,7 @@ load();updateAgentPanel();
   else if(p.ended)advance();
   else start();
  });
- const manualControl='[data-step],#play,#restart,#progress,#next,#filmLink,#source,[data-mode],[data-time],.camera-wipe,.expand-lens';
+ const manualControl='[data-step],#play,#restart,#progress,#next,#source,[data-mode],[data-time],.camera-wipe,.expand-lens';
  function takeControl(event){
   const control=event.target.closest?.(manualControl);
   if(!control)return;
