@@ -155,12 +155,9 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 @media(prefers-reduced-motion:reduce){.hero-stack .hero-comparison{transition:none}}
 </style>
 <style>
-.hero-insight,
-.pipeline-notes {
+.hero-insight {
   width: min(100%, 880px);
   margin: 0 auto clamp(30px, 4vw, 44px);
-}
-.hero-insight {
   color: #A3AAB5;
   font: 400 clamp(16px, 1.5vw, 19px)/1.7 Inter, sans-serif;
   text-align: center;
@@ -168,6 +165,7 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 }
 .hero-insight span {color: #E2E5EA; font-weight: 500}
 .pipeline-notes {
+  margin-block: 0 clamp(30px, 4vw, 44px);
   color: #C5CBD5;
   font: 400 clamp(16px, 1.55vw, 18px)/1.6 Inter, sans-serif;
 }
@@ -177,11 +175,36 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
   font: 600 clamp(23px, 2.6vw, 30px)/1.25 'Space Grotesk', Inter, sans-serif;
   letter-spacing: -.02em;
 }
-.pipeline-notes ol {margin: clamp(16px, 2vw, 22px) 0 0; padding-inline-start: 1.3em; list-style: decimal}
-.pipeline-notes li + li {margin-block-start: clamp(12px, 1.4vw, 18px)}
-.pipeline-notes li::marker {color: #C4A7ED; font-weight: 600}
-.pipeline-notes h3 {margin: 0; color: #EDF0F6; font: 600 1em/1.4 'Space Grotesk', Inter, sans-serif}
-.pipeline-notes p {margin: .25em 0 0; text-wrap: pretty}
+.pipeline-notes ol {
+  margin: clamp(16px, 2vw, 22px) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pipeline-stage;
+  border-block-end: 1px solid #2A3038;
+}
+.pipeline-notes li {
+  display: grid;
+  grid-template-columns: minmax(13.2rem, 22%) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+  padding-block: clamp(14px, 1.6vw, 18px);
+  border-block-start: 1px solid #2A3038;
+  counter-increment: pipeline-stage;
+}
+.pipeline-notes h3 {
+  display: grid;
+  grid-template-columns: 1.25em minmax(0, 1fr);
+  column-gap: .4em;
+  margin: 0;
+  color: #EDF0F6;
+  font: 600 1em/1.6 'Space Grotesk', Inter, sans-serif;
+}
+.pipeline-notes h3::before {content: counter(pipeline-stage) "."; color: #C4A7ED}
+.pipeline-notes p {margin: 0; max-inline-size: 88ch; text-wrap: pretty}
+@media (max-width: 819px) {
+  .pipeline-notes li {grid-template-columns: minmax(0, 1fr); gap: .25em}
+  .pipeline-notes p {padding-inline-start: 1.65em}
+}
 </style>
 </head>
 <body>
@@ -210,7 +233,7 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 <div class="intro"><div><div class="eyebrow">ONE DEMONSTRATION. MANY POSSIBILITIES.</div><h1>From one demonstration to the real world.</h1></div><span class="task-chip"><i></i>Fruit sorting</span></div>
 <section class="pipeline-notes" aria-labelledby="pipeline-notes-title">
   <h2 id="pipeline-notes-title">From demonstration to deployment</h2>
-  <ol>
+  <ol role="list">
     <li>
       <h3>Whitebox Generation</h3>
       <p>The Harness reconstructs the tabletop by fitting object position, orientation, and scale to silhouettes in the top and wrist views. It turns the approach, grasp, transfer, and release into a task program defined relative to the objects. The first simulation exports a grey-box replay of the demonstrated setup.</p>
