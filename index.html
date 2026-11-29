@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <link rel="preload" as="image" href="editorial/interactive-cover/poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=data-hours">
-<script type="module" src="assets-v22/training-data/showcase.js?v=bowls-640"></script>
+<link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=inline-studies">
+<script type="module" src="assets-v22/training-data/showcase.js?v=inline-studies"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MoraWorld · A world robots can practice in</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" media="print" onload="this.onload=null;this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap"></noscript>
@@ -635,7 +635,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <p><strong>MoraWorld</strong> turns agent-built 3D scenes into controllable, photorealistic robot rollouts. One world model takes inputs from action maps to full grey-box scenes, with long-horizon generation and live control across embodiments. Physics-grounded scene variations support iterative policy training and evaluation, from simulation to real robots.</p>
   </div>
   <div id="take" class="mw-overview-player">
-    <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v3.mp4?v=20261129-w-placement-intro" poster="assets-v22/MoraWorld-overview-v3.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
+    <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v3.mp4?v=20261130-median-timing" poster="assets-v22/MoraWorld-overview-v3.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
   </div>
   <section class="mw-section-story" id="practice-overview" aria-labelledby="practice-overview-title">
     <h3 id="practice-overview-title">What if the basket moved?</h3>
@@ -783,19 +783,13 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 
       <div class="mw-section-story" id="method-training">
         <h3>How we designed the training mix</h3>
-        <p>MoraWorld’s training mix brings together first-person human video, real and simulated robot trajectories, layered 3D guides, recorded failures, and camera revisits. It spans everyday human manipulation and tasks performed by single-arm, dual-arm, and mobile robots, including sequences that combine navigation and object handling.</p>
-        <p>For visual control, we rendered layered white-clay guides for 17,541 task episodes. In the bowl-stacking example below, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
-        <p>Thousands of recorded failures show what happens when an action falls short, such as a stapler slipping after the gripper closes. We also draw on six collections of camera paths that leave and return to the same place. Those revisits show which scene details should persist after a landmark goes out of view.</p>
+        <p>MoraWorld’s training mix brings together <a class="mw-study-trigger" href="#data-embodiments" aria-controls="data-embodiments" aria-expanded="false">first-person human video, real and simulated robot trajectories</a>, layered 3D guides, recorded failures, and camera revisits. It spans everyday human manipulation and tasks performed by single-arm, dual-arm, and mobile robots, including sequences that combine navigation and object handling.</p>
+        <p>For visual control, we rendered layered white-clay guides for 17,541 task episodes. In the <a class="mw-study-trigger" href="#data-white-clay" aria-controls="data-white-clay" aria-expanded="false">bowl-stacking example</a>, the recorded outcome stays fixed as the visual guide grows from a gripper trace to a scene with the arms, bowls, and table. <span id="method-views">Synchronized head and wrist views connect close-up contact to where it happens in the scene.</span></p>
+        <p>Thousands of <a class="mw-study-trigger" href="#data-failure" aria-controls="data-failure" aria-expanded="false">recorded failures</a> show what happens when an action falls short, such as a stapler slipping after the gripper closes. We also draw on six collections of <a class="mw-study-trigger" href="#data-memory" aria-controls="data-memory" aria-expanded="false">camera paths that leave and return</a> to the same place. Those revisits show which scene details should persist after a landmark goes out of view.</p>
       </div>
-      <div class="mw-closeup-head"><h3>Training data examples</h3><p>Four parts of the training mix.</p></div>
-      <nav class="mw-study-nav" aria-label="Training data examples">
-        <a class="mw-study-link" href="#data-white-clay" style="--c:#e7d0a4"><span class="mw-study-art" style="background-image:url('assets-v22/training-data/bowls-head.webp?v=bowls-640')" aria-hidden="true"></span><i aria-hidden="true"></i>White clay</a>
-        <a class="mw-study-link" href="#data-failure" style="--c:#f7a692"><span class="mw-study-art" style="background-image:url('assets-v22/training-data/stapler-fail.webp')" aria-hidden="true"></span><i aria-hidden="true"></i>Failure</a>
-        <a class="mw-study-link" href="#data-embodiments" style="--c:#96c8fb"><span class="mw-study-art" style="background-image:url('assets-v22/training-data/body-a2d.webp')" aria-hidden="true"></span><i aria-hidden="true"></i>Human + robot</a>
-        <a class="mw-study-link" href="#data-memory" style="--c:#8bdbcd"><span class="mw-study-art" style="background-image:url('assets-v22/training-data/memory.jpg')" aria-hidden="true"></span><i aria-hidden="true"></i>Memory</a>
-      </nav>
-      <div class="mw-training-wall">
-        <figure id="data-white-clay" tabindex="-1" aria-labelledby="data-white-clay-title" class="mw-cell mw-clay" data-camera="head" style="--c:#e7d0a4">
+      <div class="mw-training-wall" hidden>
+        <button class="mw-study-close" type="button" aria-label="Close example"><span aria-hidden="true">&times;</span></button>
+        <figure id="data-white-clay" hidden tabindex="-1" aria-labelledby="data-white-clay-title" class="mw-cell mw-clay" data-camera="head" style="--c:#e7d0a4">
           <div class="mw-cell-body">
           <header class="mw-cap"><span class="mw-chip"><i></i>White clay</span><h4 class="mw-title" id="data-white-clay-title">Stacking bowls</h4><p class="mw-desc">Add the bowls and table to the clay render to see contact and support. The RGB target stays fixed as each layer changes.</p></header>
           <div class="mw-pair">
@@ -823,7 +817,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
           </div>
         </figure>
 
-        <figure id="data-failure" tabindex="-1" aria-labelledby="data-failure-title" class="mw-cell mw-fail" style="--c:#f7a692">
+        <figure id="data-failure" hidden tabindex="-1" aria-labelledby="data-failure-title" class="mw-cell mw-fail" style="--c:#f7a692">
           <div class="mw-cell-body">
           <header class="mw-cap"><span class="mw-chip"><i></i>Failure</span><h4 class="mw-title" id="data-failure-title">The grasp that didn't hold</h4><p class="mw-desc">The gripper closes at 2.9 seconds. The stapler slips at 4.2, and the arm reaches the pad empty at 6.6.</p></header>
           <div class="mw-fail-study">
@@ -837,7 +831,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
           </div>
         </figure>
 
-        <figure id="data-embodiments" tabindex="-1" aria-labelledby="data-embodiments-title" class="mw-cell mw-bodies" style="--c:#96c8fb">
+        <figure id="data-embodiments" hidden tabindex="-1" aria-labelledby="data-embodiments-title" class="mw-cell mw-bodies" style="--c:#96c8fb">
           <div class="mw-cell-body">
           <header class="mw-cap"><span class="mw-chip"><i style="background:#cfabff"></i>Human <i></i>Robot</span><h4 class="mw-title" id="data-embodiments-title">Training across embodiments</h4><p class="mw-desc">Human hands, four real robots and three simulated robots share a hand or gripper motion signal. Each video preserves the body’s own appearance.</p></header>
           <div class="mw-body-grid" role="img" aria-label="Human hands and seven robot embodiments, each doing manipulation at the same time">
@@ -853,7 +847,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
           </div>
         </figure>
 
-        <figure id="data-memory" tabindex="-1" aria-labelledby="data-memory-title" class="mw-cell mw-memory" style="--c:#8bdbcd">
+        <figure id="data-memory" hidden tabindex="-1" aria-labelledby="data-memory-title" class="mw-cell mw-memory" style="--c:#8bdbcd">
           <div class="mw-cell-body">
           <header class="mw-cap"><span class="mw-chip"><i></i>Memory</span><h4 class="mw-title" id="data-memory-title">Look away, come back</h4><p class="mw-desc">The sofa disappears as the camera turns. Compare its position on the return with the earlier view in the inset.</p></header>
           <div class="mw-window mw-memory-film"><video class="mw-revisit-film" data-file="memory.mp4" poster="assets-v22/training-data/memory.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="mw-tag">Revisit</span><figure class="mw-revisit-inset mw-revisit-back"><img src="assets-v22/training-data/memory-first.webp" alt="The first view of the sofa, for comparison"><figcaption>First look</figcaption></figure></div>
@@ -2002,14 +1996,14 @@ warmMemory.observe(q('#memory-gallery'));
     <figure class="mw-stream-profile">
       <table>
         <caption>Timing a live session with controller actions sampled at 45 Hz</caption>
-        <thead><tr><th scope="col">Measured interval</th><th scope="col">Median</th><th scope="col"><abbr title="95th percentile">P95</abbr></th></tr></thead>
+        <thead><tr><th scope="col">Measured interval</th><th scope="col">Median</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Denoising one chunk</th><td>241 ms</td><td>245 ms</td></tr>
-          <tr><th scope="row">Preparing, denoising and decoding one chunk</th><td>262 ms</td><td>266 ms</td></tr>
-          <tr><th scope="row">Controller input to visible motion <small>(software estimate)</small></th><td>663 ms</td><td>669 ms</td></tr>
+          <tr><th scope="row">Denoising one chunk</th><td>241 ms</td></tr>
+          <tr><th scope="row">Preparing, denoising and decoding one chunk</th><td>262 ms</td></tr>
+          <tr><th scope="row">Controller input to visible motion <small>(software estimate)</small></th><td>663 ms</td></tr>
         </tbody>
       </table>
-      <figcaption>On startup, the client received the first inference metadata about 0.4–0.5 s after the operator pressed Start. Once the session was running, the longest estimated input-to-motion interval was 742 ms.</figcaption>
+      <figcaption>On startup, the client received the first inference metadata about 0.4–0.5 s after the operator pressed Start.</figcaption>
     </figure>
   </div>
   <iframe id="showcase-teleop" src="assets/showcase/colleague-demos/teleop/long.html?player=5" loading="lazy" title="Synchronized VR teleoperation recordings" allow="autoplay; fullscreen" allowfullscreen></iframe>
