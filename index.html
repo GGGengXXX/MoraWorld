@@ -603,7 +603,6 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <h2 id="mw-overview-title">Overview</h2>
     <div>
       <p><strong>MoraWorld</strong> turns agent-built 3D scenes into controllable, photorealistic robot rollouts. One world model takes inputs from action maps to full grey-box scenes, with long-horizon generation and live control across embodiments. Physics-grounded scene variations support iterative policy training and evaluation, from simulation to real robots.</p>
-      <p class="mw-editorial-note">Consider a robot carrying a basket toward a cart. Its head camera sees the cart approach while its wrist cameras stay close to the basket. To predict those views, MoraWorld takes the starting images, the gripper motion and the camera trajectories over the same interval. H3 predicts the next piece of video in a compressed latent space. The decoder turns that prediction back into pixels, and the generated latents become part of the history for the next step. <a href="#how">See how the model generates a rollout</a>.</p>
     </div>
   </div>
   <div id="take" class="mw-overview-player">
