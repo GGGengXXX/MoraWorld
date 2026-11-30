@@ -226,3 +226,18 @@ p{margin:1em 0}strong{font-weight:700}
 
 /* The cover has two layers and no layer buttons: drag the split instead. */
 .hero-stage{touch-action:pan-y;cursor:ew-resize}
+
+/* One column, one left edge (as in the original MoraWorld page): figures and
+   instruments fill the 1120px column; running text keeps a 960px measure and
+   stays flush left instead of centring in a narrower track. */
+:root{--col:1120px;--measure:960px}
+.wrap,.prose,.wrap .prose{width:min(var(--col),calc(100% - 2 * var(--gutter)))}
+.wrap .prose{width:100%}
+.prose :is(p,li,dd,blockquote,figcaption),.chapter-head>p,.next-heading>p{max-width:var(--measure)}
+.next-heading{max-width:var(--col);margin-inline:auto}
+.overview-lead{max-width:none}
+
+/* Embedded original instruments (legacy/mount.js). */
+.mw-legacy-frame{display:block;border:0;background:transparent;margin-block:clamp(28px,4vw,52px);color-scheme:normal}
+.mw-legacy-frame:not(.wrap){width:100%}
+.mw-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

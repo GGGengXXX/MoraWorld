@@ -25,6 +25,7 @@ PAGES = [
     ('assets/showcase/colleague-demos/robot/robot-demo.html', 'editorial/theme/light.robot-demo.css'),
     ('assets/showcase/colleague-demos/robot/overview-results.html', 'editorial/theme/light.overview-results.css'),
     ('assets/showcase/colleague-demos/teleop/long.html', 'editorial/theme/light.teleop.css'),
+    ('assets/showcase/colleague-demos/robot/robot-demo.morphi.html', 'editorial/theme/light.robot-demo-morphi.css'),
 ]
 LIGHT = ':root[data-theme="light"]'
 # Generated rules add exactly one attribute's worth of specificity, (0,1,0),

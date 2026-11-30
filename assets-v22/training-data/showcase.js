@@ -87,7 +87,7 @@ function draw() {
   const kind = activeKind();
   // On the light page unlit tiles fade toward paper instead of toward black.
   const light = document.documentElement.getAttribute('data-theme') === 'light';
-  const dim = light ? ['rgba(242,245,251,', .4] : ['rgba(9,11,14,', .86];
+  const dim = light ? ['rgba(244,245,240,', .4] : ['rgba(9,11,14,', .86];
   hits = [];
   const pitch = tileW + gap;
   const top = (boxHeight - rows.length * (tileH + gap) + gap) / 2;

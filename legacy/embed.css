@@ -1,0 +1,26 @@
+/* Original MoRA-World instruments set into the redesigned page: the frame is
+   transparent and borderless, the page around it supplies column and ground. */
+html,body{margin:0;padding:0;background:transparent!important}
+html{overflow:hidden}
+body.mw-legacy{min-height:0}
+.mw-legacy :is(#moraworld-article,.mw-chapter,.mw-chapter-content,section#data,section#bring,section#stay,section#back,.mw-training,.mw-feature-boundary){
+  margin:0!important;padding-inline:0!important;padding-block:0!important;border:0!important;background:none!important;max-width:none!important;box-shadow:none!important;border-radius:0!important}
+.mw-legacy .mw-chapter::before,.mw-legacy .mw-chapter::after{display:none!important}
+.mw-legacy #moraworld-article{min-height:0!important}
+.mw-legacy [data-legacy-root]{margin:0!important}
+.mw-legacy :is(.mw-wrap,.mw-chapter-content){padding-inline:0!important;max-width:none!important}
+
+/* Data wall on paper (carried over from the light theme of the original page):
+   the headline sits on a pool of paper, the bottom fade only covers the last third. */
+:root[data-theme=light] .mw-scale .mw-hero::before{content:'';position:absolute;z-index:-1;inset:-34% -18% -30% -12%;pointer-events:none;
+  background:radial-gradient(ellipse 33% 72% at 27% 49%,rgb(244 245 240 / 93%),rgb(244 245 240 / 80%) 50%,rgb(244 245 240 / 0%))}
+:root[data-theme=light] .mw-scale::after{background:linear-gradient(0deg,rgb(244 245 240),rgb(244 245 240 / 60%) 14%,rgb(244 245 240 / 0%) 34%)!important}
+:root[data-theme=light] .mw-scale{background:transparent!important}
+@media (max-width:760px){:root[data-theme=light] .mw-scale .mw-hero::before{background:radial-gradient(ellipse 58% 62% at 46% 50%,rgb(244 245 240 / 93%),rgb(244 245 240 / 80%) 50%,rgb(244 245 240 / 0%))}}
+/* Policy cases fill the column (their scatter lives in the host page). */
+.mw-legacy #policy-real-sim .prs-grid{display:block!important}
+.mw-legacy #policy-real-sim .prs-pager{max-width:none!important;width:100%!important}
+.mw-legacy #policy-real-sim .prs-pager-inner{position:static!important}
+.mw-legacy #policy-real-sim .prs-demos{grid-template-rows:none!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mw-legacy #policy-real-sim .prs-demos>:first-child:not(figure):not(article){grid-column:1/-1}
+@media (max-width:700px){.mw-legacy #policy-real-sim .prs-demos{grid-template-columns:minmax(0,1fr)}}

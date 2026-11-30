@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<script src="editorial/theme/embed.js?v=2"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MoRA-World · policy</title>
+<link rel="stylesheet" href="legacy/legacy.css?v=fb711be">
+<link rel="stylesheet" href="legacy/legacy-light.css?v=fb711be">
+<link rel="stylesheet" href="legacy/embed.css?v=fb711be">
+
+</head>
+<body class="mw-legacy" data-legacy="policy">
+<div id="moraworld-article">
+<section id="back">
+<div>
+<section id="policy-curves" class="mw-feature-boundary">
+<section aria-labelledby="prs-heading" id="policy-real-sim">
+
+
+<div class="prs-grid">
+
+<div class="prs-pager"><div class="prs-pager-inner">
+<div class="prs-navigation">
+<button aria-label="Previous task" class="prs-arrow" data-prs-prev="" type="button">‹</button>
+<div aria-label="Evaluation task" class="prs-tabs" role="tablist">
+<button aria-controls="prs-page-bottle" aria-selected="true" id="prs-tab-bottle" role="tab" tabindex="0" type="button">Bottle</button>
+<button aria-controls="prs-page-apple" aria-selected="false" id="prs-tab-apple" role="tab" tabindex="-1" type="button">Apple</button>
+<button aria-controls="prs-page-dp8" aria-selected="false" id="prs-tab-dp8" role="tab" tabindex="-1" type="button">Drawer</button>
+</div>
+<button aria-label="Next task" class="prs-arrow" data-prs-next="" type="button">›</button>
+</div>
+<div aria-labelledby="prs-tab-bottle" class="prs-demos" id="prs-page-bottle" role="tabpanel">
+<h4 class="prs-task-title">Bottle on tray</h4>
+<figure class="prs-demo">
+<span class="prs-outcome prs-success">Bottle placement</span>
+<video aria-label="Bottle placement in the real and generated views" controls="" loop="" muted="" playsinline="" poster="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_success_poster.jpg" preload="metadata" src="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_success_moraworld_aligned.mp4"></video>
+<figcaption>Compare where the bottle comes to rest in each view.</figcaption>
+</figure>
+<figure class="prs-demo">
+<span class="prs-outcome prs-failure">Failure</span>
+<video aria-label="Bottle failure: real-world and simulation comparison" controls="" loop="" muted="" playsinline="" poster="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_failed_poster.jpg" preload="metadata" src="assets-v22/policy-evaluation-apple-bottle-20261128/bottle_failed_moraworld_aligned.mp4"></video>
+</figure>
+</div>
+<div aria-labelledby="prs-tab-apple" class="prs-demos" hidden="" id="prs-page-apple" role="tabpanel">
+<h4 class="prs-task-title">Apple in basket</h4>
+<figure class="prs-demo">
+<span class="prs-outcome prs-success">Success</span>
+<video aria-label="Apple success: real-world and simulation comparison" controls="" loop="" muted="" playsinline="" poster="assets-v22/policy-evaluation-apple160034-black-elbow-20261129/poster.jpg" preload="none" src="assets-v22/policy-evaluation-apple160034-black-elbow-20261129/apple_success_160034_black_elbow_moraworld_aligned.mp4"></video>
+</figure>
+<figure class="prs-demo">
+<span class="prs-outcome prs-failure">Failure</span>
+<video aria-label="Apple failure: real-world and simulation comparison" controls="" loop="" muted="" playsinline="" poster="assets-v22/policy-evaluation-apple-bottle-20261128/apple_failed_poster.jpg" preload="none" src="assets-v22/policy-evaluation-apple-bottle-20261128/apple_failed_moraworld_aligned.mp4"></video>
+</figure>
+</div>
+<div aria-labelledby="prs-tab-dp8" class="prs-demos" hidden="" id="prs-page-dp8" role="tabpanel">
+<h4 class="prs-task-title">Close drawer</h4>
+<figure class="prs-demo">
+<span class="prs-outcome prs-success">Success</span>
+<video aria-label="DP8 drawer success: Real World and MoraWorld comparison" controls="" loop="" muted="" playsinline="" poster="assets-v22/policy-evaluation-dp8-20261127/success_moraworld_poster.jpg" preload="none" src="assets-v22/policy-evaluation-dp8-20261127/dp8_success_moraworld.mp4"></video>
+</figure>
+<figure class="prs-demo">
+<span class="prs-outcome prs-failure">Failure</span>
+<video aria-label="DP8 drawer failure: Real World and MoraWorld comparison" controls="" loop="" muted="" playsinline="" poster="assets-v22/policy-evaluation-dp8-20261127/failed_moraworld_poster.jpg" preload="none" src="assets-v22/policy-evaluation-dp8-20261127/dp8_failed_moraworld.mp4"></video>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('policy-real-sim');
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  let current = 0;
+  function select(index, focus = false) {
+    const next = (index + tabs.length) % tabs.length;
+    if (next !== current) panels[current].querySelectorAll('video').forEach(video => video.pause());
+    current = next;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === current));
+      tab.tabIndex = i === current ? 0 : -1;
+      panels[i].hidden = i !== current;
+    });
+    if (focus) tabs[current].focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = current + 1;
+      else if (event.key === 'ArrowLeft') next = current - 1;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault(); select(next, true);
+    });
+  });
+  root.querySelector('[data-prs-prev]').addEventListener('click', () => select(current - 1));
+  root.querySelector('[data-prs-next]').addEventListener('click', () => select(current + 1));
+})();
+</script>
+</section>
+</section>
+</div>
+</section>
+</div>
+<script src="legacy/frame.js?v=fb711be"></script>
+</body>
+</html>

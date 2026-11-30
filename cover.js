@@ -82,7 +82,7 @@ export function mountCover() {
   const release = () => { dragging=null; target=0; update(); };
   stage.addEventListener('pointerdown',e=>{
     if (e.pointerType==='mouse' || motion.matches) return;
-    dragging=e.pointerId; stage.setPointerCapture?.(e.pointerId); follow(e);
+    dragging=e.pointerId; try { stage.setPointerCapture(e.pointerId); } catch {} follow(e);
   });
   stage.addEventListener('pointermove',e=>{
     if (motion.matches) return;
