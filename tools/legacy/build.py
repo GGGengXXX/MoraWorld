@@ -166,6 +166,22 @@ def wrap_in_ancestors(element, html):
     return html
 
 
+def update_policy_demos(fragment):
+    """Keep the verified reruns when rebuilding the historical policy component."""
+    directory = 'assets-v22/policy-evaluation-reruns-20261130'
+    for case in ('bottle_success', 'bottle_failed', 'apple_failed'):
+        old = f'assets-v22/policy-evaluation-apple-bottle-20261128/{case}_moraworld_aligned.mp4'
+        video = fragment.find('video', src=old)
+        if video is None:
+            raise ValueError(f'Missing policy demo: {case}')
+        stem = f'{case}_black_elbow_moraworld_aligned'
+        video['src'] = f'{directory}/{stem}.mp4'
+        video['poster'] = f'{directory}/{stem}.jpg'
+        if case == 'bottle_success':
+            video['aria-label'] = 'Bottle success: real-world and simulation comparison'
+            video.find_parent('figure').select_one('.prs-outcome').string = 'Success'
+
+
 def main():
     version = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT,
                              capture_output=True, text=True).stdout.strip() or '1'
@@ -180,6 +196,8 @@ def main():
         element = soup.select_one(spec['root'])
         assert element is not None, spec['root']
         fragment = BeautifulSoup(str(element), 'html.parser')
+        if name == 'policy':
+            update_policy_demos(fragment)
         for selector in spec.get('drop', []):
             for node in fragment.select(selector):
                 node.decompose()
