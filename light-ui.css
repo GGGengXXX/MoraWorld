@@ -1,0 +1,73 @@
+/* Light reading theme for the interactive panels.
+   The chapter stylesheets draw their labs as dark instruments. On the light
+   page the instrument chrome (frames, bars, controls, notes) follows the
+   page: white panels, hairline rules, ink type. Footage and the canvases
+   that draw their own pictures stay dark, as screens set into the panel.
+   Lime stays a fill; as text on white it becomes --accent-ink. */
+:root[data-theme=light]{--accent-ink:#4B6E00;--well:#F4F5F0;--hair:#D9D9D9;--control:#BDBDBD;--letterbox:#E8EAE4}
+
+/* Overview film */
+[data-theme=light] .cinema{background:var(--panel);color:var(--ink);border-color:var(--hair)}
+[data-theme=light] .cinema-bar button{color:var(--ink)}
+
+/* Data and control chapter cards */
+[data-theme=light] .dc-screen{background:var(--panel);color:var(--ink);border:1px solid var(--hair)}
+[data-theme=light] .dc-screen-label{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--hair)}
+[data-theme=light] .dc-mosaic{background-color:var(--letterbox)}
+[data-theme=light] .dc-video-card{background:var(--panel);border:1px solid var(--hair)}
+[data-theme=light] .dc-video-card figcaption{background:var(--panel);color:var(--ink)}
+[data-theme=light] .dc-video-card figcaption b{color:var(--muted)}
+[data-theme=light] .dc-video-card:hover figcaption,[data-theme=light] .dc-video-card:focus-within figcaption{background:var(--well)}
+[data-theme=light] .dc-track-layout{background:var(--hair);color:var(--ink)}
+/* The gripper and camera track is a plotted view drawn for a dark ground: keep it a screen. */
+[data-theme=light] .dc-track-layout :is(.dc-media,.dc-track){background:#101310;color:#fff}
+[data-theme=light] .dc-motion-card{background:var(--panel);color:var(--ink)}
+[data-theme=light] .dc-motion-card figcaption span{color:var(--muted)}
+[data-theme=light] .dc-right{color:#00799A}
+/* Gallery captions sit on the footage itself and keep their dark scrim. */
+[data-theme=light] #dc-gallery .dc-video-card figcaption{color:#fff;background:linear-gradient(180deg,#000e,#0009,transparent)}
+
+/* Continuity labs and the H3 figure */
+[data-theme=light] :is(.ct-lab,.ct-method-wrap .h3-figure){color:var(--ink);background:var(--panel);border-color:var(--hair);--ct-surface:var(--well);--ct-border:var(--hair);--ct-muted:var(--muted);color-scheme:light}
+[data-theme=light] .ct-tools{border-bottom-color:var(--hair)}
+[data-theme=light] :is(.ct-choices button,.ct-inspect button,.ct-player-bar button,.ct-tools select,.ct-speed select,.ct-compare-frames,.ct-markers button,.ct-detail button,.ct-method-wrap button){background:var(--panel);color:var(--ink);border-color:var(--control)}
+[data-theme=light] .ct-lab :is(button,select):hover,[data-theme=light] .ct-method-wrap button:hover,[data-theme=light] .ct-detail button:hover{border-color:var(--ink)}
+[data-theme=light] :is(.ct-choices,.ct-inspect,.ct-detail,.ct-method-wrap) button[aria-pressed=true],[data-theme=light] .ct-player-bar .ct-play{background:#A2E700;color:#000;border-color:#A2E700}
+[data-theme=light] .ct-inspect button:disabled{color:#9A9A9A;border-color:#E3E3E3}
+[data-theme=light] :is(.ct-select,.ct-speed){color:var(--muted)}
+[data-theme=light] .ct-lab :is(button,select,input,summary):focus-visible,[data-theme=light] .h3-figure :is(button,input):focus-visible{outline-color:var(--ink)}
+[data-theme=light] :is(.ct-view,.ct-viewport,.ct-long-view .ct-viewport){background-color:var(--letterbox)}
+[data-theme=light] [data-mode] .ct-memory-pair{background:var(--letterbox)}
+[data-theme=light] .ct-pair{background:var(--hair)}
+[data-theme=light] .ct-clock{color:var(--ink)}
+[data-theme=light] :is(.ct-player-bar,.ct-wipe-row,.ct-single-opts,.ct-markers,.ct-camera,.ct-visits){border-color:var(--hair)}
+[data-theme=light] .ct-markers button span{color:var(--muted)}
+[data-theme=light] :is(.ct-diagnostics,.ct-vr-meta,.ct-roll-note){background:var(--well);border-top-color:var(--hair)}
+[data-theme=light] :is(.ct-vr-meta,.ct-roll-note) strong{color:var(--accent-ink)}
+[data-theme=light] :is(.ct-experiment-notes p,.ct-vr-meta p,.ct-roll-note p,.ct-experiment-notes details){color:var(--muted)}
+[data-theme=light] .ct-experiment-notes summary{color:var(--ink)}
+
+[data-theme=light] .ct-method-wrap :is(.mw-title,.mw-minititle,.mw-signalhead,.mw-signalfoot,.mw-outputline){color:var(--muted)}
+[data-theme=light] .h3-main h3{color:var(--ink)}
+[data-theme=light] .h3-main p{color:var(--muted)}
+[data-theme=light] .h3-main :is(.mw-title [data-number],.mw-modelhead>small,.mw-blockrow b,.mw-tracekey i:nth-child(1),.mw-rigkey i:nth-child(1)),[data-theme=light] .h3-timeline .h3-time-head button b{color:var(--accent-ink)}
+[data-theme=light] .h3-main :is(.mw-panel,.h3-core,.mw-signal,.mw-lookup,.h3-memory,.mw-anchor,.mw-denoise){border-color:var(--hair);background:var(--well)}
+[data-theme=light] .h3-main .h3-core{border-top-color:#A2E700}
+[data-theme=light] .h3-main .mw-block{border-color:var(--hair);background:var(--panel)}
+[data-theme=light] .h3-main :is(.mw-ports>div,.mw-latent,.mw-memport){border-top-color:var(--hair)}
+[data-theme=light] .h3-main .mw-tokens.anchor i{background:var(--ink)}
+[data-theme=light] .h3-main .mw-attn-map{border-bottom-color:var(--hair);color:var(--muted)}
+[data-theme=light] .h3-main .mw-bank-scale{background:var(--hair)}
+[data-theme=light] .h3-main .mw-bank-labels{color:var(--muted)}
+[data-theme=light] .h3-timeline{border-top-color:var(--hair)}
+[data-theme=light] .h3-timeline .mw-film button{border-color:var(--control)}
+[data-theme=light] .h3-timeline .mw-film button.active{border-color:#A2E700}
+[data-theme=light] .h3-timeline .mw-track i{background:var(--hair)}
+[data-theme=light] .h3-timeline .mw-track .past{background:#9A9A9A}
+
+/* Robots chapter: card chrome follows the page, the screens stay dark. */
+[data-theme=light] :is(.rb-duet,.rb-demo-films figure){background:var(--panel);color:var(--ink);border:1px solid var(--hair)}
+[data-theme=light] #back .rb-duet>h4{color:var(--ink);background:var(--panel);border-bottom:1px solid var(--hair)}
+[data-theme=light] .rb-pair-tags{background:var(--well);color:var(--ink)}
+[data-theme=light] .rb-pair-tags span+span{border-left-color:var(--hair)}
+[data-theme=light] .rb-pair-tags span+span:before{color:var(--accent-ink)}
