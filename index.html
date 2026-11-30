@@ -640,10 +640,10 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v3.mp4?v=ae3209d8" poster="assets-v22/MoraWorld-overview-v3.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
   </div>
   <section class="mw-section-story" id="practice-overview" aria-labelledby="practice-overview-title">
-    <h3 id="practice-overview-title">What if the basket moved?</h3>
-    <p class="mw-practice-lead mw-prose">Imagine a robot carrying an apple to a basket. Move the basket, and the arm takes a different path, the wrist camera sees the basket from a new angle, and the apple has to land somewhere new.</p>
-    <p class="mw-prose">A world model for robot practice generates what the cameras would see during that new attempt. It has to respond when a person or policy changes the next action and keep the scene coherent when the camera looks away and comes back.</p>
-    <p class="mw-prose">MoraWorld builds on MiniMax H3’s 33B-parameter video backbone. With a 3D scene, <strong>we can change the task geometry without filming a new demonstration.</strong> H3 turns the modified scene and commanded motion into the views the robot would see. We can then test whether training on these rollouts helps policies on real hardware.</p>
+    <h3 id="practice-overview-title">Practicing the same task in new layouts</h3>
+    <p class="mw-practice-lead mw-prose">A fruit-sorting demonstration captures one arrangement of the table. Placing the basket farther away changes both the path the gripper takes to deliver the fruit and what the wrist camera sees along the way.</p>
+    <p class="mw-prose">With MoraWorld, we can <strong>move the basket in 3D and replan the reach</strong> without recording another demonstration. Built on MiniMax H3’s 33B-parameter video backbone, MoraWorld generates what the robot’s cameras would see along the new path.</p>
+    <p class="mw-prose">An operator or a policy can steer the robot as the rollout unfolds. When an object comes back into view, the model draws on earlier frames to keep the scene consistent. We pair the generated views with the corresponding actions to train policies, then test them on a real robot.</p>
   </section>
   <div id="overview" class="mw-overview-cards">
     <article class="mw-overview-card">
@@ -665,7 +665,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
         <h3><a href="#bring">Control <span aria-hidden="true">→</span></a></h3>
         <dl class="mw-overview-features">
           <div><dt><a href="#embodiment-showcase">Multiple embodiments</a></dt><dd>Use one model for single and dual arms, human hands, and mobile robots.</dd></div>
-          <div><dt><a href="#control-demo">Visual control inputs</a></dt><dd>Guide generation with action maps, partial geometry, or full grey-box scenes.</dd></div>
+          <div><dt><a href="#control-demo">Four levels of visual control</a></dt><dd>Guide generation with a gripper trace, arm geometry, arms with objects, or a full grey-box scene.</dd></div>
           <div><dt><a href="#mobile-showcase">Mobile manipulation</a></dt><dd>Combine base motion, arm actions, and camera motion in one take.</dd></div>
         </dl>
       </div>
