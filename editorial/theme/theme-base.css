@@ -70,6 +70,28 @@
   :root[data-theme="light"] #moraworld-article #data > .mw-training { margin-inline-start: -3.5rem; padding-inline-start: 3.5rem; }
 }
 
+/* Data wall: the headline sits on a soft pool of paper so the mosaic can
+   stay in full colour around it (tiles fade toward paper in showcase.js). */
+:root[data-theme="light"] .mw-scale .mw-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -34% -18% -30% -12%;
+  pointer-events: none;
+  /* The hero box spans the wall; its text sits in the left third. */
+  background: radial-gradient(ellipse 33% 72% at 27% 49%, rgb(242 245 251 / 93%), rgb(242 245 251 / 80%) 50%, rgb(242 245 251 / 0%));
+}
+@media (max-width: 760px) {
+  :root[data-theme="light"] .mw-scale .mw-hero::before {
+    background: radial-gradient(ellipse 58% 62% at 46% 50%, rgb(242 245 251 / 93%), rgb(242 245 251 / 80%) 50%, rgb(242 245 251 / 0%));
+  }
+}
+/* The dark wall sinks into night over most of its height; on paper that
+   reads as a milky veil, so only the bottom third melts into the stats. */
+:root[data-theme="light"] .mw-scale::after {
+  background: linear-gradient(0deg, rgb(242 245 251), rgb(242 245 251 / 60%) 14%, rgb(242 245 251 / 0%) 34%) !important;
+}
+
 /* Dark islands keep their own text color when their parent turns to ink. */
 :root[data-theme="light"] [data-theme-island] { color: #ECEEF1; }
 

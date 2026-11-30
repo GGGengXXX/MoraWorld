@@ -85,6 +85,9 @@ function draw() {
   const sh = (moving ? texture.videoHeight : fallback.naturalHeight) / atlasRows;
   if (!sw || !sh) return;
   const kind = activeKind();
+  // On the light page unlit tiles fade toward paper instead of toward black.
+  const light = document.documentElement.getAttribute('data-theme') === 'light';
+  const dim = light ? ['rgba(242,245,251,', .4] : ['rgba(9,11,14,', .86];
   hits = [];
   const pitch = tileW + gap;
   const top = (boxHeight - rows.length * (tileH + gap) + gap) / 2;
@@ -98,7 +101,7 @@ function draw() {
       context.drawImage(source, slot % atlasColumns * sw, Math.floor(slot / atlasColumns) * sh, sw, sh, x, y, tileW, tileH);
       const lit = glow[slot];
       if (lit < .995) {
-        context.fillStyle = 'rgba(9,11,14,' + (1 - lit) * .86 + ')';
+        context.fillStyle = dim[0] + (1 - lit) * dim[1] + ')';
         context.fillRect(x, y, tileW, tileH);
       }
       const tint = KINDS[slot];
@@ -114,7 +117,7 @@ function draw() {
       context.globalAlpha = 1;
       if (slot === hoverSlot) {
         context.lineWidth = 2;
-        context.strokeStyle = '#fff';
+        context.strokeStyle = light ? '#202122' : '#fff';
         context.strokeRect(x + 1, y + 1, tileW - 2, tileH - 2);
       }
       hits.push({ x, y, slot });
