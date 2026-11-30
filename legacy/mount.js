@@ -27,8 +27,6 @@ function mount(slot) {
   frame.setAttribute('scrolling', 'no');
   frame.style.height = `${slot.height}px`;
   first.before(frame);
-  // Inside a column the frame fills it; at section level it is the column.
-  if (frame.parentElement.getBoundingClientRect().width <= 1130) frame.classList.remove('wrap');
   nodes.forEach((node) => node?.remove());
   frames.set(frame.contentWindow, frame);
   frame.addEventListener('load', () => frames.set(frame.contentWindow, frame));

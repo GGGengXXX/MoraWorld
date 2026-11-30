@@ -1,6 +1,6 @@
 @font-face{font-family:Montserrat;src:url("brand/montserrat.ttf") format("truetype");font-weight:100 900;font-display:swap}
 @font-face{font-family:Plix;src:local("Plix Regular"),url("brand/plix.otf") format("opentype");font-weight:400;font-display:swap;unicode-range:U+2E80-9FFF,U+F900-FAFF}
-:root{--green:#A2E700;--paper:#F4F5F0;--ink:#151715;--muted:#595959;--panel:#fff;--line:#D9D9D9;--focus:#000;--deep:#0A0B0A;--content-max:1280px;--gutter:clamp(20px,4.5vw,48px);--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
+:root{--green:#A2E700;--paper:#F4F5F0;--ink:#151715;--muted:#595959;--panel:#fff;--line:#D9D9D9;--focus:#000;--deep:#0A0B0A;--content-max:1120px;--gutter:clamp(20px,4.5vw,48px);--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
 :root[data-theme=dark]{--paper:#0A0B0A;--ink:#fff;--muted:#BDBDBD;--panel:#141614;--line:#3D3D3D;--focus:#A2E700;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:82px}
@@ -23,9 +23,14 @@ p{margin:1em 0}strong{font-weight:700}
 /* Keep the project spelling in uppercase instrument labels. */
 .product-name{text-transform:none}
 #mw-cover-title{white-space:nowrap}
-.wrap{width:min(1240px,calc(100% - 2 * var(--gutter)));margin-inline:auto}
-.prose{width:min(740px,calc(100% - 2 * var(--gutter)));margin-inline:auto;line-height:1.78}
-.wrap .prose{width:min(100%,740px)}
+/* Only the outer article column supplies page gutters. */
+.overview,.chapter,.next{--content-max:960px}
+.wrap,.prose{
+  width:min(var(--content-max),calc(100% - 2 * var(--gutter)));
+  margin-inline:auto;
+}
+.wrap :is(.wrap,.prose){width:100%}
+.prose{line-height:1.78}
 .prose p{margin:1.15em 0}
 .eyebrow,.hero-index,.metadata,.quick-cite,.main-nav a>small,.mast-tools>button,.contents,.proof,.stage-strip,.dock-caption,.cinema-bar,.rail,.code-card,.copyright{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--muted);line-height:1.5}
@@ -95,7 +100,7 @@ p{margin:1em 0}strong{font-weight:700}
 .metadata dd{font-size:clamp(11px,1vw,14px);font-weight:500;text-transform:uppercase;margin-top:5px}
 .overview-head{display:grid;grid-template-columns:minmax(240px,.84fr) minmax(330px,1.16fr);gap:6%;padding-block:clamp(55px,6.5vw,96px) 40px}
 .overview-head .eyebrow,.next-heading .eyebrow,.chapter-head .eyebrow{margin:0 0 18px}
-.overview-lead{max-width:740px}.overview-lead p{margin:0;line-height:1.8;font-size:clamp(16px,1.35vw,19px)}
+.overview-lead p{margin:0;line-height:1.8;font-size:clamp(16px,1.35vw,19px)}
 .proof{gap:20px;flex-wrap:wrap;margin-top:13px}.proof a{display:inline-flex;align-items:center;min-height:44px;font-size:12px}
 .contents{margin:12px 0 clamp(48px,7vw,92px);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
 .contents summary{min-height:52px;justify-content:space-between;text-transform:uppercase;font-size:11px;letter-spacing:.1em;list-style:none}
@@ -133,7 +138,7 @@ p{margin:1em 0}strong{font-weight:700}
 .chapter-head{margin-bottom:clamp(34px,4.5vw,68px)}
 .chapter-head>p:last-child,.next-heading>p:last-child{font-size:clamp(16px,1.4vw,19px);line-height:1.76}
 .chapter-head h2{margin:0 0 20px}
-.next-heading{max-width:740px;margin:0 auto 54px}
+.next-heading{margin:0 0 54px}
 .mw-next-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,52px);padding:0;list-style:none}
 .mw-next-card{border-top:1px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;align-items:flex-start}
 .mw-next-card h3{font-size:clamp(24px,2.5vw,33px)}.mw-next-card p{font-size:15px;line-height:1.72}
@@ -227,19 +232,8 @@ p{margin:1em 0}strong{font-weight:700}
 /* The cover has two layers and no layer buttons: drag the split instead. */
 .hero-stage{touch-action:pan-y;cursor:ew-resize}
 
-/* One column, one left edge (as in the original MoraWorld page): figures and
-   instruments fill the 1120px column; running text keeps a 960px measure and
-   stays flush left instead of centring in a narrower track. */
-:root{--col:1120px;--measure:960px}
-.wrap,.prose,.wrap .prose{width:min(var(--col),calc(100% - 2 * var(--gutter)))}
-.wrap .prose{width:100%}
-.prose :is(p,li,dd,blockquote,figcaption),.chapter-head>p,.next-heading>p{max-width:var(--measure)}
-.next-heading{max-width:var(--col);margin-inline:auto}
-.overview-lead{max-width:none}
-
 /* Embedded original instruments (legacy/mount.js). */
 .mw-legacy-frame{display:block;border:0;background:transparent;margin-block:clamp(28px,4vw,52px);color-scheme:normal}
-.mw-legacy-frame:not(.wrap){width:100%}
 .mw-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Overview: the short lead now lives in the story below, so the heading spans the row. */
