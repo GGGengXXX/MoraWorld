@@ -54,7 +54,7 @@ export function mountCover() {
     if (motion.matches) { video.pause();position=target;draw();return; }
     if (!video.src && !navigator.connection?.saveData) {
       video.muted=true;video.loop=true;video.playsInline=true;video.preload='metadata';
-      video.src=mediaUrl('editorial/interactive-cover/atlas-original.mp4');
+      video.src=mediaUrl('editorial/interactive-cover/atlas-mahjong.mp4');
     }
     if (video.src && video.paused) video.play().catch(()=>{});
     if (!run) run=requestAnimationFrame(loop);
@@ -65,7 +65,7 @@ export function mountCover() {
     canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));draw();
   }
   still.onload=()=>{size();update()};
-  still.src=new URL('previews/cover-atlas.webp',document.baseURI).href;
+  still.src=new URL('previews/cover-atlas-mahjong.webp',document.baseURI).href;
   new ResizeObserver(size).observe(stage);
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;update()}).observe(stage);
   document.addEventListener('visibilitychange',update);

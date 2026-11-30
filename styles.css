@@ -91,7 +91,7 @@ p{margin:1em 0}strong{font-weight:700}
 .stage-strip{pointer-events:auto;gap:7px}
 .stage-strip button{background:#101210eb;color:#fff;border:1px solid #666a64;border-radius:8px;min-height:44px;padding:5px 12px 5px 6px;display:flex;align-items:center;gap:8px;font:11px var(--mono)}
 .stage-strip button[aria-pressed=true]{border-color:var(--green)}
-.swatch{display:block;width:39px;aspect-ratio:1.57;background-image:url("previews/cover-atlas.webp");background-size:200% 200%;border-radius:3px;box-shadow:inset 0 0 0 1px #ffffff33}
+.swatch{display:block;width:39px;aspect-ratio:1.57;background-image:url("previews/cover-atlas-mahjong.webp");background-size:200% 200%;border-radius:3px;box-shadow:inset 0 0 0 1px #ffffff33}
 .swatch.wire{background-position:0 0}.swatch.clay{background-position:100% 0}.swatch.rgb{background-position:0 100%}
 .overview{position:relative;box-shadow:0 -8px 22px #0002;padding-bottom:clamp(52px,7vw,102px)}
 .metadata{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);padding-block:24px}
