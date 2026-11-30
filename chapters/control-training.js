@@ -1,5 +1,5 @@
 import {mediaUrl, previewUrl, setVideo, loadVideo} from '../media.js';
-import {atlas, studies, copy} from './control-data.js';
+import {atlas, studies, copy} from './control-data.js?v=clip-groups';
 
 const categories=[
   ['h','Human video','754.5 h','Egocentric · EgoDex, EgoVerse'],

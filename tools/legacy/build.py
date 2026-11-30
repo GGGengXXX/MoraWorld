@@ -21,6 +21,7 @@ import subprocess
 import sys
 
 from bs4 import BeautifulSoup
+from embodiment_labels import public_fragment
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_COMMIT = '3d9ac7c'
@@ -124,8 +125,7 @@ FONTS = """/* The original faces resolve to the MoRA-World type. */
 
 COMPONENTS = {
     'data': dict(root='.mw-training', drop=['#method-training'],
-                 head=['<script type="module" src="assets-v22/training-data/showcase.js?v=theme-wall-2"></script>']),
-    'embodiments': dict(root='#embodiment-showcase', drop=['.ev-feature']),
+                 head=['<script type="module" src="assets-v22/training-data/showcase.js?v=visible-counts"></script>']),
     'mobile': dict(root='#mobile-showcase', drop=['header.mg-heading', '#method-mobile'],
                    head=['<script defer src="editorial/performance/startup.js?v=1"></script>']),
     'memory': dict(root='#memory-demo', drop=['header.stay-memory-heading', '#method-memory', '#memory-method-dialog'],
@@ -213,7 +213,7 @@ def main():
             node['style'] = host_viewport(rebrand_value(node['style']))
             if bl.COLOR_RE.search(node['style']):
                 inline_rules.append(node['style'])
-        body = wrap_in_ancestors(element, str(fragment))
+        body = public_fragment(name, wrap_in_ancestors(element, str(fragment)))
         (OUT/f'{name}.html').write_text(PAGE.format(name=name, version=version,
                                                     head='\n'.join(spec.get('head', [])), body=body))
 

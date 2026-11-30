@@ -32,6 +32,12 @@ p{margin:1em 0}strong{font-weight:700}
 .wrap :is(.wrap,.prose){width:100%}
 .prose{line-height:1.78}
 .prose p{margin:1.15em 0}
+.video-surface{position:relative}
+.video-surface .video-surface-toggle{
+  position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;border:0;
+  background:transparent;color:transparent;cursor:pointer;
+}
+.video-surface .video-surface-toggle:focus-visible{outline:3px solid var(--green);outline-offset:-4px}
 .eyebrow,.hero-index,.metadata,.quick-cite,.main-nav a>small,.mast-tools>button,.contents,.proof,.stage-strip,.dock-caption,.cinema-bar,.rail,.code-card,.copyright{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--muted);line-height:1.5}
 .eyebrow::before,.hero-index i,.cinema-bar i{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:10px;vertical-align:middle}

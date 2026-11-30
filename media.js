@@ -31,10 +31,48 @@ const posterAhead = new IntersectionObserver(entries => {
 const near = new IntersectionObserver(entries => {
   for (const entry of entries) if (entry.isIntersecting) loadVideo(entry.target);
 }, {rootMargin: '70px 0px'});
+const groupedVideos = new WeakSet();
 const visible = new IntersectionObserver(entries => {
-  for (const {target, isIntersecting} of entries) if (!isIntersecting && !target.paused) target.pause();
+  for (const {target, isIntersecting} of entries) if (!isIntersecting && !groupedVideos.has(target) && !target.paused) target.pause();
 });
 const attached = new WeakSet(), firstFrame = new WeakSet();
+
+// Treat a synchronized pair as one stage, including when its views stack on mobile.
+export function inlinePlayback(stage, primary, start, pause) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'video-surface-toggle';
+  stage.classList.add('video-surface');
+  stage.append(toggle);
+  stage.querySelectorAll('video').forEach(video => groupedVideos.add(video));
+
+  let visible = false;
+  let requested = null;
+  function updateLabel() {
+    const label = primary.paused ? 'Play video' : 'Pause video';
+    toggle.setAttribute('aria-label', label);
+    toggle.textContent = label;
+  }
+  function update() {
+    if (visible && !document.hidden && (requested ?? !motion.matches)) start();
+    else pause();
+  }
+  toggle.onclick = () => {
+    requested = primary.paused;
+    update();
+  };
+  primary.addEventListener('play', updateLabel);
+  primary.addEventListener('pause', updateLabel);
+  updateLabel();
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(stage);
+  motion.addEventListener('change', () => { requested = null; update(); });
+  document.addEventListener('visibilitychange', update);
+  return update;
+}
 
 function reveal(video) {
   if (firstFrame.has(video)) return;

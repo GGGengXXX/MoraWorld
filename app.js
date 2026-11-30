@@ -1,7 +1,7 @@
 import { chapters, contentsLinks } from './data.js';
 import { setVideo, loadVideo } from './media.js';
 import { mountCover } from './cover.js';
-import { mountControl } from './chapters/control.js';
+import { mountControl } from './chapters/control.js?v=body-comparison';
 import { mountContinuity } from './chapters/continuity.js?v=vr-gallery-1';
 import { mountRobots } from './chapters/robots.js';
 
