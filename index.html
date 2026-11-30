@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="preload" as="image" href="editorial/interactive-cover/poster.jpg?v=beach-2" fetchpriority="high">
+<script>(function(){var t;try{t=localStorage.getItem('mw-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var l=document.createElement('link');l.rel='preload';l.as='image';l.setAttribute('fetchpriority','high');l.href='editorial/interactive-cover/'+(t==='light'?'poster-light.jpg':'poster.jpg')+'?v=themes-1';document.head.appendChild(l)})()</script>
 <link rel="stylesheet" href="assets-v22/training-data/showcase.css?v=example-hover-dismiss">
 <script type="module" src="assets-v22/training-data/showcase.js?v=example-hover-dismiss"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -562,6 +562,9 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <script defer src="editorial/overview-cards.js?v=iso-4"></script>
 <link rel="stylesheet" href="editorial/prose.css?v=1">
 <link rel="stylesheet" href="editorial/brand.css?v=1">
+<link rel="stylesheet" href="editorial/theme/theme-base.css?v=1">
+<link rel="stylesheet" href="editorial/theme/light.css?v=1">
+<script defer src="editorial/theme/theme.js?v=1"></script>
 </head>
 <body>
   <div class="mw-cover__nav">
@@ -586,6 +589,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
       <a href="#paper">Outlook</a>
       </nav>
     </details>
+    <button type="button" class="mw-theme-toggle" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="mw-theme-moon"><rect width="24" height="24" fill="#fff"/><circle class="moon-cut" cx="17.5" cy="6.5" r="6.2" fill="#000"/></mask><circle class="sun-core" cx="12" cy="12" r="8.2" fill="currentColor" mask="url(#mw-theme-moon)"/><g class="sun-rays" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 1.6v2.1M12 20.3v2.1M1.6 12h2.1M20.3 12h2.1M4.65 4.65l1.5 1.5M17.85 17.85l1.5 1.5M4.65 19.35l1.5-1.5M17.85 6.15l1.5-1.5"/></g></svg></button>
   </div>
 <nav hidden class="mw-reading-rail" aria-label="Article contents"><ol>
   <li><a class="mw-rail-chapter" href="#top" title="Overview"><span class="mw-rail-num" aria-hidden="true">01</span><span class="mw-rail-name">Overview</span></a>
@@ -612,11 +616,17 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
   </li>
 </ol></nav>
 <div id="cover" tabindex="-1">
-<section class="mw-cover" data-mw-cover data-mw-cover-src="editorial/interactive-cover/cover.js?v=5" aria-labelledby="mw-cover-title"
-         data-atlas-hi="editorial/interactive-cover/atlas-original.mp4?v=beach-2"
-         data-atlas-lo="editorial/interactive-cover/atlas-preview.mp4?v=beach-2"
-         data-atlas-still="editorial/interactive-cover/atlas-still.jpg?v=beach-2">
-  <img class="mw-cover__poster" src="editorial/interactive-cover/poster.jpg?v=beach-2" alt="" fetchpriority="high">
+<section class="mw-cover" data-mw-cover data-mw-cover-src="editorial/interactive-cover/cover.js?v=themes-1" aria-labelledby="mw-cover-title"
+         data-atlas-hi="editorial/interactive-cover/atlas-original.mp4?v=themes-1"
+         data-atlas-lo="editorial/interactive-cover/atlas-preview.mp4?v=themes-1"
+         data-atlas-still="editorial/interactive-cover/atlas-still.jpg?v=themes-1"
+         data-atlas-hi-light="editorial/interactive-cover/atlas-light-original.mp4?v=themes-1"
+         data-atlas-lo-light="editorial/interactive-cover/atlas-light-preview.mp4?v=themes-1"
+         data-atlas-still-light="editorial/interactive-cover/atlas-light-still.jpg?v=themes-1"
+         data-floor-light="" data-edge-light="multiply">
+  <img class="mw-cover__poster" alt="" fetchpriority="high" data-src="editorial/interactive-cover/poster.jpg?v=themes-1" data-src-light="editorial/interactive-cover/poster-light.jpg?v=themes-1">
+  <script>(function(i){i.src=i.getAttribute(document.documentElement.getAttribute('data-theme')==='light'?'data-src-light':'data-src')})(document.currentScript.previousElementSibling)</script>
+  <noscript><img class="mw-cover__poster" src="editorial/interactive-cover/poster.jpg?v=themes-1" alt=""></noscript>
   <canvas class="mw-cover__canvas" aria-hidden="true"></canvas>
   <div class="mw-cover__shade" aria-hidden="true"></div>
   <div class="mw-cover__front">
@@ -2097,7 +2107,7 @@ warmMemory.observe(q('#memory-gallery'));
   <p class="mw-prose">The Harness fits object position, orientation, and scale by projecting the reconstructed scene into the top and wrist cameras and comparing silhouettes. The demonstrated task becomes a program with approach, grasp, transfer, and release defined relative to the objects. When the basket moves, rerunning the program recomputes the transfer and release for the new location.</p>
   <p class="mw-prose">PhysX computes contacts and object motion for each new arrangement. The export keeps three grey-box camera views, robot states, and actions on a common timeline. The MoraWorld renderer uses the grey-box views for geometry and an RGB reference for appearance. At each instant, the rendered observation can then be paired with the corresponding action from the simulator to train a vision-based policy.</p>
 </div>
-<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html?v=omp-brand-20261129#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+<iframe id="moraworld-robot-demo" src="assets/showcase/colleague-demos/robot/robot-demo.html?v=theme-1#whitebox" title="MoraWorld: whitebox generation, layout diversity, rendering and real-world deployment" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 <script>
 (()=>{
@@ -2150,7 +2160,7 @@ warmMemory.observe(q('#memory-gallery'));
 
 <div id="real-world-results" style="margin-top:72px;padding-top:32px;border-top:1px solid #252932">
 <div id="method-hardware" style="scroll-margin-top:78px">
-<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html?v=copy-20261129" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
+<iframe id="moraworld-real-results" src="assets/showcase/colleague-demos/robot/overview-results.html?v=theme-1" title="Real-world evaluation: Real, OMP, and Real plus OMP" loading="lazy" allow="autoplay; fullscreen" allowfullscreen scrolling="no" style="display:block;width:100%;height:1500px;border:0;background:#0B0D10;color-scheme:dark"></iframe>
 </div>
 </div>
 <script>

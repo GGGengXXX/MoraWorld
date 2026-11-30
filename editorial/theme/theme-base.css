@@ -1,0 +1,87 @@
+/* Theme toggle and hand-tuned light-theme details.
+   Generated color overrides live in light.css (tools/theme/build_light.py). */
+
+.mw-theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin-inline-start: 2px;
+  padding: 0;
+  border: 1px solid rgb(236 238 241 / 16%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 4%);
+  color: #D5D9DF;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+}
+.mw-theme-toggle:hover { background: rgb(194 166 255 / 14%); color: #F0E8FF; }
+.mw-theme-toggle:focus-visible { outline: 2px solid #C9B8FF; outline-offset: 3px; }
+.mw-theme-toggle svg { width: 18px; height: 18px; overflow: visible; }
+.mw-theme-toggle .sun-core,
+.mw-theme-toggle .sun-rays,
+.mw-theme-toggle .moon-cut {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .55s cubic-bezier(.3, 1.4, .5, 1), opacity .35s ease;
+}
+/* Dark theme shows the moon (current state); light theme shows the sun. */
+.mw-theme-toggle .sun-rays { opacity: 0; transform: rotate(-60deg) scale(.4); }
+.mw-theme-toggle .moon-cut { transform: translate(0, 0); }
+.mw-theme-toggle .sun-core { transform: scale(1); }
+:root[data-theme="light"] .mw-theme-toggle .sun-rays { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="light"] .mw-theme-toggle .moon-cut { transform: translate(9px, -9px); }
+:root[data-theme="light"] .mw-theme-toggle .sun-core { transform: scale(.62); }
+
+:root[data-theme="light"] .mw-theme-toggle {
+  border-color: rgb(32 33 34 / 12%);
+  background: rgb(255 255 255 / 70%);
+  color: #3a3d42;
+}
+:root[data-theme="light"] .mw-theme-toggle:hover { background: rgb(104 64 183 / 9%); color: #4b2a92; }
+:root[data-theme="light"] .mw-theme-toggle:focus-visible { outline-color: #6840b7; }
+
+/* ---- Light theme: details a color map cannot infer.
+   These win over the generated light.css (whose selectors carry island
+   guards), hence !important. */
+
+/* Frosted nav reads as glass on paper and still sits well over the dark cover. */
+:root[data-theme="light"] .mw-cover__nav {
+  border-color: rgb(32 33 34 / 9%) !important;
+  background: rgb(250 250 252 / 80%) !important;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 60%) inset, 0 10px 30px rgb(30 24 60 / 10%) !important;
+}
+:root[data-theme="light"] .mw-cover__nav-mark { color: #5b36a8 !important; }
+
+/* The dark cover hands over to paper: instead of fading through grey, the
+   article rises over the held cover as a full-width sheet with rounded
+   shoulders. Content keeps its place beside the reading rail. */
+:root[data-theme="light"] #moraworld-article {
+  background: #f7f9fb !important;
+  border-radius: clamp(18px, 2.4vw, 30px) clamp(18px, 2.4vw, 30px) 0 0;
+  box-shadow: 0 -28px 70px rgb(6 5 14 / 32%), 0 -1px 0 rgb(255 255 255 / 55%);
+}
+@media (min-width: 840px) {
+  :root[data-theme="light"] #moraworld-article { margin-inline-start: 0; padding-inline-start: 3.5rem; }
+  :root[data-theme="light"] #moraworld-article > .mw-chapter,
+  :root[data-theme="light"] #moraworld-article #data > .mw-training { margin-inline-start: -3.5rem; padding-inline-start: 3.5rem; }
+}
+
+/* Dark islands keep their own text color when their parent turns to ink. */
+:root[data-theme="light"] [data-theme-island] { color: #ECEEF1; }
+
+:root[data-theme="light"] ::selection { background: rgb(104 64 183 / 18%); }
+
+/* Cross-fade between themes where View Transitions are supported. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .45s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .mw-theme-toggle .sun-core,
+  .mw-theme-toggle .sun-rays,
+  .mw-theme-toggle .moon-cut { transition: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}

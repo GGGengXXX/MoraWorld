@@ -16,6 +16,10 @@
  *            data-atlas-hi="media/cover-atlas-1080.mp4" data-atlas-lo="media/cover-atlas-720.mp4"
  *            data-atlas-still="media/cover-atlas-still.jpg">
  *     <img class="mw-cover__poster" src="media/cover-poster.jpg" alt="">
+ *
+ * Light theme (html[data-theme="light"]): any data-* attribute may have a "-light" twin, e.g.
+ * data-atlas-hi-light, data-atlas-still-light, data-tint-light, data-edge-light. The cover follows
+ * the 'mw:themechange' window event and swaps footage in place.
  *     <canvas class="mw-cover__canvas" aria-hidden="true"></canvas>
  *     ... your hero text ...
  *   </section>
@@ -36,7 +40,8 @@
     glow: 0.45,     // how much the rendered core is brightened, 0 turns it off
     ghost: true,    // let a light drift on its own until the visitor moves the pointer
     tint: '#b79cff',// colour of the wireframe that glows on the rim of the light
-    floor: '#0B0D10'// page background; pure black in the footage is lifted to it
+    floor: '#0B0D10',// page background; pure black in the footage is lifted to it ('' skips)
+    edge: 'screen'  // how rim lines meet the white model: 'screen' (glow) or 'multiply' (ink)
   };
 
   function smooth(t) { return t * t * (3 - 2 * t); }
@@ -44,15 +49,10 @@
   function make(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 
   function Cover(root, opts) {
-    var o = {}, k;
-    for (k in DEFAULTS) o[k] = DEFAULTS[k];
-    for (k in DEFAULTS) {
-      var d = root.getAttribute('data-' + k);
-      if (d !== null && d !== '') o[k] = (typeof DEFAULTS[k] === 'number') ? parseFloat(d) : (typeof DEFAULTS[k] === 'boolean' ? d !== 'false' : d);
-    }
-    for (k in (opts || {})) o[k] = opts[k];
-    this.o = o;
     this.root = root;
+    this.opts = opts || {};
+    this.theme = this._themeName();
+    this._options();
     this.canvas = root.querySelector('.mw-cover__canvas') || root.appendChild(Object.assign(document.createElement('canvas'), { className: 'mw-cover__canvas' }));
     this.ctx = this.canvas.getContext('2d', { alpha: false });
     this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -70,7 +70,47 @@
     this.raf = 0;
     this.lastPaint = -Infinity;
     this._schedule();
+    var self = this;
+    window.addEventListener('mw:themechange', function () { self._retheme(); });
   }
+
+  /* 'light' when the page is light and light footage exists, else 'dark'. */
+  Cover.prototype._themeName = function () {
+    return document.documentElement.getAttribute('data-theme') === 'light' &&
+      this.root.hasAttribute('data-atlas-still-light') ? 'light' : 'dark';
+  };
+
+  /* A data-* attribute for the current theme, falling back to the default one. */
+  Cover.prototype._attr = function (name) {
+    var v = this.theme === 'light' ? this.root.getAttribute('data-' + name + '-light') : null;
+    return v !== null ? v : this.root.getAttribute('data-' + name);
+  };
+
+  Cover.prototype._options = function () {
+    var o = {}, k;
+    for (k in DEFAULTS) o[k] = DEFAULTS[k];
+    for (k in DEFAULTS) {
+      var d = this._attr(k);
+      if (d !== null && (d !== '' || typeof DEFAULTS[k] === 'string')) o[k] = (typeof DEFAULTS[k] === 'number') ? parseFloat(d) : (typeof DEFAULTS[k] === 'boolean' ? d !== 'false' : d);
+    }
+    for (k in this.opts) o[k] = this.opts[k];
+    this.o = o;
+  };
+
+  Cover.prototype._retheme = function () {
+    var next = this._themeName();
+    if (next === this.theme) return;
+    this.theme = next;
+    this._options();
+    if (this.W) this._masks();
+    this.still = null;
+    this._still();
+    var old = this.video;
+    if (old) { old.pause(); old.removeAttribute('src'); old.load(); }
+    this._video();
+    this.lastPaint = -Infinity;
+    this._schedule();
+  };
 
   Cover.prototype._schedule = function () {
     if (!this.raf && this.visible && !this.reduced && !document.hidden) {
@@ -80,7 +120,7 @@
 
   Cover.prototype._video = function () {
     var r = this.root, v = document.createElement('video');
-    var hi = r.getAttribute('data-atlas-hi'), lo = r.getAttribute('data-atlas-lo') || hi;
+    var hi = this._attr('atlas-hi'), lo = this._attr('atlas-lo') || hi;
     var conn = navigator.connection || {};
     var small = Math.min(window.innerWidth, window.innerHeight) < 700 || conn.saveData;
     var wide = window.innerWidth * (window.devicePixelRatio || 1) >= 1800;
@@ -96,10 +136,10 @@
 
   /* One still frame of the atlas. Used until the video can play, and if it never can. */
   Cover.prototype._still = function () {
-    var u = this.root.getAttribute('data-atlas-still'), self = this;
+    var u = this._attr('atlas-still'), self = this, theme = this.theme;
     if (!u) return;
     var im = new Image();
-    im.onload = function () { self.still = im; };
+    im.onload = function () { if (self.theme === theme) self.still = im; };
     im.src = u;
   };
 
@@ -271,11 +311,11 @@
     if (lit) {
       g = this.gEdge;
       g.globalCompositeOperation = 'copy'; g.drawImage(v, sg[0], sg[1], sg[2], sg[3], 0, 0, W, H);
-      g.globalCompositeOperation = 'multiply'; g.fillStyle = o.tint; g.fillRect(0, 0, W, H);
+      if (o.edge !== 'multiply') { g.globalCompositeOperation = 'multiply'; g.fillStyle = o.tint; g.fillRect(0, 0, W, H); }
       g.globalCompositeOperation = 'destination-in'; g.drawImage(this.cWide, 0, 0, W, H);
       g.globalCompositeOperation = 'destination-out'; g.drawImage(this.cCore, 0, 0, W, H);
       g.globalCompositeOperation = 'destination-in'; g.drawImage(this.mWhite, 0, 0, W, H);
-      ctx.globalCompositeOperation = 'screen';
+      ctx.globalCompositeOperation = o.edge === 'multiply' ? 'multiply' : 'screen';
       ctx.drawImage(this.cEdge, 0, 0);
     }
 
@@ -287,7 +327,7 @@
     }
 
     // Lift pure black to the page background so the cover has no visible edge.
-    ctx.globalCompositeOperation = 'lighten'; ctx.fillStyle = o.floor; ctx.fillRect(0, 0, W, H);
+    if (o.floor) { ctx.globalCompositeOperation = 'lighten'; ctx.fillStyle = o.floor; ctx.fillRect(0, 0, W, H); }
 
     if (!this.live) { this.live = true; this.root.classList.add('is-live'); }
   };
