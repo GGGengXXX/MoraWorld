@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0B0A">
+<title>MoRA-World · A world robots can practice in</title>
+<meta name="description" content="MoRA-World connects simulation and video generation by letting geometry specify what happens and a learned model render what the robot sees.">
+<meta property="og:title" content="MoRA-World · A world robots can practice in"><meta property="og:description" content="An interactive world model for robot learning."><meta property="og:type" content="website">
+<meta property="og:image" content="previews/cover-share.jpg">
+<link rel="icon" href="brand/morphi-mark.svg" type="image/svg+xml">
+<link rel="preload" href="brand/montserrat.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css?v=article-width-1"><link rel="stylesheet" href="chapters/control.css"><link rel="stylesheet" href="chapters/continuity.css?v=1130v2-vr"><link rel="stylesheet" href="chapters/robots.css?v=1130v2"><link rel="stylesheet" href="light-ui.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to research</a>
+<header class="mast on-cover" id="mast">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="mast-in">
+    <a class="identity" href="#cover" aria-label="MORPHI · MoRA-World home"><span class="brand-box"><img class="white-logo" src="brand/morphi-white.svg" alt="MORPHI"><img class="black-logo" src="brand/morphi-black.svg" alt=""></span><span class="lockup">MoRA-World</span></a>
+    <nav class="main-nav" aria-label="Research chapters"></nav>
+    <div class="mast-tools"><button id="nav-toggle" aria-expanded="false" aria-controls="nav-sheet"><span>Overview</span><b aria-hidden="true">⌄</b></button><button id="theme-toggle" aria-pressed="false" aria-label="Dark reading theme" title="Switch reading theme"><span aria-hidden="true"></span></button><a href="#cite" class="quick-cite">Cite <span aria-hidden="true">↘</span></a></div>
+  </div>
+  <nav id="nav-sheet" aria-label="Section menu" hidden></nav>
+</header>
+<aside class="rail"><button class="rail-knob" aria-label="Sections" aria-expanded="false" aria-controls="rail-menu"><span></span></button><nav id="rail-menu" aria-label="Reading progress" inert><div class="eyebrow">Sections</div></nav></aside>
+<main>
+<section id="cover" class="cover" aria-labelledby="mw-cover-title">
+  <div class="hero-stage" id="hero-stage" aria-hidden="true"><div class="atlas-fallback"></div><canvas></canvas></div>
+  <div class="cover-shade" aria-hidden="true"></div><pre class="code-field" aria-hidden="true"></pre>
+  <div class="cover-inner wrap">
+    <div class="cover-copy"><div class="hero-index"><i></i> MORPHI RESEARCH <span>/</span> WORLD MODEL</div>
+      <h1 id="mw-cover-title">MoRA-World</h1><p class="hero-sub">A world robots can practice in.</p>
+      <p class="hero-guide">Follow a grasp from its gripper path to the robot’s head and wrist views.</p>
+      <div class="hero-actions"><a class="cta" href="#take"><span class="play-symbol" aria-hidden="true"></span>Watch overview</a><a class="secondary" href="https://github.com/morphi-ai/MoRA-World" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="reticle reticle-a" aria-hidden="true"></div><div class="reticle reticle-b" aria-hidden="true"></div>
+    <div class="stage-dock"><span class="dock-caption" id="hero-hint">Slide across the scene to see the white model beneath the render</span></div>
+  </div>
+</section>
+<section id="top" class="overview">
+  <div class="wrap"><dl class="metadata"><div><dt>Category</dt><dd>World model</dd></div><div><dt>Team</dt><dd>MORPHI / <span class="product-name">MoRA-World</span> Team</dd></div><div><dt>Backbone</dt><dd>33B H3</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+    <div class="overview-head"><div><p class="eyebrow">01 / Overview</p><h2>Overview</h2>
+    <nav class="proof" aria-label="Core capabilities"><a href="#bring">Create ↘</a><a href="#stay">Experience ↘</a><a href="#back">Learn ↘</a></nav></div></div>
+    <details class="contents" open><summary><span>Contents</span><span>01 — 06</span></summary><nav class="contents-grid" aria-label="Contents"></nav></details>
+    <figure class="cinema" id="take"><div class="cinema-bar"><span><i></i> <span class="product-name">MoRA-World</span> / Overview</span><div><button id="sound" aria-label="Unmute overview video">[ UNMUTE ]</button><button id="full" aria-label="Fullscreen overview video">[ FULLSCREEN ]</button></div></div>
+    <div class="cinema-screen"><video id="overview-film" controls playsinline muted preload="metadata" aria-label="MoRA-World overview"></video><button id="film-cover" type="button" aria-label="Play MoRA-World overview"><img src="previews/overview-9s.webp" loading="lazy" decoding="async" alt=""><span><i class="play-symbol"></i><b>Play overview</b></span></button><span class="sight tl"></span><span class="sight tr"></span><span class="sight bl"></span><span class="sight br"></span></div></figure>
+    <article class="prose overview-story" id="practice-overview"><h3 id="practice-overview-title">A hybrid world model for robot learning</h3>
+<p class="mw-practice-lead mw-prose">A physics simulator can tell a robot what happens when it acts, but making that look real across many scenes takes detailed visual assets. <span class="product-name">MoRA-World</span> is a <span class="mw-hybrid">hybrid neural simulation</span>: <strong>geometry from simulation specifies what happens, and a learned video model generates what the robot sees.</strong> With <strong>multi-granularity visual control</strong>, the geometry can be as sparse as a gripper trace or as complete as a grey-box scene.</p>
+<p class="mw-prose">Built on MiniMax H3’s 33B-parameter video backbone, <span class="product-name">MoRA-World</span> describes gripper and hand motions in camera coordinates, so one model serves many embodiments. Viewpoint memory keeps the scene consistent when the robot looks away and back, and a distilled version runs fast enough to steer live.</p>
+<p class="mw-prose">We use the same world for <strong>policy training and evaluation</strong>: turn one demonstration into many generated trajectories, let a policy act on generated observations, then check what carries over to a real robot.</p>
+    <div id="overview" class="mw-overview-cards">
+    <article class="mw-overview-card">
+      <div class="mw-overview-visual">
+        <div class="mw-overview-card-media" data-overview-diagram="control">
+          <canvas width="360" height="202" role="img" aria-label="First-person view from the robot’s head camera. Select a stage to see action trajectories, forearm geometry, objects, or the full grey-box scene."></canvas>
+        </div>
+        <div class="mw-overview-story-tools" hidden>
+          <div class="mw-overview-story-stages" role="group" aria-label="Control inputs">
+            <button type="button" data-story-stage aria-label="Action map" aria-pressed="false">Action</button>
+            <button type="button" data-story-stage aria-label="Robot geometry" aria-pressed="false">Robot</button>
+            <button type="button" data-story-stage aria-label="Arms and objects" aria-pressed="false">Objects</button>
+            <button type="button" data-story-stage aria-label="Full grey-box scene" aria-pressed="true">Scene</button>
+          </div>
+          <button type="button" data-story-replay aria-label="Replay control animation" title="Replay control animation">↻</button>
+        </div>
+      </div>
+      <div class="mw-overview-card-copy">
+        <h3><a href="#bring">Create <span aria-hidden="true">→</span></a></h3>
+        <dl class="mw-overview-features">
+          <div><dt><a href="#embodiment-showcase">Multiple embodiments</a></dt><dd>Use one model for single and dual arms, human hands, and mobile robots.</dd></div>
+          <div><dt><a href="#control-demo">Multi-granularity visual control</a></dt><dd>Guide a rollout with a gripper trace or add geometry for the arm, the objects it touches, and the surrounding scene.</dd></div>
+          <div><dt><a href="#mobile-showcase">Mobile manipulation</a></dt><dd>Combine base motion, arm actions, and camera motion in one take.</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="mw-overview-card">
+      <div class="mw-overview-visual">
+        <div class="mw-overview-card-media" data-overview-diagram="memory">
+          <canvas width="360" height="202" role="img" aria-label="A camera leaves Room A, crosses to Room B, and returns to the same landmark."></canvas>
+        </div>
+        <div class="mw-overview-story-tools" hidden>
+          <div class="mw-overview-story-stages" role="group" aria-label="Camera revisit">
+            <button type="button" data-story-stage aria-label="First look" aria-pressed="false">First</button>
+            <button type="button" data-story-stage aria-label="Look away" aria-pressed="false">Away</button>
+            <button type="button" data-story-stage aria-label="Return to the landmark" aria-pressed="true">Return</button>
+          </div>
+          <button type="button" data-story-replay aria-label="Replay viewpoint memory animation" title="Replay viewpoint memory animation">↻</button>
+        </div>
+      </div>
+      <div class="mw-overview-card-copy">
+        <h3><a href="#stay">Experience <span aria-hidden="true">→</span></a></h3>
+        <dl class="mw-overview-features">
+          <div><dt><a href="#memory-demo">Viewpoint memory</a></dt><dd>Check which scene details persist when the camera returns.</dd></div>
+          <div><dt><a href="#long-horizon">Long-horizon generation</a></dt><dd>Generate continuous rollouts lasting minutes, without the scene drifting over time.</dd></div>
+          <div><dt><a href="#real-time">Real-time VR control</a></dt><dd>Steer the scene live with VR controllers, at low latency from each move to the view.</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="mw-overview-card">
+      <div class="mw-overview-visual">
+        <div class="mw-overview-card-media" data-overview-diagram="robots">
+          <canvas width="360" height="202" role="img" aria-label="A coding agent builds a grey-box scene. MoRA-World renders visual rollouts from scene and action inputs. Robot policy actions feed back into the next rollout. Applications include data synthesis, policy evaluation, and real-robot trials."></canvas>
+        </div>
+        <div class="mw-overview-story-tools" hidden>
+          <div class="mw-overview-story-stages" role="group" aria-label="Code to robot workflow">
+            <button type="button" data-story-stage aria-label="Coding agent" aria-pressed="false">Code</button>
+            <button type="button" data-story-stage aria-label="Grey-box scene" aria-pressed="false">Scene</button>
+            <button type="button" data-story-stage aria-label="First-person render" aria-pressed="false">Render</button>
+            <button type="button" data-story-stage aria-label="World model loop" aria-pressed="true">Loop</button>
+          </div>
+          <button type="button" data-story-replay aria-label="Replay code-to-robot animation" title="Replay code-to-robot animation">↻</button>
+        </div>
+      </div>
+      <div class="mw-overview-card-copy">
+        <h3><a href="#back">Learn <span aria-hidden="true">→</span></a></h3>
+        <dl class="mw-overview-features">
+          <div><dt><a href="#omp-introduction">Agentic data synthesis</a></dt><dd>Vary scene layouts and appearances while keeping the demonstrated actions.</dd></div>
+          <div><dt><a href="#policy-curves">Simulation vs. real-world results</a></dt><dd>Compare how often policies succeed in simulation and on a real robot.</dd></div>
+          <div><dt><a href="#method-hardware">Real-robot trials</a></dt><dd>Compare policies trained on real, generated, or mixed demonstrations.</dd></div>
+        </dl>
+      </div>
+    </article>
+  </div>
+  </div>
+</section>
+<section class="chapter" id="data"></section>
+<section class="chapter" id="bring"></section>
+<section class="chapter" id="stay"></section>
+<section class="chapter" id="back"></section>
+<section class="chapter" id="how"></section>
+<section class="next" id="next"><div class="wrap"><section class="citation" id="cite"><div><p class="eyebrow">Citation</p><h3>Cite MoRA-World</h3></div><div class="code-card"><button id="copy">Copy BibTeX</button><span role="status" id="copy-status"></span><pre tabindex="0"><code>@misc{moraworld2026,
+  title        = {{MoraWorld}: A World Robots Can Practice In},
+  author       = {{MoraWorld Team}},
+  year         = {2026},
+  howpublished = {Project website},
+  url          = {https://morphi-ai.github.io/world-engine/}
+}</code></pre></div></section></div></section>
+</main>
+<footer class="end"><div class="end-pattern" aria-hidden="true"></div><div class="wrap"><div class="end-head"><span class="brand-box"><img src="brand/morphi-white.svg" alt="MORPHI"></span><a href="#cover">Back to top ↑</a></div><div class="end-team"><p class="eyebrow">Team</p><h2>MoRA-World Team</h2><a class="cta" href="https://job.morphi.com/">View open roles →</a></div><div class="copyright">MoRA-World · MORPHI · 2026</div></div></footer>
+<script type="module" src="app.js?v=1130v2"></script><script type="module" src="overview-diagrams.js"></script><script type="module" src="legacy/mount.js?v=4"></script>
+</body></html>
