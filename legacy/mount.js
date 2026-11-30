@@ -44,8 +44,8 @@ function quietDataHeading() {
 }
 
 function tryAll() {
-  quietDataHeading();
   SLOTS.forEach(mount);
+  quietDataHeading();
   observeFrames?.();
   return SLOTS.every((slot) => slot.done);
 }

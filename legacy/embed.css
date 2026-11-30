@@ -10,13 +10,23 @@ body.mw-legacy{min-height:0}
 .mw-legacy [data-legacy-root]{margin:0!important}
 .mw-legacy :is(.mw-wrap,.mw-chapter-content){padding-inline:0!important;max-width:none!important}
 
-/* Data wall on paper (carried over from the light theme of the original page):
-   the headline sits on a pool of paper, the bottom fade only covers the last third. */
-:root[data-theme=light] .mw-scale .mw-hero::before{content:'';position:absolute;z-index:-1;inset:-34% -18% -30% -12%;pointer-events:none;
-  background:radial-gradient(ellipse 33% 72% at 27% 49%,rgb(244 245 240 / 93%),rgb(244 245 240 / 80%) 50%,rgb(244 245 240 / 0%))}
-:root[data-theme=light] .mw-scale::after{background:linear-gradient(0deg,rgb(244 245 240),rgb(244 245 240 / 60%) 14%,rgb(244 245 240 / 0%) 34%)!important}
-:root[data-theme=light] .mw-scale{background:transparent!important}
-@media (max-width:760px){:root[data-theme=light] .mw-scale .mw-hero::before{background:radial-gradient(ellipse 58% 62% at 46% 50%,rgb(244 245 240 / 93%),rgb(244 245 240 / 80%) 50%,rgb(244 245 240 / 0%))}}
+/* Data wall on paper. The dark wall sinks the footage under a scrim so the
+   headline can float over it; on paper a scrim is a fog. Here the two are
+   set apart instead: the headline stands on clean paper, and the footage is a
+   crisp full-colour plate beneath it, with hard edges and no veil. */
+:root[data-theme=light] .mw-scale{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px);height:auto!important;overflow:visible!important;background:transparent!important}
+:root[data-theme=light] .mw-scale::after{display:none!important}
+:root[data-theme=light] .mw-hero{position:static!important;order:-1;opacity:1!important}
+:root[data-theme=light] :is(.mw-hero-figure,.mw-hero-caption){text-shadow:none!important}
+:root[data-theme=light] .mw-hero-caption span{color:#6B6B66!important}
+:root[data-theme=light] .mw-wall-mask{position:relative!important;inset:auto!important;height:clamp(300px,calc(var(--host-vh,1vh)*46),440px);
+  -webkit-mask-image:none!important;mask-image:none!important;border-radius:14px;background:#E8EAE4;
+  box-shadow:inset 0 0 0 1px rgb(0 0 0 / 6%)}
+:root[data-theme=light] .mw-training .mw-play{top:auto!important;bottom:16px!important;right:16px!important;
+  background:rgb(255 255 255 / 92%)!important;border-color:#D9D9D9!important;color:#202122!important;box-shadow:0 2px 10px rgb(0 0 0 / 12%)}
+/* The scale wall now ends in a hard edge: give the legend room below it. */
+:root[data-theme=light] .mw-scale+.mw-wrap{padding-top:clamp(20px,2.4vw,28px)!important}
+@media (max-width:760px){:root[data-theme=light] .mw-wall-mask{height:clamp(240px,62vw,320px);border-radius:10px}}
 /* Policy cases fill the column (their scatter lives in the host page). */
 .mw-legacy #policy-real-sim .prs-grid{display:block!important}
 .mw-legacy #policy-real-sim .prs-pager{max-width:none!important;width:100%!important}
