@@ -22,7 +22,7 @@ export function mountTraining(){
     </div>
     <div class="prose"><p class="dc-note">${copy.footnote}</p></div>
     <div class="dc-block prose" id="method-training"><h3>How we designed the training mix</h3>${copy.training.map((p,i)=>'<p'+(i===1?' id="method-views"':'')+'>'+p+'</p>').join('')}
-    <div class="dc-examples"><span class="dc-label">Examples</span>${studyLabels.map((v,i)=>`<button class="dc-example-btn" id="${studies[i].id}" data-study="${i}" aria-haspopup="dialog">${v}</button>`).join('')}</div></div>
+    <div class="dc-examples"><span class="dc-label">See examples</span>${studyLabels.map((v,i)=>`<button class="dc-example-btn" id="${studies[i].id}" data-study="${i}" aria-haspopup="dialog">${v}</button>`).join('')}</div></div>
     <dialog class="dc-dialog" aria-labelledby="dc-study-title"><div class="dc-dialog-head"><h4 id="dc-study-title"></h4><button aria-label="Close training example">Close</button></div><p data-study-copy></p><div data-study-body></div></dialog>
   </div>`;
   mountAtlas(root);mountStudies(root);

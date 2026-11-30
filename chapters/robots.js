@@ -81,10 +81,10 @@ function mountPhysics(details) {
   });
 }
 function ompMarkup() {
-  return `<header class="prose chapter-head"><p class="eyebrow">04 / REAL2SIM2REAL</p><h2>Take it back to the robot</h2></header>
+  return `<header class="prose chapter-head"><p class="eyebrow">04 / Take it back to the robot</p><h2>Learn from worlds</h2><p>Turn one demonstration into many training trajectories, evaluate policies inside generated worlds, and check what carries over to a real robot.</p></header>
   <div class="wrap rb-module" id="omp-introduction"><div class="prose rb-subhead"><p class="eyebrow">OMP Harness</p>
-  <h3 class="rb-wordmark">One<span>→</span>Many<span>→</span>Photorealistic</h3>
-  <p>OMP Harness turns one demonstration into diverse photorealistic trajectories for Customizable Real2Sim2Real.</p></div>
+  <h3 class="rb-wordmark"><b class="rb-w1">One</b><span>→</span><b class="rb-w2">Many</b><span>→</span><b class="rb-w3">Photorealistic</b></h3>
+  <p><span class="omp-harness"><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></span> turns one demonstration into diverse photorealistic trajectories for <span class="mw-spectrum">Customizable Real2Sim2Real</span>.</p></div>
   <div class="prose rb-prose"><h4 id="method-trajectories">How one demonstration produces new trajectories</h4>${paras(copy.method)}</div>
   ${strip(0)}
   <figure class="rb-duet"><h4>From one demonstration to the real world.</h4><div class="rb-pair-tags"><span>Real-world · reference</span><span><bdi class="product-name">MoRA-World</bdi> · rendered</span></div>${video('Real-world and MoRA-World Renderer fruit-sorting comparison')}<figcaption>Separate runs · Render retimed</figcaption></figure>

@@ -9,7 +9,7 @@
 <meta property="og:image" content="previews/cover-share.jpg">
 <link rel="icon" href="brand/morphi-mark.svg" type="image/svg+xml">
 <link rel="preload" href="brand/montserrat.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="chapters/control.css"><link rel="stylesheet" href="chapters/continuity.css"><link rel="stylesheet" href="chapters/robots.css"><link rel="stylesheet" href="light-ui.css">
+<link rel="stylesheet" href="styles.css?v=1130v2-type"><link rel="stylesheet" href="chapters/control.css"><link rel="stylesheet" href="chapters/continuity.css?v=1130v2"><link rel="stylesheet" href="chapters/robots.css?v=1130v2"><link rel="stylesheet" href="light-ui.css">
 </head>
 <body>
 <a class="skip" href="#top">Skip to research</a>
@@ -40,15 +40,14 @@
 <section id="top" class="overview">
   <div class="wrap"><dl class="metadata"><div><dt>Category</dt><dd>World model</dd></div><div><dt>Team</dt><dd>MORPHI / <span class="product-name">MoRA-World</span> Team</dd></div><div><dt>Backbone</dt><dd>33B H3</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
     <div class="overview-head"><div><p class="eyebrow">01 / Overview</p><h2>Overview</h2>
-    <nav class="proof" aria-label="Core capabilities"><a href="#bring">Control ↘</a><a href="#stay">Continuity ↘</a><a href="#back">Robots ↘</a></nav></div>
-    <div class="overview-lead"><p class="mw-prose">A world model gives a robot a place to practice when it can show what happens as a consequence of each action. Consider a grasp. The object should start moving when the fingers close around it, and the head and wrist cameras should show the same moment of contact from different angles. A physics simulator can compute that interaction. Rendering it convincingly across many scenes takes detailed visual assets. <strong>MoRA-World connects simulation and video generation by letting geometry specify what happens and a learned model render what the robot sees.</strong></p></div></div>
+    <nav class="proof" aria-label="Core capabilities"><a href="#bring">Create ↘</a><a href="#stay">Experience ↘</a><a href="#back">Learn ↘</a></nav></div></div>
     <details class="contents" open><summary><span>Contents</span><span>01 — 06</span></summary><nav class="contents-grid" aria-label="Contents"></nav></details>
     <figure class="cinema" id="take"><div class="cinema-bar"><span><i></i> <span class="product-name">MoRA-World</span> / Overview</span><div><button id="sound" aria-label="Unmute overview video">[ UNMUTE ]</button><button id="full" aria-label="Fullscreen overview video">[ FULLSCREEN ]</button></div></div>
     <div class="cinema-screen"><video id="overview-film" controls playsinline muted preload="metadata" aria-label="MoRA-World overview"></video><button id="film-cover" type="button" aria-label="Play MoRA-World overview"><img src="previews/overview-9s.webp" loading="lazy" decoding="async" alt=""><span><i class="play-symbol"></i><b>Play overview</b></span></button><span class="sight tl"></span><span class="sight tr"></span><span class="sight bl"></span><span class="sight br"></span></div></figure>
-    <article class="prose overview-story" id="practice-overview"><h3 id="practice-overview-title">An interactive world model for robot learning</h3>
-<p class="mw-practice-lead mw-prose">The geometry available to guide generation varies from one task to the next. A recorded demonstration may provide only a gripper path. Robot kinematics can add the shape and motion of the arm, while a simulator can also describe the objects it touches and the surfaces that support them. We designed <strong>multi-granularity visual control</strong> so that one model can use any of these inputs. A sparse trace tells it where the gripper should go. A full grey-box scene also specifies when an object lifts and where it lands. Once a trajectory has been checked in simulation, we can reuse it with different visual appearances while preserving the underlying motion.</p>
-<p class="mw-prose">A robot also needs its observations to stay coherent as it moves. Built on MiniMax H3’s 33B-parameter video backbone, MoRA-World expresses gripper and human hand motions in camera coordinates, giving different embodiments a shared way to describe an action. Camera geometry helps align the head and wrist views. When the robot looks away and returns, viewpoint memory retrieves earlier observations of the same part of the scene. A distilled version generates new views quickly enough for an operator to steer the interaction live.</p>
-<p class="mw-prose">We use this same world for both <strong>policy training and evaluation</strong>. Starting from one demonstration, we can rearrange a task in 3D, recompute the motion, and generate new camera observations paired with the corresponding actions. For evaluation, the policy itself chooses the next action from each generated observation. We can then take that policy to a real robot and compare where its behavior carries over and where it breaks down.</p></article>
+    <article class="prose overview-story" id="practice-overview"><h3 id="practice-overview-title">A hybrid world model for robot learning</h3>
+<p class="mw-practice-lead mw-prose">A physics simulator can tell a robot what happens when it acts, but making that look real across many scenes takes detailed visual assets. <span class="product-name">MoRA-World</span> is a <span class="mw-hybrid">hybrid neural simulation</span>: <strong>geometry from simulation specifies what happens, and a learned video model generates what the robot sees.</strong> With <strong>multi-granularity visual control</strong>, the geometry can be as sparse as a gripper trace or as complete as a grey-box scene.</p>
+<p class="mw-prose">Built on MiniMax H3’s 33B-parameter video backbone, <span class="product-name">MoRA-World</span> describes gripper and hand motions in camera coordinates, so one model serves many embodiments. Viewpoint memory keeps the scene consistent when the robot looks away and back, and a distilled version runs fast enough to steer live.</p>
+<p class="mw-prose">We use the same world for <strong>policy training and evaluation</strong>: turn one demonstration into many generated trajectories, let a policy act on generated observations, then check what carries over to a real robot.</p>
     <div id="overview" class="mw-overview-cards">
     <article class="mw-overview-card">
       <div class="mw-overview-visual">
@@ -66,7 +65,7 @@
         </div>
       </div>
       <div class="mw-overview-card-copy">
-        <h3><a href="#bring">Control <span aria-hidden="true">→</span></a></h3>
+        <h3><a href="#bring">Create <span aria-hidden="true">→</span></a></h3>
         <dl class="mw-overview-features">
           <div><dt><a href="#embodiment-showcase">Multiple embodiments</a></dt><dd>Use one model for single and dual arms, human hands, and mobile robots.</dd></div>
           <div><dt><a href="#control-demo">Multi-granularity visual control</a></dt><dd>Guide a rollout with a gripper trace or add geometry for the arm, the objects it touches, and the surrounding scene.</dd></div>
@@ -89,7 +88,7 @@
         </div>
       </div>
       <div class="mw-overview-card-copy">
-        <h3><a href="#stay">Continuity <span aria-hidden="true">→</span></a></h3>
+        <h3><a href="#stay">Experience <span aria-hidden="true">→</span></a></h3>
         <dl class="mw-overview-features">
           <div><dt><a href="#memory-demo">Viewpoint memory</a></dt><dd>Check which scene details persist when the camera returns.</dd></div>
           <div><dt><a href="#long-horizon">Long-horizon generation</a></dt><dd>Generate continuous rollouts lasting minutes, without the scene drifting over time.</dd></div>
@@ -113,7 +112,7 @@
         </div>
       </div>
       <div class="mw-overview-card-copy">
-        <h3><a href="#back">Robots <span aria-hidden="true">→</span></a></h3>
+        <h3><a href="#back">Learn <span aria-hidden="true">→</span></a></h3>
         <dl class="mw-overview-features">
           <div><dt><a href="#omp-introduction">Agentic data synthesis</a></dt><dd>Vary scene layouts and appearances while keeping the demonstrated actions.</dd></div>
           <div><dt><a href="#policy-curves">Simulation vs. real-world results</a></dt><dd>Compare how often policies succeed in simulation and on a real robot.</dd></div>
@@ -122,20 +121,6 @@
       </div>
     </article>
   </div>
-    <dl class="mw-intro-topics">
-    <div>
-      <dt><a href="#bring">Control the next movement</a></dt>
-      <dd>Guide the model with a projected gripper trace or supply a grey-box scene that also specifies the robot, objects, and support surfaces. Camera poses and end-effector actions give H3 separate cues when the robot moves and manipulates at the same time.</dd>
-    </div>
-    <div>
-      <dt><a href="#stay">Keep the scene coherent over time</a></dt>
-      <dd>H3 generates video in chunks. It carries recent motion across chunk boundaries and retrieves older views when a landmark comes back into frame. A faster student model makes the same kind of generation responsive enough for the VR teleoperation demos.</dd>
-    </div>
-    <div>
-      <dt><a href="#back">Test what transfers to a real robot</a></dt>
-      <dd>Rebuild a demonstrated task, vary the object layout, and run the task again under physics. The resulting actions and generated camera views form synchronized training pairs. On hardware, we compare policies trained on real demonstrations, generated trajectories, or a mix of both.</dd>
-    </div>
-  </dl>
   </div>
 </section>
 <section class="chapter" id="data"></section>
@@ -143,24 +128,7 @@
 <section class="chapter" id="stay"></section>
 <section class="chapter" id="back"></section>
 <section class="chapter" id="how"></section>
-<section class="next" id="next"><div class="wrap"><header class="next-heading"><p class="eyebrow" id="paper">What’s next</p><h2>Beyond generating worlds.</h2><p class="mw-chapter-deck mw-prose">A robot should be able to practice a task in a new room, make a mistake, and try again. With MoRA-World, we want to give robots that range of experience and measure which kinds of practice make them more capable on real hardware.</p></header><ol class="mw-next-cards" role="list">
-  <li class="mw-next-card">
-    <h3>Create worlds.</h3>
-    <p class="mw-prose">Start with a real demonstration and build variations in the layout, objects, and robot setup. The challenge is to keep the actions physically plausible as the scene changes. If we rotate a basket or move it farther away, the robot needs a new approach and a release point that still lands the fruit inside.</p>
-    <a href="#omp-introduction">See scene variations <span aria-hidden="true">→</span></a>
-  </li>
-  <li class="mw-next-card">
-    <h3>Experience worlds.</h3>
-    <p class="mw-prose">We want to test what a world model remembers about the changes a robot makes over several minutes of live interaction. Suppose the robot folds one corner of a towel, turns away, and comes back from another angle. Can it find the folded corner and lift it again?</p>
-    <a href="#stay">See long-horizon demos <span aria-hidden="true">→</span></a>
-  </li>
-  <li class="mw-next-card">
-    <h3>Learn from worlds.</h3>
-    <p class="mw-prose">A missed grasp on hardware can tell us what a policy needs to practice. We want to replay that failure in closed-loop rollouts, vary the starting layout, and train on the recoveries. The next test is to give the real robot an unfamiliar object or arrangement and measure whether it succeeds more often.</p>
-    <a href="#real-world-deployment">See real-world deployment <span aria-hidden="true">→</span></a>
-  </li>
-</ol>
-<section class="citation" id="cite"><div><p class="eyebrow">Citation</p><h3>Cite MoRA-World</h3></div><div class="code-card"><button id="copy">Copy BibTeX</button><span role="status" id="copy-status"></span><pre tabindex="0"><code>@misc{moraworld2026,
+<section class="next" id="next"><div class="wrap"><section class="citation" id="cite"><div><p class="eyebrow">Citation</p><h3>Cite MoRA-World</h3></div><div class="code-card"><button id="copy">Copy BibTeX</button><span role="status" id="copy-status"></span><pre tabindex="0"><code>@misc{moraworld2026,
   title        = {{MoraWorld}: A World Robots Can Practice In},
   author       = {{MoraWorld Team}},
   year         = {2026},
@@ -169,5 +137,5 @@
 }</code></pre></div></section></div></section>
 </main>
 <footer class="end"><div class="end-pattern" aria-hidden="true"></div><div class="wrap"><div class="end-head"><span class="brand-box"><img src="brand/morphi-white.svg" alt="MORPHI"></span><a href="#cover">Back to top ↑</a></div><div class="end-team"><p class="eyebrow">Team</p><h2>MoRA-World Team</h2><a class="cta" href="https://job.morphi.com/">View open roles →</a></div><div class="copyright">MoRA-World · MORPHI · 2026</div></div></footer>
-<script type="module" src="app.js"></script><script type="module" src="overview-diagrams.js"></script><script type="module" src="legacy/mount.js?v=2"></script>
+<script type="module" src="app.js?v=1130v2"></script><script type="module" src="overview-diagrams.js"></script><script type="module" src="legacy/mount.js?v=3"></script>
 </body></html>

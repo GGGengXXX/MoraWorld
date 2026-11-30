@@ -574,6 +574,12 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 .pipeline-jump:hover {color:#bbeb7b;text-decoration:underline;text-underline-offset:.25em}
 .pipeline-jump:focus-visible {outline:2px solid #aede6e;outline-offset:4px;border-radius:2px}
 #steps {scroll-margin-top:86px}
+.pipeline-head {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.pipeline-notes ol[hidden] {display:none}
+.pipeline-toggle {display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:5px 10px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;opacity:.72;font:500 12px/1.3 Inter,sans-serif;cursor:pointer}
+.pipeline-toggle:is(:hover,:focus-visible) {opacity:1}
+.pipeline-toggle-icon {width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .18s ease}
+.pipeline-toggle[aria-expanded="true"] .pipeline-toggle-icon {transform:translateY(2px) rotate(-135deg)}
 @media (max-width: 819px) {
   .pipeline-notes li {grid-template-columns: minmax(0, 1fr); gap: .25em}
   .pipeline-notes p {padding-inline-start: 1.65em}
@@ -621,8 +627,11 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 </div>
 <div class="intro"><div><div class="eyebrow">ONE DEMONSTRATION. MANY POSSIBILITIES.</div><h1>From one demonstration to the real world.</h1></div><span class="task-chip"><i></i>Fruit sorting</span></div>
 <section class="pipeline-notes" aria-labelledby="pipeline-notes-title">
-  <h2 id="pipeline-notes-title">From demonstration to deployment</h2>
-  <ol role="list">
+  <div class="pipeline-head">
+    <h2 id="pipeline-notes-title">From demonstration to deployment</h2>
+    <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="pipeline-steps"><span class="pipeline-toggle-icon" aria-hidden="true"></span><span class="pipeline-toggle-text">Show the four steps</span></button>
+  </div>
+  <ol role="list" id="pipeline-steps" hidden>
     <li><h3>Align and verify</h3><p class="mw-prose">For the fruit-sorting task, <strong class="omp-harness"><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></strong> fits 3D object templates to demonstration silhouettes from calibrated top and dual-wrist views—cutting contour error from <strong>7.97 px to 4.55 px</strong> and lifting mask IoU from <strong>0.626 to 0.773</strong>. A coding agent compiles the interaction into a geometric task program executed in <strong>PhysX</strong> (4 ms), using contact and collision feedback for targeted repair and confirming every pass with an independent fresh reset. <a class="pipeline-jump" href="#whitebox" data-omp-stage="whitebox" aria-label="View Whitebox Generation">View <span aria-hidden="true">↓</span></a></p>
     </li>
     <li><h3>Designable layout diversity</h3><p class="mw-prose">Expanding the task across <strong>diverse layouts</strong> varies object and container positions alongside asymmetric orientations like the banana and woven basket. Each arrangement changes reach distance, wrist angle, and clearance, turning spatial diversity into a controllable lever where every new layout teaches a distinct observation-to-action mapping. <a class="pipeline-jump" href="#layouts" data-omp-stage="layouts" aria-label="View Layout Diversity">View <span aria-hidden="true">↓</span></a></p>
@@ -633,6 +642,10 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
     </li>
   </ol>
 </section>
+<script>
+(()=>{const btn=document.querySelector('.pipeline-toggle'),list=document.getElementById('pipeline-steps');if(!btn||!list)return;
+btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',String(open));list.hidden=!open;btn.querySelector('.pipeline-toggle-text').textContent=open?'Hide the steps':'Show the four steps'})})();
+</script>
 <nav class="steps" aria-label="Pipeline stages" id="steps"></nav>
 <div class="filmstrip" id="filmstrip" aria-label="Video chapter previews"></div>
 <div class="stage-head"><div class="stage-title" id="stageTitle"></div><div class="options" id="options"></div></div>

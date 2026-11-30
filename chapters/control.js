@@ -15,7 +15,7 @@ export function mountControl() {
   mountTraining();
   const root = document.getElementById('bring');
   root.innerHTML = `<div class="wrap">
-    <header class="chapter-head prose"><p class="eyebrow">02 / Control</p><h2>Bring anything</h2><p>${copy.control}</p></header>
+    <header class="chapter-head prose"><p class="eyebrow">02 / Bring anything</p><h2>Create worlds</h2><p>${copy.control}</p></header>
     <div class="dc-block" id="visual-control">
       <div class="prose"><h3>From a gripper trace to a full scene</h3><p>${copy.granularity[0]}</p><p id="method-conditions">${copy.granularity[1]}</p>
       <h4>What each control input specifies</h4><p>${copy.input}</p></div>

@@ -171,3 +171,8 @@
 .rb-render-transport input{flex:1;width:20%}.rb-render-transport output{margin:0}
 .rb-nowrap{white-space:nowrap}
 @media(max-width:600px){.rb-grid-labels,.rb-axis-label{font-size:14px}}
+
+/* One → Many → Photorealistic in the site face, stepping through the OMP purples. */
+#back .rb-wordmark b{font-weight:inherit}
+#back .rb-wordmark .rb-w1{color:#8A7AA6}#back .rb-wordmark .rb-w2{color:#7A55B0}#back .rb-wordmark .rb-w3{color:#5F35A8}
+[data-theme=dark] #back .rb-wordmark .rb-w1{color:#DED6EB}[data-theme=dark] #back .rb-wordmark .rb-w2{color:#C4A7ED}[data-theme=dark] #back .rb-wordmark .rb-w3{color:#A779EF}

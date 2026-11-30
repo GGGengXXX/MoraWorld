@@ -50,7 +50,7 @@ function readPosition() {
       const y=el.getBoundingClientRect().top;
       if(y<=offset && y>=latest){sub=label;latest=y}
     }
-    const text=$('#cite').getBoundingClientRect().top<offset?'Cite':$('#next').getBoundingClientRect().top<offset?'What’s next':sub;
+    const text=$('#cite').getBoundingClientRect().top<offset?'Cite':sub;
     compact.firstElementChild.textContent=text;compact.setAttribute('aria-label','Sections · '+text);compact.title=text;
   }
 }

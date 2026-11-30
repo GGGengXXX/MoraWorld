@@ -106,7 +106,7 @@ function linkedPlayer(root) {
 const memoryIntro = `Watch what happens when the camera leaves a landmark and returns. Both runs use the same camera path and robot actions, with viewpoint memory enabled in one run. Viewpoint memory stores visual features together with their camera poses and intrinsics.`;
 const memoryIntro2 = `Before generating a new chunk, the model retrieves older views that overlap the target cameras’ coverage in 3D. The video transformer uses those views alongside recent frames and robot actions. As the camera looks back up, watch what reappears around the cabinet and countertop.`;
 const memoryNote = `Recent frames carry the motion of the reach. When the cabinet comes back into view, the target camera pose queries a bank of older visual latents. Selection favors views that add coverage, with penalties for redundant views and distant camera positions. Open Technical approach to see the five views retrieved at 13.6 seconds and compare the first retrieved frame with the generated return.`;
-const chapterStay = 'A world model for robotics has to keep the scene coherent as the robot moves through it and acts. A grasp should carry across video chunks, and familiar details should still be there when the robot’s camera looks back. During live control, the video also has to show the effect of each command in time to guide the operator’s next move.';
+const chapterStay = 'To experience a world, a robot has to be able to stay in it. A world model for robotics has to keep the scene coherent as the robot moves through it and acts. A grasp should carry across video chunks, and familiar details should still be there when the robot’s camera looks back. During live control, the video also has to show the effect of each command in time to guide the operator’s next move.';
 const chunkIntro = 'Follow a short chunk from the toy-cart recording to see how MoRA-World uses robot motion and camera inputs to generate the next views. Switch the visual reference and scrub forward as the cart comes into view. The head and wrist panels show recorded frames. The flow-sampling panels illustrate how the model would generate them.';
 const chapterMethods = [
   ['From noise to video', 'MoRA-World starts each video chunk from noise. The video model works in latent space, a compressed representation of video. During training, it learns a velocity field from mixtures of clean video latents and noise. At generation time, the sampler follows that field from noise toward clean latents, which the video decoder turns into RGB frames.'],
@@ -330,7 +330,7 @@ function bindRetrieval(root) {
 }
 export function mountContinuity() {
   const chapter=document.getElementById('stay');
-  chapter.innerHTML=chapterHeader('03','CONTINUITY','Stay in it',chapterStay)+memoryMarkup()+vrMarkup()+longMarkup();
+  chapter.innerHTML=chapterHeader('03','STAY IN IT','Experience worlds',chapterStay)+memoryMarkup()+vrMarkup()+longMarkup();
   bindMemory($(chapter,'[data-memory]'));
   bindVr($(chapter,'[data-vr]'));
   bindLong($(chapter,'[data-long]'));

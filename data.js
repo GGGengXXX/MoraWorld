@@ -2,11 +2,11 @@
 export const MEDIA_BASE = '';
 
 export const chapters = [
-  {id: 'top', label: 'Overview', title: 'An interactive world model for robot learning'},
+  {id: 'top', label: 'Overview', title: 'A hybrid world model for robot learning'},
   {id: 'data', label: 'Data', title: 'What it learned from'},
-  {id: 'bring', label: 'Control', title: 'Bring anything'},
-  {id: 'stay', label: 'Continuity', title: 'Stay in it'},
-  {id: 'back', label: 'Robots', title: 'Real2Sim2Real'},
+  {id: 'bring', label: 'Create', title: 'Create worlds'},
+  {id: 'stay', label: 'Experience', title: 'Experience worlds'},
+  {id: 'back', label: 'Learn', title: 'Learn from worlds'},
   {id: 'how', label: 'Architecture', title: 'H3 Diffusion Transformer'}
 ];
 

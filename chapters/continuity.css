@@ -211,3 +211,8 @@
 @media(prefers-reduced-motion:reduce) {
  .ct-module *, .h3-figure * {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* The latency table sits centred under the streaming notes, with its caption and note. */
+#method-streaming .ct-latency{width:min(100%,44rem);margin-inline:auto}
+#method-streaming .ct-latency caption{text-align:center}
+#method-streaming .ct-latency + .ct-note{text-align:center;max-width:44rem;margin-inline:auto}
