@@ -1,7 +1,7 @@
 import { mediaUrl, previewUrl, setVideo, loadVideo } from '../media.js';
 import { methodMarkup } from './continuity-method-data.js';
 import { mountMethod } from './continuity-method.js';
-import { memoryScenes, vrGroups, longRollouts, memoryStudy } from './continuity-data.js';
+import { memoryScenes, vrGroups, longRollouts, memoryStudy } from './continuity-data.js?v=vr-gallery-1';
 
 const $ = (root, selector) => root.querySelector(selector);
 const $$ = (root, selector) => [...root.querySelectorAll(selector)];
