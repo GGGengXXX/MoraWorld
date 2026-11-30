@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_1" data-name="图层_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 863">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g>
+    <circle class="cls-2" cx="324.26" cy="539.33" r="107.95"/>
+    <polygon class="cls-2" points="864 431.38 648.1 215.49 648.1 431.38 432.21 215.49 432.21 431.38 648.1 647.28 648.1 431.38 864 647.28 864 431.38"/>
+  </g>
+  <g>
+    <circle class="cls-1" cx="108.95" cy="108.44" r="107.95"/>
+    <circle class="cls-1" cx="108.95" cy="755.44" r="107.95"/>
+    <circle class="cls-1" cx="972.05" cy="108.19" r="107.95"/>
+    <circle class="cls-1" cx="972.05" cy="755.3" r="107.95"/>
+    <rect class="cls-1" x=".5" y=".5" width="216" height="863"/>
+    <rect class="cls-1" x="864.5" y=".5" width="216" height="863"/>
+    <rect class="cls-1" x="432" y="-432.5" width="216" height="1081" transform="translate(648 -432) rotate(90)"/>
+    <rect class="cls-1" x="432.5" y="215.5" width="216" height="1080" transform="translate(1296 215) rotate(90)"/>
+  </g>
+</svg>

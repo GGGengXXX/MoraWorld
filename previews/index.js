@@ -1,0 +1,25 @@
+// First-paint previews derived from the original media.
+export const previews = {
+  "assets-v22/method-flow/toy-cart-10-atlas.webp": "previews/toy-cart-atlas.webp",
+  "assets-v22/MoraWorld-overview-v3.jpg": "previews/89a970b66ab4.webp",
+  "assets-control/media/d01-5s/multi-scene-input.webp": "previews/b5418ea80e9f.webp",
+  "assets-control/media/d01-5s/multi-scene-generated.webp": "previews/aa9d3e398f56.webp",
+  "assets/embodiments/embodiments/favorites/washing-machine.jpg": "previews/f93821ee5167.webp",
+  "assets/embodiments/embodiments/favorites/yellow-shirt.jpg": "previews/a07a9ad68e7e.webp",
+  "assets/embodiments/embodiments/favorites/sunflower.jpg": "previews/ea679ee3c74f.webp",
+  "assets/movement/embodiments/clips/hands-fold-shirt.webp": "previews/e95506ef6365.webp",
+  "assets/showcase/mobile-rollouts/two-curtain-pulls.jpg": "previews/b7aeed01ea4d.webp",
+  "assets/showcase/memory-originals/matterport3d_6e7f71e61cbe-off-f0.webp": "previews/0e482da9f293.webp",
+  "assets/showcase/memory-originals/matterport3d_6e7f71e61cbe-on-f0.webp": "previews/9798876cd8ec.webp",
+  "assets/showcase/colleague-demos/teleop/novel/wukong-operator.jpg": "previews/505d40ec7bdd.webp",
+  "assets/showcase/colleague-demos/teleop/novel/wukong-generated.jpg": "previews/f89b6d811ebc.webp",
+  "assets/showcase/long-horizon-lyx-20261125/posters/seen48_022_20261129.webp": "previews/4ffaf4dddd51.webp",
+  "assets/showcase/colleague-demos/robot/assets/real_p017_world_tight60.jpg": "previews/eac702b92ee9.webp",
+  "assets/showcase/colleague-demos/robot/assets/alignment.jpg": "previews/aefe0530d1e1.webp",
+  "assets/showcase/colleague-demos/robot/results/mobactworld-20261128/dp5-l1-t1-real.jpg": "previews/72744514eb97.webp",
+  "assets/showcase/colleague-demos/robot/results/mobactworld-20261128/dp5-l1-t1-sim.jpg": "previews/043da91933e3.webp",
+  "assets/showcase/colleague-demos/robot/results/mobactworld-20261128/dp5-l1-t1-mixed.jpg": "previews/d2f4fa9a63c6.webp",
+  "assets-v22/policy-evaluation-apple-bottle-20261128/bottle_success_poster.jpg": "previews/fd481cbf1346.webp",
+  "assets-v22/policy-evaluation-apple-bottle-20261128/bottle_failed_poster.jpg": "previews/f628f27100f7.webp",
+  "assets-v22/training-data/atlas-sheet.webp": "previews/7fab6f7a3dac.webp"
+};
