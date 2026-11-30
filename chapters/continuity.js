@@ -1,4 +1,4 @@
-import { mediaUrl, setVideo, loadVideo } from '../media.js';
+import { mediaUrl, previewUrl, setVideo, loadVideo } from '../media.js';
 import { methodMarkup } from './continuity-method-data.js';
 import { mountMethod } from './continuity-method.js';
 import { memoryScenes, vrGroups, longRollouts, memoryStudy } from './continuity-data.js';
@@ -92,16 +92,16 @@ function linkedPlayer(root) {
     play.textContent = 'Play';
     videos.slice(1).forEach(v => { if (!v.paused) v.pause(); });
   });
-  play.addEventListener('click', async () => {
-    if (!primary.paused) return pause();
+  async function start() {
     const current = ++sequence;
     if (duration() && primary.currentTime >= duration() - .05) seek(0);
     videos.forEach(v => { loadVideo(v); v.playbackRate = rate; });
     try { await Promise.all(videos.map(v => v.play())); }
     catch { if (current === sequence) pause(); }
-  });
+  }
+  play.addEventListener('click', () => primary.paused ? start() : pause());
   time.addEventListener('input', () => seek(time.value));
-  return { setSources, seek, pause, setRate(value) { rate = value; videos.forEach(v => { v.playbackRate = rate; }); } };
+  return { setSources, seek, pause, start, setRate(value) { rate = value; videos.forEach(v => { v.playbackRate = rate; }); } };
 }
 const memoryIntro = `Watch what happens when the camera leaves a landmark and returns. Both runs use the same camera path and robot actions, with viewpoint memory enabled in one run. Viewpoint memory stores visual features together with their camera poses and intrinsics.`;
 const memoryIntro2 = `Before generating a new chunk, the model retrieves older views that overlap the target cameras’ coverage in 3D. The video transformer uses those views alongside recent frames and robot actions. As the camera looks back up, watch what reappears around the cabinet and countertop.`;
@@ -133,7 +133,8 @@ function vrMarkup() {
   return `<section class="ct-module" id="real-time"><div class="prose ct-intro"><p class="eyebrow">VR teleoperation</p>
     <h3>Real-time: fast enough to drive</h3><p>In the VR demo, the operator steers the generated scene with a handheld controller. Each command has to show up soon enough to guide the next move.</p></div>
     <figure class="wrap ct-figure"><figcaption class="ct-take">The operator steers the generated scene with a handheld controller.</figcaption>
-    <div class="ct-lab" data-vr><div class="ct-tools">${choices(vrGroups.map(g=>g.title),'VR demonstration category')}<label class="ct-select"><span>Demo</span><select aria-label="VR demonstration"></select></label></div>
+    <div class="ct-lab" data-vr><div class="ct-tools">${choices(vrGroups.map(g=>g.title),'VR demonstration category')}</div>
+    <div class="ct-scene-previews" role="group" aria-label="Scene previews"></div>
     <div class="ct-pair">${videoPanel('VR operator · live')}${videoPanel('MoRA-World · generated')}</div>
     ${playerBar()}<div class="ct-vr-meta"></div></div></figure>
     <div class="prose ct-method" id="method-streaming"><h4>How MoRA-World streams interactive video</h4><p>MoRA-World builds on the 33B-parameter generative transformer in MiniMax H3. For live control, we adapt and distill the model to generate short video chunks in fewer denoising steps. Each chunk provides context for the next. Training on its own predictions prepares the distilled model to continue from generated history during a live session.</p><p>The server prepares the control inputs for a 17-frame chunk, denoises the video in latent space, then decodes the latents into RGB frames with the TAE decoder. Fewer denoising steps shorten the most expensive part of that sequence. For the operator, the relevant interval starts earlier, at the controller input, and ends when the motion becomes visible.</p>
@@ -147,28 +148,48 @@ function longMarkup() {
 }
 function bindVr(root) {
   const player = linkedPlayer(root);
-  const select = $(root,'select');
+  const gallery = $(root,'.ct-scene-previews');
   const meta = $(root,'.ct-vr-meta');
   const basePath = 'assets/showcase/colleague-demos/teleop/';
-  const paired = new Set(['novel/lipstick','novel/blanket','novel/eggs','novel/pool','novel/doudizhu']);
-  const names = { 'long/coastal-boardwalk-10min':'Coastal boardwalk', 'long/case318-232008-10min':'Tabletop manipulation' };
+  const paired = new Set(['novel/eggs','novel/blanket']);
   const variants = new Map();
   let group = vrGroups[0];
-  function changeClip() {
-    const key = group.clips[Number(select.value)];
-    const variant = variants.get(key) || (key === 'novel/lipstick' ? 'robot' : 'human');
-    const path = basePath + key + (paired.has(key) ? '-'+variant : '');
-    player.setSources(['operator','generated'].map(role => [path+'-'+role+'.mp4',path+'-'+role+'.jpg']), group === vrGroups[2] ? 600 : 0);
-    player.setRate(group === vrGroups[2] ? 16 : 1);
-    meta.innerHTML = `<div><strong>15 ms / frame inference</strong><p>${escapeText(group.caption)}</p></div>${paired.has(key) ? choices(['Hands','Robot arms'],'Operator embodiment',variant==='robot'?1:0) : ''}`;
-    if (paired.has(key)) bindChoices($(meta,'.ct-choices'), index => { variants.set(key, index ? 'robot' : 'human'); changeClip(); });
+
+  function clipPath(key) {
+    const suffix = paired.has(key) ? '-' + (variants.get(key) || 'human') : '';
+    return basePath + key + suffix;
   }
+
+  function showClip(index) {
+    const key = group.clips[index];
+    const path = clipPath(key);
+    const long = group === vrGroups[2];
+    player.setSources(['operator','generated'].map(role => [path+'-'+role+'.mp4',path+'-'+role+'.jpg']), long ? 600 : 0);
+    player.setRate(long ? 16 : 1);
+    meta.innerHTML = `<div><strong>15 ms / frame inference</strong><p>${escapeText(group.caption)}</p></div>`;
+    if (paired.has(key)) {
+      meta.insertAdjacentHTML('beforeend', choices(['Hands','Robot arms'],'Operator embodiment',variants.get(key)==='robot'?1:0));
+      bindChoices($(meta,'.ct-choices'), variant => {
+        variants.set(key, variant ? 'robot' : 'human');
+        gallery.querySelectorAll('img')[index].src = previewUrl(clipPath(key)+'-generated.jpg');
+        showClip(index);
+        $(meta,'[aria-pressed="true"]').focus({preventScroll:true});
+      });
+    }
+  }
+
   function changeGroup(i) {
     group = vrGroups[i];
-    select.innerHTML = makeOptions(group.clips.map(key => names[key] || key.split('/').pop().replaceAll('-',' ')));
-    changeClip();
+    gallery.innerHTML = group.clips.map((key, index) => `
+      <button type="button" aria-label="View scene ${index+1} of ${group.clips.length}" aria-pressed="${index===0}">
+        <img src="${previewUrl(clipPath(key)+'-generated.jpg')}" loading="lazy" alt="">
+      </button>`).join('');
+    bindChoices(gallery, index => {
+      showClip(index);
+      player.start();
+    });
+    showClip(0);
   }
-  select.addEventListener('change',changeClip);
   bindChoices($(root,'.ct-tools .ct-choices'),changeGroup);
   changeGroup(0);
 }
